@@ -36,23 +36,23 @@ jobs:
         uses: espressif/esp-idf-ci-action@v1
         with:
           esp_idf_version: v${{ env.ESP_IDF_VERSION }}
-          command: 'idf.py -DOPS_DEVICE_IQ_PROCESSOR=ON set-target esp32 build size size-components size-files'
+          command: 'idf.py -B build/esp-idf-ci -DOPS_DEVICE_IQ_PROCESSOR=ON set-target esp32 build size size-components size-files'
 
       - name: 'OPSLaunch source and final-image boundary'
         shell: bash
         run: |
-          ./tools/verify-source-boundary.sh build/opslaunch.bin build/opslaunch.elf build/opslaunch.map
+          ./tools/verify-source-boundary.sh build/esp-idf-ci/opslaunch.bin build/esp-idf-ci/opslaunch.elf build/esp-idf-ci/opslaunch.map
 
       - name: 'Save artifacts'
         uses: actions/upload-artifact@v7
         with:
           name: 'OPS ESP32 Flash Artifacts ${{ env.DESCRIBE }}'
           path: |
-            build/*_args
-            build/bootloader/*.bin
-            build/bootloader/*.elf
-            build/partition_table/*.bin
-            build/*.bin
-            build/*.elf
-            build/*.map
+            build/esp-idf-ci/*_args
+            build/esp-idf-ci/bootloader/*.bin
+            build/esp-idf-ci/bootloader/*.elf
+            build/esp-idf-ci/partition_table/*.bin
+            build/esp-idf-ci/*.bin
+            build/esp-idf-ci/*.elf
+            build/esp-idf-ci/*.map
           compression-level: 0

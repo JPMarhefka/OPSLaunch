@@ -1,0 +1,1198 @@
+{
+  "baseManifest": {
+    "bytes": 128645183,
+    "path": "external-evidence/native29/Native29Ball92Diagnostic/package/mobile_manifest.json",
+    "sha256": "2dac3df0d8e4ff8303f0290ebeafc0e0a11dbc8a547dd0a8fa2a0bec6bbcadd2"
+  },
+  "records": [
+    {
+      "newLOD": {
+        "id": "source-four-image-pb-r1",
+        "maxProjectedPixels": null,
+        "minProjectedPixels": 0,
+        "profileIDs": [
+          "performance",
+          "balanced"
+        ],
+        "resourceID": "model-prototype-c151c822ddda0cb1-fourimage-pb-r1",
+        "textureTier": "mobile1k",
+        "triangleCount": 10944
+      },
+      "newLODMaterialBindings": {
+        "slot0": "mat-planter-box-02-003-0186-fourimage-r1"
+      },
+      "newMaterial": {
+        "doubleSided": true,
+        "id": "mat-planter-box-02-003-0186-fourimage-r1",
+        "mapResourceIDs": {
+          "baseColorResourceID": "tex-planter5-baseColorP3-rgba16f-r1-d41841b25619c1cb",
+          "metallicResourceID": "tex-planter5-metallic-rgba16f-r1-48f7a5ccc00f31a7",
+          "normalResourceID": "tex-planter5-normal-rgba16f-r1-fdca8b9a42773453",
+          "roughnessResourceID": "tex-planter5-roughness-rgba16f-r1-80bfc8a9d4209314"
+        },
+        "mode": "pbr",
+        "opacityMode": "opaque",
+        "scalarParameters": {
+          "Alpha": 1,
+          "Base Color.a": 1,
+          "Base Color.b": 0.800000011920929,
+          "Base Color.g": 0.800000011920929,
+          "Base Color.r": 0.800000011920929,
+          "Metallic": 0,
+          "Normal.x": 0,
+          "Normal.y": 0,
+          "Normal.z": 0,
+          "Roughness": 0.5
+        },
+        "shaderContractID": "Native29SourceFilteredFourImagePBRContractV1",
+        "shaderProvenance": "Native29:planter_box_02.003;sourceSocketCatalog;source-image-copied",
+        "shaderRecipeID": "sourceFilteredFourImagePBRV1",
+        "slotBindings": {
+          "planter_box_02.003": "mat-planter-box-02-003-0186"
+        },
+        "sourceFourImagePBR": {
+          "colorToFloatWeightBits": [
+            1046068752,
+            1060574547,
+            1033099722
+          ],
+          "framePolicy": "nativeUV0TangentV1",
+          "nativeImageUVIndex": 0,
+          "nativeNormalUVIndex": 0,
+          "normalBase": "DISPLACED",
+          "normalConvention": "OPENGL",
+          "normalSpace": "TANGENT",
+          "normalStrengthBits": 1065353216,
+          "samplerPolicy": "repeatLinearMipLinearAniso4V1",
+          "schemaVersion": 1,
+          "sourceImageUVIndex": 0,
+          "sourceNormalUVIndex": 0
+        }
+      },
+      "newModel": {
+        "channels": null,
+        "colorSpace": null,
+        "containerFormat": "USDZ",
+        "dependencies": [],
+        "estimatedDecodedBytes": 2757888,
+        "height": null,
+        "id": "model-prototype-c151c822ddda0cb1-fourimage-pb-r1",
+        "kind": "model",
+        "metersPerUnit": 1,
+        "mipLevels": null,
+        "path": "models/usdz/non_gn/prototype-c151c822ddda0cb1.usdz",
+        "residencyGroup": "pass29-cell",
+        "semantic": null,
+        "sha256": "4dcaae4a560135397b31c887433d6d624b17271382d59b49b74218569c3ff515",
+        "stageUpAxis": "Y",
+        "submissionCount": 1,
+        "triangleCount": 10944,
+        "uvScale": null,
+        "width": null
+      },
+      "originalMaterial": {
+        "id": "mat-planter-box-02-003-0186",
+        "mapResourceIDs": {
+          "baseColorResourceID": "tex-sha2562cc00a1c2262ebd107b516670fdb82d75e30d20c41377b7b1414f2d6eeaea5f2-jpg-baseColor"
+        },
+        "mode": "pbr",
+        "opacityMode": "opaque",
+        "scalarParameters": {
+          "Alpha": 1,
+          "Base Color.a": 1,
+          "Base Color.b": 0.800000011920929,
+          "Base Color.g": 0.800000011920929,
+          "Base Color.r": 0.800000011920929,
+          "Metallic": 0,
+          "Normal.x": 0,
+          "Normal.y": 0,
+          "Normal.z": 0,
+          "Roughness": 0.5
+        },
+        "shaderProvenance": "Native29:planter_box_02.003;sourceSocketCatalog;source-image-copied",
+        "slotBindings": {
+          "planter_box_02.003": "mat-planter-box-02-003-0186"
+        }
+      },
+      "originalModel": {
+        "channels": null,
+        "colorSpace": null,
+        "containerFormat": "USDZ",
+        "dependencies": [],
+        "estimatedDecodedBytes": 904228,
+        "height": null,
+        "id": "model-prototype-c151c822ddda0cb1",
+        "kind": "model",
+        "metersPerUnit": 1,
+        "mipLevels": null,
+        "path": "models/usdz/non_gn/prototype-c151c822ddda0cb1.usdz",
+        "residencyGroup": "pass29-cell",
+        "semantic": null,
+        "sha256": "4dcaae4a560135397b31c887433d6d624b17271382d59b49b74218569c3ff515",
+        "stageUpAxis": "Y",
+        "submissionCount": 1,
+        "triangleCount": 10944,
+        "uvScale": null,
+        "width": null
+      },
+      "ownerIDs": [
+        "obj-planterbox02-clubhouse-04-4710"
+      ],
+      "prototypeID": "prototype-c151c822ddda0cb1"
+    },
+    {
+      "newLOD": {
+        "id": "source-four-image-pb-r1",
+        "maxProjectedPixels": null,
+        "minProjectedPixels": 0,
+        "profileIDs": [
+          "performance",
+          "balanced"
+        ],
+        "resourceID": "model-prototype-c5146611aff0a603-fourimage-pb-r1",
+        "textureTier": "mobile1k",
+        "triangleCount": 10944
+      },
+      "newLODMaterialBindings": {
+        "slot0": "mat-planter-box-02-0183-fourimage-r1"
+      },
+      "newMaterial": {
+        "doubleSided": true,
+        "id": "mat-planter-box-02-0183-fourimage-r1",
+        "mapResourceIDs": {
+          "baseColorResourceID": "tex-planter5-baseColorP3-rgba16f-r1-d41841b25619c1cb",
+          "metallicResourceID": "tex-planter5-metallic-rgba16f-r1-48f7a5ccc00f31a7",
+          "normalResourceID": "tex-planter5-normal-rgba16f-r1-fdca8b9a42773453",
+          "roughnessResourceID": "tex-planter5-roughness-rgba16f-r1-80bfc8a9d4209314"
+        },
+        "mode": "pbr",
+        "opacityMode": "opaque",
+        "scalarParameters": {
+          "Alpha": 1,
+          "Base Color.a": 1,
+          "Base Color.b": 0.800000011920929,
+          "Base Color.g": 0.800000011920929,
+          "Base Color.r": 0.800000011920929,
+          "Metallic": 0,
+          "Normal.x": 0,
+          "Normal.y": 0,
+          "Normal.z": 0,
+          "Roughness": 0.5
+        },
+        "shaderContractID": "Native29SourceFilteredFourImagePBRContractV1",
+        "shaderProvenance": "Native29:planter_box_02;sourceSocketCatalog;source-image-copied",
+        "shaderRecipeID": "sourceFilteredFourImagePBRV1",
+        "slotBindings": {
+          "planter_box_02": "mat-planter-box-02-0183"
+        },
+        "sourceFourImagePBR": {
+          "colorToFloatWeightBits": [
+            1046068752,
+            1060574547,
+            1033099722
+          ],
+          "framePolicy": "nativeUV0TangentV1",
+          "nativeImageUVIndex": 0,
+          "nativeNormalUVIndex": 0,
+          "normalBase": "DISPLACED",
+          "normalConvention": "OPENGL",
+          "normalSpace": "TANGENT",
+          "normalStrengthBits": 1065353216,
+          "samplerPolicy": "repeatLinearMipLinearAniso4V1",
+          "schemaVersion": 1,
+          "sourceImageUVIndex": 0,
+          "sourceNormalUVIndex": 0
+        }
+      },
+      "newModel": {
+        "channels": null,
+        "colorSpace": null,
+        "containerFormat": "USDZ",
+        "dependencies": [],
+        "estimatedDecodedBytes": 2757888,
+        "height": null,
+        "id": "model-prototype-c5146611aff0a603-fourimage-pb-r1",
+        "kind": "model",
+        "metersPerUnit": 1,
+        "mipLevels": null,
+        "path": "models/usdz/non_gn/prototype-c5146611aff0a603.usdz",
+        "residencyGroup": "pass29-cell",
+        "semantic": null,
+        "sha256": "fe5d4a38ee35f2b7f18daf15605668e652bed1589bf77c955270ae650ed18d5f",
+        "stageUpAxis": "Y",
+        "submissionCount": 1,
+        "triangleCount": 10944,
+        "uvScale": null,
+        "width": null
+      },
+      "originalMaterial": {
+        "id": "mat-planter-box-02-0183",
+        "mapResourceIDs": {
+          "baseColorResourceID": "tex-sha2562cc00a1c2262ebd107b516670fdb82d75e30d20c41377b7b1414f2d6eeaea5f2-jpg-baseColor"
+        },
+        "mode": "pbr",
+        "opacityMode": "opaque",
+        "scalarParameters": {
+          "Alpha": 1,
+          "Base Color.a": 1,
+          "Base Color.b": 0.800000011920929,
+          "Base Color.g": 0.800000011920929,
+          "Base Color.r": 0.800000011920929,
+          "Metallic": 0,
+          "Normal.x": 0,
+          "Normal.y": 0,
+          "Normal.z": 0,
+          "Roughness": 0.5
+        },
+        "shaderProvenance": "Native29:planter_box_02;sourceSocketCatalog;source-image-copied",
+        "slotBindings": {
+          "planter_box_02": "mat-planter-box-02-0183"
+        }
+      },
+      "originalModel": {
+        "channels": null,
+        "colorSpace": null,
+        "containerFormat": "USDZ",
+        "dependencies": [],
+        "estimatedDecodedBytes": 904224,
+        "height": null,
+        "id": "model-prototype-c5146611aff0a603",
+        "kind": "model",
+        "metersPerUnit": 1,
+        "mipLevels": null,
+        "path": "models/usdz/non_gn/prototype-c5146611aff0a603.usdz",
+        "residencyGroup": "pass29-cell",
+        "semantic": null,
+        "sha256": "fe5d4a38ee35f2b7f18daf15605668e652bed1589bf77c955270ae650ed18d5f",
+        "stageUpAxis": "Y",
+        "submissionCount": 1,
+        "triangleCount": 10944,
+        "uvScale": null,
+        "width": null
+      },
+      "ownerIDs": [
+        "obj-pass19-entranceplanter-0-2249",
+        "obj-pass19-entranceplanter-1-2250",
+        "obj-pass19-entranceplanter-2-2251",
+        "obj-pass19-entranceplanter-3-2252",
+        "obj-planterbox02-clubhouse-00-4706",
+        "obj-planterbox02-clubhouse-01-4707"
+      ],
+      "prototypeID": "prototype-c5146611aff0a603"
+    },
+    {
+      "newLOD": {
+        "id": "source-four-image-pb-r1",
+        "maxProjectedPixels": null,
+        "minProjectedPixels": 0,
+        "profileIDs": [
+          "performance",
+          "balanced"
+        ],
+        "resourceID": "model-prototype-d3b73731e03b163c-fourimage-pb-r1",
+        "textureTier": "mobile1k",
+        "triangleCount": 10944
+      },
+      "newLODMaterialBindings": {
+        "slot0": "mat-planter-box-02-001-0184-fourimage-r1"
+      },
+      "newMaterial": {
+        "doubleSided": true,
+        "id": "mat-planter-box-02-001-0184-fourimage-r1",
+        "mapResourceIDs": {
+          "baseColorResourceID": "tex-planter5-baseColorP3-rgba16f-r1-d41841b25619c1cb",
+          "metallicResourceID": "tex-planter5-metallic-rgba16f-r1-48f7a5ccc00f31a7",
+          "normalResourceID": "tex-planter5-normal-rgba16f-r1-fdca8b9a42773453",
+          "roughnessResourceID": "tex-planter5-roughness-rgba16f-r1-80bfc8a9d4209314"
+        },
+        "mode": "pbr",
+        "opacityMode": "opaque",
+        "scalarParameters": {
+          "Alpha": 1,
+          "Base Color.a": 1,
+          "Base Color.b": 0.800000011920929,
+          "Base Color.g": 0.800000011920929,
+          "Base Color.r": 0.800000011920929,
+          "Metallic": 0,
+          "Normal.x": 0,
+          "Normal.y": 0,
+          "Normal.z": 0,
+          "Roughness": 0.5
+        },
+        "shaderContractID": "Native29SourceFilteredFourImagePBRContractV1",
+        "shaderProvenance": "Native29:planter_box_02.001;sourceSocketCatalog;source-image-copied",
+        "shaderRecipeID": "sourceFilteredFourImagePBRV1",
+        "slotBindings": {
+          "planter_box_02.001": "mat-planter-box-02-001-0184"
+        },
+        "sourceFourImagePBR": {
+          "colorToFloatWeightBits": [
+            1046068752,
+            1060574547,
+            1033099722
+          ],
+          "framePolicy": "nativeUV0TangentV1",
+          "nativeImageUVIndex": 0,
+          "nativeNormalUVIndex": 0,
+          "normalBase": "DISPLACED",
+          "normalConvention": "OPENGL",
+          "normalSpace": "TANGENT",
+          "normalStrengthBits": 1065353216,
+          "samplerPolicy": "repeatLinearMipLinearAniso4V1",
+          "schemaVersion": 1,
+          "sourceImageUVIndex": 0,
+          "sourceNormalUVIndex": 0
+        }
+      },
+      "newModel": {
+        "channels": null,
+        "colorSpace": null,
+        "containerFormat": "USDZ",
+        "dependencies": [],
+        "estimatedDecodedBytes": 2757888,
+        "height": null,
+        "id": "model-prototype-d3b73731e03b163c-fourimage-pb-r1",
+        "kind": "model",
+        "metersPerUnit": 1,
+        "mipLevels": null,
+        "path": "models/usdz/non_gn/prototype-d3b73731e03b163c.usdz",
+        "residencyGroup": "pass29-cell",
+        "semantic": null,
+        "sha256": "f530c31f00d5ece56786fae32250a60e2180d4ba49a558a7f7a13add0439b450",
+        "stageUpAxis": "Y",
+        "submissionCount": 1,
+        "triangleCount": 10944,
+        "uvScale": null,
+        "width": null
+      },
+      "originalMaterial": {
+        "id": "mat-planter-box-02-001-0184",
+        "mapResourceIDs": {
+          "baseColorResourceID": "tex-sha2562cc00a1c2262ebd107b516670fdb82d75e30d20c41377b7b1414f2d6eeaea5f2-jpg-baseColor"
+        },
+        "mode": "pbr",
+        "opacityMode": "opaque",
+        "scalarParameters": {
+          "Alpha": 1,
+          "Base Color.a": 1,
+          "Base Color.b": 0.800000011920929,
+          "Base Color.g": 0.800000011920929,
+          "Base Color.r": 0.800000011920929,
+          "Metallic": 0,
+          "Normal.x": 0,
+          "Normal.y": 0,
+          "Normal.z": 0,
+          "Roughness": 0.5
+        },
+        "shaderProvenance": "Native29:planter_box_02.001;sourceSocketCatalog;source-image-copied",
+        "slotBindings": {
+          "planter_box_02.001": "mat-planter-box-02-001-0184"
+        }
+      },
+      "originalModel": {
+        "channels": null,
+        "colorSpace": null,
+        "containerFormat": "USDZ",
+        "dependencies": [],
+        "estimatedDecodedBytes": 904228,
+        "height": null,
+        "id": "model-prototype-d3b73731e03b163c",
+        "kind": "model",
+        "metersPerUnit": 1,
+        "mipLevels": null,
+        "path": "models/usdz/non_gn/prototype-d3b73731e03b163c.usdz",
+        "residencyGroup": "pass29-cell",
+        "semantic": null,
+        "sha256": "f530c31f00d5ece56786fae32250a60e2180d4ba49a558a7f7a13add0439b450",
+        "stageUpAxis": "Y",
+        "submissionCount": 1,
+        "triangleCount": 10944,
+        "uvScale": null,
+        "width": null
+      },
+      "ownerIDs": [
+        "obj-planterbox02-clubhouse-02-4708"
+      ],
+      "prototypeID": "prototype-d3b73731e03b163c"
+    },
+    {
+      "newLOD": {
+        "id": "source-four-image-pb-r1",
+        "maxProjectedPixels": null,
+        "minProjectedPixels": 0,
+        "profileIDs": [
+          "performance",
+          "balanced"
+        ],
+        "resourceID": "model-prototype-deb245016e5a4549-fourimage-pb-r1",
+        "textureTier": "mobile1k",
+        "triangleCount": 10944
+      },
+      "newLODMaterialBindings": {
+        "slot0": "mat-planter-box-02-004-0187-fourimage-r1"
+      },
+      "newMaterial": {
+        "doubleSided": true,
+        "id": "mat-planter-box-02-004-0187-fourimage-r1",
+        "mapResourceIDs": {
+          "baseColorResourceID": "tex-planter5-baseColorP3-rgba16f-r1-d41841b25619c1cb",
+          "metallicResourceID": "tex-planter5-metallic-rgba16f-r1-48f7a5ccc00f31a7",
+          "normalResourceID": "tex-planter5-normal-rgba16f-r1-fdca8b9a42773453",
+          "roughnessResourceID": "tex-planter5-roughness-rgba16f-r1-80bfc8a9d4209314"
+        },
+        "mode": "pbr",
+        "opacityMode": "opaque",
+        "scalarParameters": {
+          "Alpha": 1,
+          "Base Color.a": 1,
+          "Base Color.b": 0.800000011920929,
+          "Base Color.g": 0.800000011920929,
+          "Base Color.r": 0.800000011920929,
+          "Metallic": 0,
+          "Normal.x": 0,
+          "Normal.y": 0,
+          "Normal.z": 0,
+          "Roughness": 0.5
+        },
+        "shaderContractID": "Native29SourceFilteredFourImagePBRContractV1",
+        "shaderProvenance": "Native29:planter_box_02.004;sourceSocketCatalog;source-image-copied",
+        "shaderRecipeID": "sourceFilteredFourImagePBRV1",
+        "slotBindings": {
+          "planter_box_02.004": "mat-planter-box-02-004-0187"
+        },
+        "sourceFourImagePBR": {
+          "colorToFloatWeightBits": [
+            1046068752,
+            1060574547,
+            1033099722
+          ],
+          "framePolicy": "nativeUV0TangentV1",
+          "nativeImageUVIndex": 0,
+          "nativeNormalUVIndex": 0,
+          "normalBase": "DISPLACED",
+          "normalConvention": "OPENGL",
+          "normalSpace": "TANGENT",
+          "normalStrengthBits": 1065353216,
+          "samplerPolicy": "repeatLinearMipLinearAniso4V1",
+          "schemaVersion": 1,
+          "sourceImageUVIndex": 0,
+          "sourceNormalUVIndex": 0
+        }
+      },
+      "newModel": {
+        "channels": null,
+        "colorSpace": null,
+        "containerFormat": "USDZ",
+        "dependencies": [],
+        "estimatedDecodedBytes": 2757888,
+        "height": null,
+        "id": "model-prototype-deb245016e5a4549-fourimage-pb-r1",
+        "kind": "model",
+        "metersPerUnit": 1,
+        "mipLevels": null,
+        "path": "models/usdz/non_gn/prototype-deb245016e5a4549.usdz",
+        "residencyGroup": "pass29-cell",
+        "semantic": null,
+        "sha256": "df80e236902f36caf50ac73983c106b29e95058a69572aac2c07c513e19ea583",
+        "stageUpAxis": "Y",
+        "submissionCount": 1,
+        "triangleCount": 10944,
+        "uvScale": null,
+        "width": null
+      },
+      "originalMaterial": {
+        "id": "mat-planter-box-02-004-0187",
+        "mapResourceIDs": {
+          "baseColorResourceID": "tex-sha2562cc00a1c2262ebd107b516670fdb82d75e30d20c41377b7b1414f2d6eeaea5f2-jpg-baseColor"
+        },
+        "mode": "pbr",
+        "opacityMode": "opaque",
+        "scalarParameters": {
+          "Alpha": 1,
+          "Base Color.a": 1,
+          "Base Color.b": 0.800000011920929,
+          "Base Color.g": 0.800000011920929,
+          "Base Color.r": 0.800000011920929,
+          "Metallic": 0,
+          "Normal.x": 0,
+          "Normal.y": 0,
+          "Normal.z": 0,
+          "Roughness": 0.5
+        },
+        "shaderProvenance": "Native29:planter_box_02.004;sourceSocketCatalog;source-image-copied",
+        "slotBindings": {
+          "planter_box_02.004": "mat-planter-box-02-004-0187"
+        }
+      },
+      "originalModel": {
+        "channels": null,
+        "colorSpace": null,
+        "containerFormat": "USDZ",
+        "dependencies": [],
+        "estimatedDecodedBytes": 904228,
+        "height": null,
+        "id": "model-prototype-deb245016e5a4549",
+        "kind": "model",
+        "metersPerUnit": 1,
+        "mipLevels": null,
+        "path": "models/usdz/non_gn/prototype-deb245016e5a4549.usdz",
+        "residencyGroup": "pass29-cell",
+        "semantic": null,
+        "sha256": "df80e236902f36caf50ac73983c106b29e95058a69572aac2c07c513e19ea583",
+        "stageUpAxis": "Y",
+        "submissionCount": 1,
+        "triangleCount": 10944,
+        "uvScale": null,
+        "width": null
+      },
+      "ownerIDs": [
+        "obj-planterbox02-clubhouse-05-4711"
+      ],
+      "prototypeID": "prototype-deb245016e5a4549"
+    },
+    {
+      "newLOD": {
+        "id": "source-four-image-pb-r1",
+        "maxProjectedPixels": null,
+        "minProjectedPixels": 0,
+        "profileIDs": [
+          "performance",
+          "balanced"
+        ],
+        "resourceID": "model-prototype-fd4c831552400840-fourimage-pb-r1",
+        "textureTier": "mobile1k",
+        "triangleCount": 10944
+      },
+      "newLODMaterialBindings": {
+        "slot0": "mat-planter-box-02-002-0185-fourimage-r1"
+      },
+      "newMaterial": {
+        "doubleSided": true,
+        "id": "mat-planter-box-02-002-0185-fourimage-r1",
+        "mapResourceIDs": {
+          "baseColorResourceID": "tex-planter5-baseColorP3-rgba16f-r1-d41841b25619c1cb",
+          "metallicResourceID": "tex-planter5-metallic-rgba16f-r1-48f7a5ccc00f31a7",
+          "normalResourceID": "tex-planter5-normal-rgba16f-r1-fdca8b9a42773453",
+          "roughnessResourceID": "tex-planter5-roughness-rgba16f-r1-80bfc8a9d4209314"
+        },
+        "mode": "pbr",
+        "opacityMode": "opaque",
+        "scalarParameters": {
+          "Alpha": 1,
+          "Base Color.a": 1,
+          "Base Color.b": 0.800000011920929,
+          "Base Color.g": 0.800000011920929,
+          "Base Color.r": 0.800000011920929,
+          "Metallic": 0,
+          "Normal.x": 0,
+          "Normal.y": 0,
+          "Normal.z": 0,
+          "Roughness": 0.5
+        },
+        "shaderContractID": "Native29SourceFilteredFourImagePBRContractV1",
+        "shaderProvenance": "Native29:planter_box_02.002;sourceSocketCatalog;source-image-copied",
+        "shaderRecipeID": "sourceFilteredFourImagePBRV1",
+        "slotBindings": {
+          "planter_box_02.002": "mat-planter-box-02-002-0185"
+        },
+        "sourceFourImagePBR": {
+          "colorToFloatWeightBits": [
+            1046068752,
+            1060574547,
+            1033099722
+          ],
+          "framePolicy": "nativeUV0TangentV1",
+          "nativeImageUVIndex": 0,
+          "nativeNormalUVIndex": 0,
+          "normalBase": "DISPLACED",
+          "normalConvention": "OPENGL",
+          "normalSpace": "TANGENT",
+          "normalStrengthBits": 1065353216,
+          "samplerPolicy": "repeatLinearMipLinearAniso4V1",
+          "schemaVersion": 1,
+          "sourceImageUVIndex": 0,
+          "sourceNormalUVIndex": 0
+        }
+      },
+      "newModel": {
+        "channels": null,
+        "colorSpace": null,
+        "containerFormat": "USDZ",
+        "dependencies": [],
+        "estimatedDecodedBytes": 2757888,
+        "height": null,
+        "id": "model-prototype-fd4c831552400840-fourimage-pb-r1",
+        "kind": "model",
+        "metersPerUnit": 1,
+        "mipLevels": null,
+        "path": "models/usdz/non_gn/prototype-fd4c831552400840.usdz",
+        "residencyGroup": "pass29-cell",
+        "semantic": null,
+        "sha256": "5e4faa3784ca75792788f92381a42a9d252639e1604bd85a0963231d389fe87a",
+        "stageUpAxis": "Y",
+        "submissionCount": 1,
+        "triangleCount": 10944,
+        "uvScale": null,
+        "width": null
+      },
+      "originalMaterial": {
+        "id": "mat-planter-box-02-002-0185",
+        "mapResourceIDs": {
+          "baseColorResourceID": "tex-sha2562cc00a1c2262ebd107b516670fdb82d75e30d20c41377b7b1414f2d6eeaea5f2-jpg-baseColor"
+        },
+        "mode": "pbr",
+        "opacityMode": "opaque",
+        "scalarParameters": {
+          "Alpha": 1,
+          "Base Color.a": 1,
+          "Base Color.b": 0.800000011920929,
+          "Base Color.g": 0.800000011920929,
+          "Base Color.r": 0.800000011920929,
+          "Metallic": 0,
+          "Normal.x": 0,
+          "Normal.y": 0,
+          "Normal.z": 0,
+          "Roughness": 0.5
+        },
+        "shaderProvenance": "Native29:planter_box_02.002;sourceSocketCatalog;source-image-copied",
+        "slotBindings": {
+          "planter_box_02.002": "mat-planter-box-02-002-0185"
+        }
+      },
+      "originalModel": {
+        "channels": null,
+        "colorSpace": null,
+        "containerFormat": "USDZ",
+        "dependencies": [],
+        "estimatedDecodedBytes": 904228,
+        "height": null,
+        "id": "model-prototype-fd4c831552400840",
+        "kind": "model",
+        "metersPerUnit": 1,
+        "mipLevels": null,
+        "path": "models/usdz/non_gn/prototype-fd4c831552400840.usdz",
+        "residencyGroup": "pass29-cell",
+        "semantic": null,
+        "sha256": "5e4faa3784ca75792788f92381a42a9d252639e1604bd85a0963231d389fe87a",
+        "stageUpAxis": "Y",
+        "submissionCount": 1,
+        "triangleCount": 10944,
+        "uvScale": null,
+        "width": null
+      },
+      "ownerIDs": [
+        "obj-planterbox02-clubhouse-03-4709"
+      ],
+      "prototypeID": "prototype-fd4c831552400840"
+    }
+  ],
+  "resources": [
+    {
+      "channels": 4,
+      "colorSpace": "Linear Display P3 D65",
+      "dependencies": [],
+      "estimatedDecodedBytes": 2796200,
+      "format": "application/x-native29-rgba16f-mips",
+      "height": 512,
+      "id": "tex-planter5-baseColorP3-rgba16f-r1-d41841b25619c1cb",
+      "kind": "texture",
+      "mipLevels": 10,
+      "path": "textures/planter5/r1/baseColorP3-d41841b25619c1cb.rgba16f",
+      "residencyGroup": "planter5-four-image-pb-r1",
+      "semantic": "baseColor",
+      "sha256": "d41841b25619c1cb35022070241227a7195228a69004ddcaf6ab3267c037ce69",
+      "suppliedTextureMips": {
+        "alphaMode": "one",
+        "interpretation": "linearDisplayP3D65",
+        "levels": [
+          {
+            "byteCount": 2097152,
+            "bytesPerRow": 4096,
+            "height": 512,
+            "level": 0,
+            "offsetBytes": 0,
+            "sha256": "cd532b220d62333b51c9f25979154dae0c6fd6f9729c6a019765e112644283c4",
+            "width": 512
+          },
+          {
+            "byteCount": 524288,
+            "bytesPerRow": 2048,
+            "height": 256,
+            "level": 1,
+            "offsetBytes": 2097152,
+            "sha256": "3622d6a49988e30ddfcd3d983385119cdee209d0bb5b154374d8f16257ecad93",
+            "width": 256
+          },
+          {
+            "byteCount": 131072,
+            "bytesPerRow": 1024,
+            "height": 128,
+            "level": 2,
+            "offsetBytes": 2621440,
+            "sha256": "a1f797c54d29cde441253660f6c6de1a5a004acd04d25700cb4755e4fe0a4044",
+            "width": 128
+          },
+          {
+            "byteCount": 32768,
+            "bytesPerRow": 512,
+            "height": 64,
+            "level": 3,
+            "offsetBytes": 2752512,
+            "sha256": "82c1e725fe92a8618aa0d881a61bdc703db712968f249d64240a0b33490911fb",
+            "width": 64
+          },
+          {
+            "byteCount": 8192,
+            "bytesPerRow": 256,
+            "height": 32,
+            "level": 4,
+            "offsetBytes": 2785280,
+            "sha256": "ea0065035e85a968b38829156bc02f87d50623ee67d0c5d5dce6bc3e387c7de7",
+            "width": 32
+          },
+          {
+            "byteCount": 2048,
+            "bytesPerRow": 128,
+            "height": 16,
+            "level": 5,
+            "offsetBytes": 2793472,
+            "sha256": "08c754f5744e79b92aff8fad7182718286451b71226d48344bf6f4275b460bb8",
+            "width": 16
+          },
+          {
+            "byteCount": 512,
+            "bytesPerRow": 64,
+            "height": 8,
+            "level": 6,
+            "offsetBytes": 2795520,
+            "sha256": "aa60013d29db3ff7a6ea070f2253b8d06699a9d693da1e414178c2c4cfc62abb",
+            "width": 8
+          },
+          {
+            "byteCount": 128,
+            "bytesPerRow": 32,
+            "height": 4,
+            "level": 7,
+            "offsetBytes": 2796032,
+            "sha256": "b5e467f053d90b92ce5bcb092edfd4efb268d1d042e4274b4b312f50921e414e",
+            "width": 4
+          },
+          {
+            "byteCount": 32,
+            "bytesPerRow": 16,
+            "height": 2,
+            "level": 8,
+            "offsetBytes": 2796160,
+            "sha256": "5c2b68d30805269d8f515d07d806c60a22e9116e107eb7f9e6c5733c94477c8c",
+            "width": 2
+          },
+          {
+            "byteCount": 8,
+            "bytesPerRow": 8,
+            "height": 1,
+            "level": 9,
+            "offsetBytes": 2796192,
+            "sha256": "21c6161ed61c6a9f2a2ad399e1c009f8e400bae17e76f882dc3f0d0860ec7424",
+            "width": 1
+          }
+        ],
+        "mipRule": "boxFloat32HalfV1",
+        "preparation": {
+          "matrixBits": [
+            1062374622,
+            1043713162,
+            846934414,
+            1023932063,
+            1064796310,
+            3004016349,
+            1015804119,
+            1033127196,
+            1063851989
+          ],
+          "quantization": "float32ToHalfRNTEV1",
+          "rowConversion": "bottomUpToTopDownV1",
+          "sourceArraySHA256": "096fc64b3086903ca7cf8b8e208ab4c4f28536f6eacc0d7800c4c167213b891b",
+          "sourceConfigSHA256": "df5714c85d5afb5e9762281503a0c48a9f65dadb22d32a3aee50c454a0821f62",
+          "transform": "linearRec709ToDisplayP3SourceConfigV1"
+        },
+        "rowOrder": "topDown",
+        "schemaVersion": 1,
+        "storage": "rgba16FloatLE"
+      },
+      "width": 512
+    },
+    {
+      "channels": 4,
+      "colorSpace": "Non-Color",
+      "dependencies": [],
+      "estimatedDecodedBytes": 2796200,
+      "format": "application/x-native29-rgba16f-mips",
+      "height": 512,
+      "id": "tex-planter5-normal-rgba16f-r1-fdca8b9a42773453",
+      "kind": "texture",
+      "mipLevels": 10,
+      "path": "textures/planter5/r1/normal-fdca8b9a42773453.rgba16f",
+      "residencyGroup": "planter5-four-image-pb-r1",
+      "semantic": "raw",
+      "sha256": "fdca8b9a42773453fb0490048f5e3378c8aefd642f0f92a27cb40e8270dc6d51",
+      "suppliedTextureMips": {
+        "alphaMode": "one",
+        "interpretation": "sourceNonColorRGB",
+        "levels": [
+          {
+            "byteCount": 2097152,
+            "bytesPerRow": 4096,
+            "height": 512,
+            "level": 0,
+            "offsetBytes": 0,
+            "sha256": "013b1ddb612834b294f376a1b7e52d3d4f44e48b66fcea61996712d9fe30f3fe",
+            "width": 512
+          },
+          {
+            "byteCount": 524288,
+            "bytesPerRow": 2048,
+            "height": 256,
+            "level": 1,
+            "offsetBytes": 2097152,
+            "sha256": "f6971ebaa5f83a16ea03f7dbdb1c4bdfb95dc65766287f8548aa19b6a0a466a6",
+            "width": 256
+          },
+          {
+            "byteCount": 131072,
+            "bytesPerRow": 1024,
+            "height": 128,
+            "level": 2,
+            "offsetBytes": 2621440,
+            "sha256": "ac9cd5d4d587e2d583e42b9273af7c4160af048ab0c76fd52194b34f42009680",
+            "width": 128
+          },
+          {
+            "byteCount": 32768,
+            "bytesPerRow": 512,
+            "height": 64,
+            "level": 3,
+            "offsetBytes": 2752512,
+            "sha256": "b076f6940cc54fbcadaad48ded8e2a7609d820d0e38c145c82fa08fc026d712a",
+            "width": 64
+          },
+          {
+            "byteCount": 8192,
+            "bytesPerRow": 256,
+            "height": 32,
+            "level": 4,
+            "offsetBytes": 2785280,
+            "sha256": "cdb5e622a02680e170f23514bbee48439fc4f6140510e952ad99600a1b99f1a8",
+            "width": 32
+          },
+          {
+            "byteCount": 2048,
+            "bytesPerRow": 128,
+            "height": 16,
+            "level": 5,
+            "offsetBytes": 2793472,
+            "sha256": "7e6660945f2df084951c9cac8a690ceded09f87b04512a9145efcba53580a759",
+            "width": 16
+          },
+          {
+            "byteCount": 512,
+            "bytesPerRow": 64,
+            "height": 8,
+            "level": 6,
+            "offsetBytes": 2795520,
+            "sha256": "bb75f6e5b28760934c8f6af3fc5b56fa6c343bf74d0f0be0da9a92591374c927",
+            "width": 8
+          },
+          {
+            "byteCount": 128,
+            "bytesPerRow": 32,
+            "height": 4,
+            "level": 7,
+            "offsetBytes": 2796032,
+            "sha256": "6c3b4f5460a2ba17d180c059d07aee0b4cf4bb61c446baf4d41b8fe969751bfc",
+            "width": 4
+          },
+          {
+            "byteCount": 32,
+            "bytesPerRow": 16,
+            "height": 2,
+            "level": 8,
+            "offsetBytes": 2796160,
+            "sha256": "18f45d1e335ccaf93258ba2f70f4a20e7331b8d1d2a540870c498ed6cbe8c2a2",
+            "width": 2
+          },
+          {
+            "byteCount": 8,
+            "bytesPerRow": 8,
+            "height": 1,
+            "level": 9,
+            "offsetBytes": 2796192,
+            "sha256": "32093804c83d55508d718ee3fe6145b770caa86d724e9cfe005de408b3ccf3ef",
+            "width": 1
+          }
+        ],
+        "mipRule": "boxFloat32HalfV1",
+        "preparation": {
+          "matrixBits": [],
+          "quantization": "float32ToHalfRNTEV1",
+          "rowConversion": "bottomUpToTopDownV1",
+          "sourceArraySHA256": "526cfbc7988e4d4189df40d069ec0c54833fd3405e7cda94213c4687045d2477",
+          "sourceConfigSHA256": "df5714c85d5afb5e9762281503a0c48a9f65dadb22d32a3aee50c454a0821f62",
+          "transform": "identityRGBV1"
+        },
+        "rowOrder": "topDown",
+        "schemaVersion": 1,
+        "storage": "rgba16FloatLE"
+      },
+      "width": 512
+    },
+    {
+      "channels": 4,
+      "colorSpace": "Non-Color",
+      "dependencies": [],
+      "estimatedDecodedBytes": 2796200,
+      "format": "application/x-native29-rgba16f-mips",
+      "height": 512,
+      "id": "tex-planter5-roughness-rgba16f-r1-80bfc8a9d4209314",
+      "kind": "texture",
+      "mipLevels": 10,
+      "path": "textures/planter5/r1/roughness-80bfc8a9d4209314.rgba16f",
+      "residencyGroup": "planter5-four-image-pb-r1",
+      "semantic": "raw",
+      "sha256": "80bfc8a9d42093148bb90680d550d11f71d47d7f4704e1b411f4d7a7da5aab69",
+      "suppliedTextureMips": {
+        "alphaMode": "one",
+        "interpretation": "sourceNonColorRGB",
+        "levels": [
+          {
+            "byteCount": 2097152,
+            "bytesPerRow": 4096,
+            "height": 512,
+            "level": 0,
+            "offsetBytes": 0,
+            "sha256": "b6a4fbade52c3cb9e2fbbfe879062996a3af721702ca49841376f90e5c524f8e",
+            "width": 512
+          },
+          {
+            "byteCount": 524288,
+            "bytesPerRow": 2048,
+            "height": 256,
+            "level": 1,
+            "offsetBytes": 2097152,
+            "sha256": "d30af1fc7dfa9258e6c525e75461962dc0c089dbab75dbf46a8c5f4d3fb806da",
+            "width": 256
+          },
+          {
+            "byteCount": 131072,
+            "bytesPerRow": 1024,
+            "height": 128,
+            "level": 2,
+            "offsetBytes": 2621440,
+            "sha256": "f6d5c3b5937f9a09afb385a91170f4bb178e18b4126f0f1d06c046ca2e549543",
+            "width": 128
+          },
+          {
+            "byteCount": 32768,
+            "bytesPerRow": 512,
+            "height": 64,
+            "level": 3,
+            "offsetBytes": 2752512,
+            "sha256": "1867a380ce211980cd78f2e177f0840e64f88e7aebd1f7f41309004be2db1490",
+            "width": 64
+          },
+          {
+            "byteCount": 8192,
+            "bytesPerRow": 256,
+            "height": 32,
+            "level": 4,
+            "offsetBytes": 2785280,
+            "sha256": "d294bd90645fbf34c9228ff22077404a573ebeeb94791784e7dcf646a0f796b1",
+            "width": 32
+          },
+          {
+            "byteCount": 2048,
+            "bytesPerRow": 128,
+            "height": 16,
+            "level": 5,
+            "offsetBytes": 2793472,
+            "sha256": "f0021f583d7c863f1505ee12a84b62c6eaa66242acbf325560919a689bff90dc",
+            "width": 16
+          },
+          {
+            "byteCount": 512,
+            "bytesPerRow": 64,
+            "height": 8,
+            "level": 6,
+            "offsetBytes": 2795520,
+            "sha256": "8c3148c574e86d7551ebe1f9f7bf7db48fca1693274f10dc27a09575dece5ccc",
+            "width": 8
+          },
+          {
+            "byteCount": 128,
+            "bytesPerRow": 32,
+            "height": 4,
+            "level": 7,
+            "offsetBytes": 2796032,
+            "sha256": "4db5cf79eca315aa935d3ae6f6a881f15788e3615522f76a1f49554088b13dc6",
+            "width": 4
+          },
+          {
+            "byteCount": 32,
+            "bytesPerRow": 16,
+            "height": 2,
+            "level": 8,
+            "offsetBytes": 2796160,
+            "sha256": "3f885100c65e1afe5d7cdd03f1be8d09590548219038f5e69b0e9e274d061794",
+            "width": 2
+          },
+          {
+            "byteCount": 8,
+            "bytesPerRow": 8,
+            "height": 1,
+            "level": 9,
+            "offsetBytes": 2796192,
+            "sha256": "d71f675e2163e72bc7c938a8c8ebbb23decbb058df33bf1dc68436e989d89f72",
+            "width": 1
+          }
+        ],
+        "mipRule": "boxFloat32HalfV1",
+        "preparation": {
+          "matrixBits": [],
+          "quantization": "float32ToHalfRNTEV1",
+          "rowConversion": "bottomUpToTopDownV1",
+          "sourceArraySHA256": "af9e06d9e3ef8df7cb3e463320a9b9d375447a14c2233a891084f38a83e2f091",
+          "sourceConfigSHA256": "df5714c85d5afb5e9762281503a0c48a9f65dadb22d32a3aee50c454a0821f62",
+          "transform": "identityRGBV1"
+        },
+        "rowOrder": "topDown",
+        "schemaVersion": 1,
+        "storage": "rgba16FloatLE"
+      },
+      "width": 512
+    },
+    {
+      "channels": 4,
+      "colorSpace": "Non-Color",
+      "dependencies": [],
+      "estimatedDecodedBytes": 2796200,
+      "format": "application/x-native29-rgba16f-mips",
+      "height": 512,
+      "id": "tex-planter5-metallic-rgba16f-r1-48f7a5ccc00f31a7",
+      "kind": "texture",
+      "mipLevels": 10,
+      "path": "textures/planter5/r1/metallic-48f7a5ccc00f31a7.rgba16f",
+      "residencyGroup": "planter5-four-image-pb-r1",
+      "semantic": "raw",
+      "sha256": "48f7a5ccc00f31a75a76eb1f97ae4f3793a1aea8c9995f35e1d9b35641f1a405",
+      "suppliedTextureMips": {
+        "alphaMode": "one",
+        "interpretation": "sourceNonColorRGB",
+        "levels": [
+          {
+            "byteCount": 2097152,
+            "bytesPerRow": 4096,
+            "height": 512,
+            "level": 0,
+            "offsetBytes": 0,
+            "sha256": "83621c9351fab94688f08d30d066c751543aec4f4e4eba78b50c4ac2e47b5d10",
+            "width": 512
+          },
+          {
+            "byteCount": 524288,
+            "bytesPerRow": 2048,
+            "height": 256,
+            "level": 1,
+            "offsetBytes": 2097152,
+            "sha256": "78dbd4fe3187aae8758cd23938b3774694c544a27c83cbd1bde7dfa960bb3342",
+            "width": 256
+          },
+          {
+            "byteCount": 131072,
+            "bytesPerRow": 1024,
+            "height": 128,
+            "level": 2,
+            "offsetBytes": 2621440,
+            "sha256": "ab21184e45fe7e07443094a1294c19c7a6337dc67d0caa3fc1155ab73792eb28",
+            "width": 128
+          },
+          {
+            "byteCount": 32768,
+            "bytesPerRow": 512,
+            "height": 64,
+            "level": 3,
+            "offsetBytes": 2752512,
+            "sha256": "3bbc1d0963747bbf58ed32b070bce89f481cfd59c3d47fb54a59e1acf0d36d76",
+            "width": 64
+          },
+          {
+            "byteCount": 8192,
+            "bytesPerRow": 256,
+            "height": 32,
+            "level": 4,
+            "offsetBytes": 2785280,
+            "sha256": "5dbb82db54a165a69ac390124068c2cbcc469d7e946cdf4e5e35ba33e6fd2eec",
+            "width": 32
+          },
+          {
+            "byteCount": 2048,
+            "bytesPerRow": 128,
+            "height": 16,
+            "level": 5,
+            "offsetBytes": 2793472,
+            "sha256": "1754d962d53765dc6918b959ab7f628bfbd9a68ffee06ebe50df66b437ed3876",
+            "width": 16
+          },
+          {
+            "byteCount": 512,
+            "bytesPerRow": 64,
+            "height": 8,
+            "level": 6,
+            "offsetBytes": 2795520,
+            "sha256": "e70f6110e50557308b5de4fb1c4199518c4c2ed448554e9225c2acb92b82984b",
+            "width": 8
+          },
+          {
+            "byteCount": 128,
+            "bytesPerRow": 32,
+            "height": 4,
+            "level": 7,
+            "offsetBytes": 2796032,
+            "sha256": "5457986f695ea060780c4ea2ffcd3972a3566bd666f22a6f05bc9ac1d7b44ac1",
+            "width": 4
+          },
+          {
+            "byteCount": 32,
+            "bytesPerRow": 16,
+            "height": 2,
+            "level": 8,
+            "offsetBytes": 2796160,
+            "sha256": "e4bb455bdce8a3833d93ae19526a5268a4edffbeb7519043395e56c57fffbfec",
+            "width": 2
+          },
+          {
+            "byteCount": 8,
+            "bytesPerRow": 8,
+            "height": 1,
+            "level": 9,
+            "offsetBytes": 2796192,
+            "sha256": "9ca57f625e51b91640c8180ca9fbd1b00afa93baffe0b3cf5322b9d66af93829",
+            "width": 1
+          }
+        ],
+        "mipRule": "boxFloat32HalfV1",
+        "preparation": {
+          "matrixBits": [],
+          "quantization": "float32ToHalfRNTEV1",
+          "rowConversion": "bottomUpToTopDownV1",
+          "sourceArraySHA256": "a10e26d83be400ffa929891f8036ddb0838056a55387ddc893a66c336a669e03",
+          "sourceConfigSHA256": "df5714c85d5afb5e9762281503a0c48a9f65dadb22d32a3aee50c454a0821f62",
+          "transform": "identityRGBV1"
+        },
+        "rowOrder": "topDown",
+        "schemaVersion": 1,
+        "storage": "rgba16FloatLE"
+      },
+      "width": 512
+    }
+  ],
+  "schemaVersion": 1
+}

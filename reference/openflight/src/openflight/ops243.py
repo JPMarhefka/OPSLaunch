@@ -1,0 +1,2283 @@
+"""
+OPS243-A Doppler Radar Driver for Golf Launch Monitor.
+
+This module provides a Python interface to the OmniPreSense OPS243-A
+short-range radar sensor over either transport it offers:
+
+- USB CDC-ACM (``/dev/ttyACM*``). The host baud setting is nominal; the
+  link is not rate-limited by it.
+- The 3.3V UART on the J3 header (``/dev/ttyAMA0`` on a Pi 5). Here baud
+  is the real wire rate, the factory default is 19,200, and a 40.6KB I/Q
+  dump takes 21s at that rate — so the driver negotiates up to 230,400
+  (``I5``) on connect. See ``negotiate_uart_baud``.
+
+Only one transport is live at a time: per AN-010-AD, enumerating USB
+silences the UART.
+
+Key specs for golf application:
+- Speed accuracy: +/- 0.5%
+- Direction reporting (inbound/outbound)
+- Detection range: 50-100m (RCS=10), ~4-5m for golf ball sized objects
+
+Recommended golf configuration (per OmniPreSense AN-027):
+- 30ksps sample rate (max ~208 mph, sufficient for all golf)
+- 128 buffer size
+- FFT 4096 (X=32) for ±0.1 mph resolution at ~56 Hz report rate
+- Positioning: 6-8 feet behind ball, 10° upward angle
+
+Speed limits by sample rate:
+- 10kHz (SX): max 69.5 mph  - too slow for golf
+- 20kHz (S2): max 139 mph   - marginal for fast shots
+- 30kHz (S=30): max 208 mph - RECOMMENDED for golf
+- 50kHz (SL): max 347 mph   - overkill, lower resolution
+- 100kHz (SC): max 695 mph  - overkill
+"""
+
+import json
+import logging
+import re
+import time
+from dataclasses import dataclass
+from enum import Enum
+from typing import List, Optional
+
+import serial
+import serial.tools.list_ports
+
+from .serial_latency import log_usb_serial_latency_timer
+
+# Configure logging for raw radar data
+logger = logging.getLogger("ops243")
+raw_logger = logging.getLogger("ops243.raw")
+
+# UART baud rates and their API command (AN-010-AD p19). The datasheet's
+# claim of a 57,600 default topping out at 115,200 is stale; OmniPreSense
+# confirmed 19,200 default and I5=230,400 on the non-WiFi 10-pin header.
+UART_BAUD_COMMANDS = {
+    9600: "I1",
+    19200: "I2",
+    57600: "I3",
+    115200: "I4",
+    230400: "I5",
+    460800: "I6",
+    2_000_000: "I7",
+}
+
+# Device-name fragments that mean "raw UART", not USB-serial. A raw UART
+# has no USB descriptors, so it can neither be auto-detected by VID nor
+# assumed to be at any particular baud.
+_UART_PORT_PREFIXES = ("ttyAMA", "ttyS", "serial0", "serial1")
+
+
+def is_uart_port(port: Optional[str]) -> bool:
+    """Return True when ``port`` names a raw UART rather than USB-serial.
+
+    Used to decide whether baud is a real wire rate that must be
+    negotiated (UART) or a nominal CDC-ACM setting (USB).
+    """
+    if not port:
+        return False
+    name = port.rsplit("/", 1)[-1]
+    return name.startswith(_UART_PORT_PREFIXES)
+
+
+# Global flag to control raw reading console output
+_show_raw_readings = False
+
+
+def set_show_raw_readings(enabled: bool):
+    """Enable/disable printing raw radar readings to console."""
+    global _show_raw_readings  # pylint: disable=global-statement
+    _show_raw_readings = enabled
+
+
+_CLOCK_RE = re.compile(r'"?Clock"?\s*:\s*"?(-?\d+(?:\.\d+)?)"?')
+
+
+def _parse_ops_clock(response: str) -> Optional[float]:
+    """Pull the numeric clock value (seconds since power-on) from a C? reply.
+
+    The OPS243 answers C? with e.g. ``{"Clock":"137.429"}``. Clock resolution
+    varies by firmware (some report whole seconds), so the caller keeps the raw
+    reply; here we only extract the value. Returns None when no value is found.
+    """
+    if not response:
+        return None
+    match = _CLOCK_RE.search(response)
+    if not match:
+        return None
+    try:
+        return float(match.group(1))
+    except ValueError:
+        return None
+
+
+class SpeedUnit(Enum):
+    """Speed units supported by OPS243-A."""
+
+    MPS = "UM"  # meters per second (default)
+    MPH = "US"  # miles per hour
+    KPH = "UK"  # kilometers per hour
+    FPS = "UF"  # feet per second
+    CMS = "UC"  # centimeters per second
+
+
+class Direction(Enum):
+    """Direction of detected object."""
+
+    INBOUND = "inbound"
+    OUTBOUND = "outbound"
+    UNKNOWN = "unknown"
+
+
+@dataclass
+class SpeedReading:
+    """A single speed reading from the radar."""
+
+    speed: float
+    direction: Direction
+    magnitude: Optional[float] = None
+    timestamp: Optional[float] = None
+    unit: str = "mph"
+
+
+class OPS243Radar:
+    """
+    Driver for OPS243-A Doppler radar sensor.
+
+    Production mode uses rolling buffer capture exclusively.
+
+    Example usage:
+        radar = OPS243Radar()
+        radar.connect()
+        radar.configure_for_rolling_buffer()
+
+        # Wait for hardware trigger (sound trigger via HOST_INT)
+        response = radar.wait_for_hardware_trigger()
+
+        # Re-arm for next capture
+        radar.rearm_rolling_buffer()
+    """
+
+    # Default serial settings per datasheet
+    DEFAULT_BAUD = 57600
+    DEFAULT_TIMEOUT = 1.0
+
+    # Target rate on the J3 UART. At 230,400 a dump moves in ~1.8s; the
+    # 19,200 factory default would take 21s and miss every shot.
+    DEFAULT_UART_BAUD = 230400
+
+    # Probe order when connecting over UART. The target comes first (an
+    # already-configured board is the common case), then the factory
+    # default, then the rest fastest-first.
+    BAUD_PROBE_ORDER = (230400, 19200, 115200, 57600, 9600, 460800, 2_000_000)
+
+    # Measured size of one rolling-buffer dump: 40,556 bytes of JSON for
+    # 4096 I + 4096 Q samples, plus margin for whitespace and timing lines.
+    DUMP_BYTES = 45000
+
+    # SZ firmware can emit speed/magnitude records after its WindowFunction
+    # and correction-factor metadata.  Treat that metadata as a lower bound,
+    # then wait for a quiet gap so the re-arm path does not discard the tail.
+    SZ_COMPLETION_QUIET_S = 0.75
+
+    # Bound every serial write. A radar that is mid-dump (e.g. HOST_INT
+    # re-asserted by the ball hitting the net) stops servicing commands;
+    # without a write timeout, serial.write() blocks the capture thread
+    # forever (observed in the field via py-spy: thread wedged in
+    # serialposix write inside read_clock_sync).
+    SERIAL_WRITE_TIMEOUT_S = 2.0
+
+    # Re-arm drain budget: a straggling dump finishes in well under this;
+    # anything still streaming past it means the radar is continuously
+    # sending (immediate re-triggers or streaming-mode fallback) and the
+    # drain must bail out loudly instead of hanging the monitor thread.
+    REARM_DRAIN_TIMEOUT_S = 5.0
+
+    # Common USB identifiers for OPS243
+    VENDOR_IDS = [0x0483]  # STMicroelectronics
+
+    def __init__(
+        self,
+        port: Optional[str] = None,
+        baud: int = DEFAULT_BAUD,
+        *,
+        uart_baud: int = DEFAULT_UART_BAUD,
+        negotiate_baud: Optional[bool] = None,
+    ):
+        """
+        Initialize radar driver.
+
+        Args:
+            port: Serial port ('/dev/ttyACM0' for USB, '/dev/ttyAMA0' for
+                the J3 UART). If None, auto-detect USB only — a raw UART
+                has no USB descriptors to auto-detect.
+            baud: Baud rate to open with (default 57600 per datasheet).
+                Over UART this is only the first probe candidate;
+                ``self.baud`` ends up at whatever rate was negotiated.
+            uart_baud: Target UART rate to negotiate to (default 230400).
+            negotiate_baud: Force baud negotiation on/off. Default None
+                means "negotiate iff the port is a raw UART".
+        """
+        self.port = port
+        self.baud = baud
+        self.uart_baud = uart_baud
+        self._negotiate_baud = negotiate_baud
+        self.serial: Optional[serial.Serial] = None
+        self._unit = "mph"
+        self._json_mode = False
+        self._magnitude_enabled = False
+        self._continuous_sampling_processing_enabled = False
+        # Set after a failed internal-trigger re-arm.  The next hardware
+        # wait must discard any trailing board records until a fresh I/Q
+        # capture starts, or a stale SZ tail can be mistaken for a shot.
+        self._hardware_trigger_recovery_required = False
+        # UART reads can split one JSON report across multiple USB packets.
+        # Keep the incomplete tail until its line terminator arrives.
+        self._speed_read_buffer = ""
+        # Set by trigger_capture() when a USB/UART read race occurs. The
+        # speed trigger uses it to classify a failed raw capture without
+        # crashing kiosk mode.
+        self.last_capture_receive_error: Optional[str] = None
+        self.last_hardware_trigger_first_byte_timestamp: Optional[float] = None
+        self.last_hardware_trigger_wait_ms: Optional[float] = None
+        self.last_hardware_trigger_dump_ms: Optional[float] = None
+        self.last_hardware_trigger_total_ms: Optional[float] = None
+        self.last_rearm_latency_ms: Optional[float] = None
+        self.transport: Optional[str] = None
+        self.baud_is_nominal: Optional[bool] = None
+        self.device_baud_query: Optional[str] = None
+        self.last_internal_speed_trigger_verification: Optional[dict] = None
+        # Most recent OPS-clock -> host-epoch sync (see read_clock_sync).
+        self.last_clock_sync: Optional[dict] = None
+
+    @staticmethod
+    def find_radar_ports() -> List[str]:
+        """
+        Find potential OPS243 radar ports.
+
+        Returns:
+            List of port names that might be OPS243 devices
+        """
+        # A Pi can have more than one CDC-ACM device attached (for example a
+        # second radar or a USB debug adapter).  The old implementation
+        # returned whatever the kernel enumerated first, which made
+        # ``/dev/ttyACM0`` win even when the OPS243 was ``/dev/ttyACM1``.
+        # Prefer the OPS243's known USB identity/description and only use a
+        # generic ACM candidate as a fallback.
+        identified_ports = []
+        generic_acm_ports = []
+        for port in serial.tools.list_ports.comports():
+            device = getattr(port, "device", "")
+            description = getattr(port, "description", "") or ""
+            is_identified = (
+                getattr(port, "vid", None) in OPS243Radar.VENDOR_IDS
+                or "omnipresense" in description.lower()
+            )
+            if is_identified:
+                identified_ports.append(device)
+            elif "ACM" in device:
+                generic_acm_ports.append(device)
+        return identified_ports + generic_acm_ports
+
+    def connect(self, timeout: float = DEFAULT_TIMEOUT) -> bool:
+        """
+        Connect to the radar sensor.
+
+        Over USB this opens the port and drains any stale dump. Over the
+        J3 UART it also negotiates baud, because the board's actual rate is
+        unknown at connect time (19,200 from the factory, or whatever a
+        previous session left in flash).
+
+        Args:
+            timeout: Serial read timeout in seconds
+
+        Returns:
+            True if connection successful
+        """
+        auto_detect = self.port is None
+        if auto_detect:
+            ports = self.find_radar_ports()
+            if not ports:
+                raise ConnectionError(
+                    "No OPS243 radar found on USB. If it is wired to the Pi GPIO "
+                    "UART (J3 pins 6/7), pass the port explicitly — e.g. "
+                    "--radar-port /dev/ttyAMA0 — since a raw UART has no USB "
+                    "descriptors to auto-detect."
+                )
+            logger.info("[OPS] Auto-detected serial candidates: %s", ", ".join(ports))
+
+        candidates = ports if auto_detect else [self.port]
+        last_error = None
+        for candidate in candidates:
+            self.port = candidate
+            try:
+                self._open_serial(self.baud, timeout)
+                if self._should_negotiate_baud():
+                    self.negotiate_uart_baud(timeout=timeout)
+                    try:
+                        self.device_baud_query = self.query_uart_baud()
+                    except (OSError, serial.SerialException) as error:
+                        logger.warning("[OPS] UART baud query failed: %s", error)
+                self._log_transport()
+                # Drain any in-progress dump (e.g. radar triggered while no software was
+                # running). Opening the port unblocks the radar's UART TX, so we read until
+                # silence before probing an auto-detected USB candidate.
+                self._drain_serial()
+
+                # A lone CDC device is the normal OPS243 setup.  Some radar
+                # firmware does not answer ``?V`` while it is still in its
+                # persistent rolling-buffer state, so do not reject the only
+                # candidate before the normal PI/configuration sequence gets
+                # a chance to run.  Probe only when there is an ambiguity to
+                # resolve between multiple USB serial devices.
+                if auto_detect and len(candidates) > 1 and not is_uart_port(self.port):
+                    version = self._probe_firmware_version()
+                    if version is None:
+                        raise ConnectionError(
+                            f"{self.port} did not answer the OPS243 firmware probe"
+                        )
+                    logger.info(
+                        "[OPS] Auto-selected OPS243 port=%s (firmware %s)",
+                        self.port,
+                        version,
+                    )
+                return True
+            except (ConnectionError, OSError, serial.SerialException) as error:
+                last_error = error
+                if auto_detect:
+                    logger.warning("[OPS] Rejecting serial candidate %s: %s", self.port, error)
+                    self.disconnect()
+                    continue
+                raise ConnectionError(f"Failed to connect to {self.port}: {error}") from error
+
+        self.port = None
+        raise ConnectionError(
+            "No auto-detected USB serial port answered as an OPS243 radar"
+        ) from last_error
+
+    def _open_serial(self, baud: int, timeout: float = DEFAULT_TIMEOUT):
+        """(Re)open ``self.port`` at ``baud``, closing any existing handle."""
+        if self.serial is not None and getattr(self.serial, "is_open", False):
+            self.serial.close()
+        self.serial = serial.Serial(
+            port=self.port,
+            baudrate=baud,
+            timeout=timeout,
+            write_timeout=self.SERIAL_WRITE_TIMEOUT_S,
+            bytesize=serial.EIGHTBITS,
+            parity=serial.PARITY_NONE,
+            stopbits=serial.STOPBITS_ONE,
+        )
+        self.baud = baud
+
+    def _should_negotiate_baud(self) -> bool:
+        """Whether to run baud negotiation for the current port."""
+        if self._negotiate_baud is not None:
+            return self._negotiate_baud
+        return is_uart_port(self.port)
+
+    def _log_transport(self):
+        """Log which transport we came up on, plus its timing-relevant facts."""
+        self.transport = "uart" if is_uart_port(self.port) else "usb"
+        self.baud_is_nominal = self.transport == "usb"
+        if self.transport == "uart":
+            logger.info(
+                "[OPS] Transport=uart port=%s baud=%d (dump ~%.1fs)",
+                self.port,
+                self.baud,
+                self.DUMP_BYTES / self.bytes_per_second,
+            )
+            return
+        logger.info("[OPS] Transport=usb port=%s baud=%d (nominal)", self.port, self.baud)
+        log_usb_serial_latency_timer(logger, "OPS", self.port)
+
+    def get_transport_diagnostics(self) -> dict:
+        """Return the resolved port and baud facts needed to diagnose captures.
+
+        USB CDC serial ignores the host baud setting, so its value is marked
+        nominal.  On the GPIO UART, ``baud`` is the verified wire rate after
+        negotiation and ``uart_baud_target`` is the requested steady-state
+        rate.
+        """
+        transport = getattr(self, "transport", None)
+        if transport is None:
+            transport = "uart" if is_uart_port(getattr(self, "port", None)) else "usb"
+        return {
+            "port": getattr(self, "port", None),
+            "transport": transport,
+            "baud": getattr(self, "baud", self.DEFAULT_BAUD),
+            "baud_is_nominal": (
+                getattr(self, "baud_is_nominal", None)
+                if getattr(self, "baud_is_nominal", None) is not None
+                else transport == "usb"
+            ),
+            "uart_baud_target": getattr(self, "uart_baud", self.DEFAULT_UART_BAUD),
+            "device_baud_query": getattr(self, "device_baud_query", None),
+        }
+
+    @property
+    def bytes_per_second(self) -> float:
+        """Wire throughput at the current baud, 8N1 (10 bits per byte)."""
+        baud = getattr(self, "baud", None) or self.DEFAULT_BAUD
+        return max(1.0, baud / 10.0)
+
+    def transfer_budget_s(self, floor: float, safety: float = 1.5, overhead: float = 1.0) -> float:
+        """Seconds to allow for one dump, at least ``floor``.
+
+        Over UART a dump takes ``DUMP_BYTES / (baud / 10)`` seconds — 1.8s at
+        230,400, 21s at 19,200 — so the tuned constants become floors that
+        scale up when the negotiated rate is slow. Without this, a failed
+        negotiation would truncate every capture instead of merely running
+        slowly.
+
+        Over USB the host baud is nominal and the link is not rate-limited by
+        it (CDC-ACM moves a dump in ~4-5s regardless), so scaling from 57,600
+        would inflate every timeout for no reason. There the floor stands.
+        """
+        if not is_uart_port(getattr(self, "port", None)):
+            return floor
+        return max(floor, self.DUMP_BYTES / self.bytes_per_second * safety + overhead)
+
+    def query_uart_baud(self) -> str:
+        """Return the radar's raw ``I?`` reply (baud + oversampling setting).
+
+        Reported verbatim because AN-010-AD does not document the reply
+        format; it is for logs and diagnostics, not for control flow.
+        """
+        return self._send_command("I?")
+
+    def negotiate_uart_baud(self, timeout: float = DEFAULT_TIMEOUT) -> int:
+        """Find the rate the radar is actually talking at, then raise it.
+
+        Probes ``BAUD_PROBE_ORDER`` with ``?V`` — the one command whose
+        reply format is known — and accepts the first rate that answers with
+        a parseable ``{"Version": ...}``. Framing garbage from a wrong-rate
+        read cannot produce that, so a match is unambiguous.
+
+        Returns the negotiated baud, also left on ``self.baud``.
+        """
+        order = [self.uart_baud] + [b for b in self.BAUD_PROBE_ORDER if b != self.uart_baud]
+
+        found = None
+        for candidate in order:
+            self._open_serial(candidate, timeout)
+            version = self._probe_firmware_version()
+            if version is not None:
+                found = candidate
+                logger.info("[OPS] UART answered at %d baud (firmware %s)", candidate, version)
+                break
+            logger.debug("[OPS] No valid reply at %d baud", candidate)
+
+        if found is None:
+            raise ConnectionError(
+                f"No reply from OPS243 on {self.port} at any of "
+                f"{', '.join(str(b) for b in order)} baud. Check that TX/RX are "
+                "crossed (J3 pin 7 -> Pi RXD0, Pi TXD0 -> J3 pin 6), that 5V and "
+                "ground are connected (J3 pins 9/10), that the OPS USB cable is "
+                "UNPLUGGED (enumerating USB silences the UART), and that the Linux "
+                "serial console is disabled on this port."
+            )
+
+        if found != self.uart_baud:
+            self._raise_uart_baud(found, self.uart_baud, timeout)
+
+        return self.baud
+
+    def _raise_uart_baud(self, current: int, target: int, timeout: float):
+        """Switch the radar from ``current`` to ``target`` baud and verify.
+
+        On failure the port is reopened at ``current`` and a warning logged
+        rather than raising: a slow link still measures shots (the derived
+        timeouts absorb it), so degraded operation beats none.
+        """
+        command = UART_BAUD_COMMANDS.get(target)
+        if command is None:
+            logger.warning(
+                "[OPS] %d is not a supported UART baud (%s) — staying at %d",
+                target,
+                ", ".join(str(b) for b in sorted(UART_BAUD_COMMANDS)),
+                current,
+            )
+            return
+
+        logger.info("[OPS] Switching UART %d -> %d baud (%s)", current, target, command)
+        self.serial.write(command.encode("ascii"))
+        self.serial.flush()
+        time.sleep(0.2)
+
+        self._open_serial(target, timeout)
+        if self._probe_firmware_version() is not None:
+            return
+
+        logger.warning(
+            "[OPS] Radar did not answer at %d baud after %s — reverting to %d. "
+            "A dump will take ~%.0fs; expect slow shot-to-shot cadence.",
+            target,
+            command,
+            current,
+            self.DUMP_BYTES / (current / 10.0),
+        )
+        self._open_serial(current, timeout)
+
+    def _probe_firmware_version(self) -> Optional[str]:
+        """Return the firmware version if the radar answers ``?V``, else None.
+
+        The probe behind baud negotiation: at a wrong baud the reply is
+        framing garbage that will not parse as JSON containing "Version".
+        """
+        try:
+            response = self._send_command("?V")
+        except (serial.SerialException, OSError) as exc:
+            logger.debug("[OPS] Probe write failed at %d baud: %s", self.baud, exc)
+            return None
+
+        for line in response.splitlines():
+            line = line.strip()
+            if not line.startswith("{"):
+                continue
+            try:
+                data = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if isinstance(data, dict) and "Version" in data:
+                return str(data["Version"])
+        return None
+
+    def disconnect(self):
+        """Disconnect from the radar sensor."""
+        if self.serial and self.serial.is_open:
+            self.serial.close()
+            self.serial = None
+
+    def _drain_serial(self, quiet_period: float = 0.5, max_wait: Optional[float] = None):
+        """
+        Drain serial port until no data arrives for quiet_period seconds.
+
+        Handles the case where the radar was triggered while no software was
+        running. The radar may be mid-dump (I/Q data streaming out) when we
+        connect. We need to let it finish before sending any commands.
+
+        Args:
+            quiet_period: Seconds of silence before considering drain complete
+            max_wait: Maximum total seconds to wait before giving up. None
+                derives it from baud (floor 5s) so a slow UART link gets
+                long enough to finish a straggling dump.
+        """
+        if max_wait is None:
+            max_wait = self.transfer_budget_s(floor=5.0)
+        start = time.monotonic()
+        drained = 0
+        old_timeout = self.serial.timeout
+        self.serial.timeout = quiet_period
+
+        while time.monotonic() - start < max_wait:
+            chunk = self.serial.read(4096)
+            if not chunk:
+                break  # No data for quiet_period — drain complete
+            drained += len(chunk)
+
+        self.serial.timeout = old_timeout
+        self.serial.reset_input_buffer()
+
+        if drained > 0:
+            logger.info("[OPS] Drained %d bytes of stale data from serial buffer", drained)
+
+    def _send_command(self, cmd: str) -> str:
+        """
+        Send a command to the radar and return response.
+
+        Args:
+            cmd: Two-character command (e.g., "??", "US")
+
+        Returns:
+            Response string from radar
+        """
+        if not self.serial or not self.serial.is_open:
+            raise ConnectionError("Not connected to radar")
+
+        # Clear input buffer
+        self.serial.reset_input_buffer()
+
+        # Send command
+        self.serial.write(cmd.encode("ascii"))
+
+        # For commands that require carriage return
+        # Note: S# commands (trigger split) also need \r
+        if "=" in cmd or ">" in cmd or "<" in cmd or "#" in cmd:
+            self.serial.write(b"\r")
+
+        return self._read_reply().strip()
+
+    def _read_reply(
+        self,
+        first_byte_wait: float = 0.2,
+        quiet_period: float = 0.1,
+        max_wait: Optional[float] = None,
+    ) -> str:
+        """Read a command reply until the radar goes quiet.
+
+        Replaces a fixed post-write sleep followed by a drain that stopped at
+        the first empty ``in_waiting``. That stop condition made reply
+        completeness depend on the reader winning a race against the wire: any
+        gap longer than one poll cycle ended the read mid-reply, and a radar
+        that took longer than the sleep to start answering returned "".
+        Multi-line replies (``??``) and slow wire rates both widen those gaps,
+        so the end of a reply is now defined by sustained silence instead.
+
+        Costs about the same as the old fixed sleep in the common case, since
+        ``quiet_period`` matches what that sleep already spent.
+
+        Args:
+            first_byte_wait: Give up this early if the radar never answers
+                (many commands are silent).
+            quiet_period: Silence that marks the end of a reply.
+            max_wait: Hard ceiling; derived from baud when None.
+        """
+        if max_wait is None:
+            # A command reply is small; 1KB of headroom covers the longest
+            # (`??`) at any baud without stalling on silent commands.
+            max_wait = max(0.5, 1024.0 / self.bytes_per_second + 0.3)
+
+        response = ""
+        start = time.monotonic()
+        last_rx: Optional[float] = None
+
+        while True:
+            now = time.monotonic()
+            if self.serial.in_waiting:
+                response += self.serial.read(self.serial.in_waiting).decode(
+                    "ascii", errors="ignore"
+                )
+                last_rx = now
+            elif last_rx is not None:
+                if now - last_rx >= quiet_period:
+                    break
+            elif now - start >= first_byte_wait:
+                break  # Silent command — nothing to read
+            if now - start >= max_wait:
+                break
+            time.sleep(0.005)
+
+        return response
+
+    def read_clock_sync(
+        self,
+        samples: int = 7,
+        per_read_timeout: float = 0.2,
+        max_sync_duration_s: float = 1.25,
+        sample_interval_s: float = 0.01,
+        store: bool = True,
+    ) -> dict:
+        """Map the OPS internal clock to host epoch via repeated ``C?`` reads.
+
+        The radar stamps its rolling-buffer trigger on an internal clock
+        (``trigger_time``, fractional seconds) that is *immune to USB read
+        latency*. To convert that to a host epoch later we need the offset
+        ``O = host_epoch - radar_clock``.
+
+        Each read is bracketed by ``time.time()`` before and after a *tight*
+        poll for the reply (not the fixed-0.1s ``_send_command`` path), so the
+        radar sampled its clock somewhere inside that bracket. ``offset_s`` is
+        the bracket midpoint minus the radar clock; ``read_latency_ms`` (the
+        bracket width) bounds its uncertainty.
+
+        Some OPS firmware reports ``C?`` in whole seconds while rolling-buffer
+        captures report fractional ``trigger_time`` values. Whole-second reads
+        are not directly usable because their unknown fractional phase can be
+        almost one second off. When the clock is integer-only, this method keeps
+        sampling until it observes a one-second rollover and uses that boundary
+        to estimate the offset. If no precise sync is available, the summary is
+        marked unusable so the trigger path can fall back to first-byte timing.
+
+        Sound-triggered captures use this mapping to convert the radar's
+        internal ``trigger_time`` to host epoch only when
+        ``usable_for_trigger_timestamps`` is true. Returns a summary dict. By
+        default it is also stored on ``self.last_clock_sync``; pass
+        ``store=False`` for diagnostics that should not affect the live timing
+        path. Never raises on a missing/garbled reply.
+        """
+        if not self.serial or not self.serial.is_open:
+            raise ConnectionError("Not connected to radar")
+
+        reads: List[dict] = []
+
+        def read_once() -> bool:
+            self.serial.reset_input_buffer()
+            host_before = time.time()
+            try:
+                self.serial.write(b"C?")
+            except serial.SerialTimeoutException:
+                # Port jammed — radar not servicing commands (likely
+                # mid-dump). Abandon the sync; the caller falls back to
+                # first-byte timing. Retrying writes would only re-block.
+                logger.warning(
+                    "[OPS] Clock sync C? write timed out — port jammed, abandoning clock sync"
+                )
+                return False
+            buf = ""
+            deadline = time.monotonic() + per_read_timeout
+            while time.monotonic() < deadline:
+                waiting = self.serial.in_waiting
+                if waiting:
+                    buf += self.serial.read(waiting).decode("ascii", errors="ignore")
+                    if "}" in buf:  # full JSON reply received
+                        break
+                else:
+                    time.sleep(0.0005)
+            host_after = time.time()
+            host_mid = (host_before + host_after) / 2.0
+            radar_clock = _parse_ops_clock(buf)
+            reads.append(
+                {
+                    "host_before": host_before,
+                    "host_after": host_after,
+                    "host_mid": host_mid,
+                    "read_latency_ms": (host_after - host_before) * 1000.0,
+                    "radar_clock_s": radar_clock,
+                    "offset_s": None if radar_clock is None else host_mid - radar_clock,
+                    "raw": buf.strip(),
+                }
+            )
+            return True
+
+        for idx in range(max(1, samples)):
+            if idx:
+                time.sleep(max(0.0, sample_interval_s))
+            if not read_once():
+                break
+
+        valid = [r for r in reads if r["radar_clock_s"] is not None]
+        has_fractional_clock = any(
+            abs(float(r["radar_clock_s"]) - round(float(r["radar_clock_s"]))) > 1e-6 for r in valid
+        )
+
+        def find_integer_rollover() -> Optional[tuple[dict, dict]]:
+            previous = None
+            for read in valid:
+                if previous is not None:
+                    prev_clock = float(previous["radar_clock_s"])
+                    current_clock = float(read["radar_clock_s"])
+                    if current_clock - prev_clock == 1.0:
+                        return previous, read
+                previous = read
+            return None
+
+        rollover = None if has_fractional_clock else find_integer_rollover()
+        sync_deadline = time.monotonic() + max(0.0, max_sync_duration_s)
+        while valid and not has_fractional_clock and rollover is None:
+            if time.monotonic() >= sync_deadline:
+                break
+            time.sleep(max(0.0, sample_interval_s))
+            if not read_once():
+                break
+            valid = [r for r in reads if r["radar_clock_s"] is not None]
+            rollover = find_integer_rollover()
+
+        best_raw = min(valid, key=lambda r: r["read_latency_ms"]) if valid else None
+        offsets = [r["offset_s"] for r in valid]
+        usable_for_trigger_timestamps = False
+        clock_sync_method = "no_valid_reads"
+        clock_resolution = None
+        best_offset_s = None
+        rollover_uncertainty_ms = None
+
+        if valid and has_fractional_clock:
+            usable_for_trigger_timestamps = True
+            clock_sync_method = "fractional_clock"
+            clock_resolution = "fractional"
+            best_offset_s = best_raw["offset_s"] if best_raw else None
+        elif valid:
+            clock_resolution = "integer"
+            if rollover is not None:
+                before_rollover, after_rollover = rollover
+                rollover_host_mid = (
+                    float(before_rollover["host_mid"]) + float(after_rollover["host_mid"])
+                ) / 2.0
+                best_offset_s = rollover_host_mid - float(after_rollover["radar_clock_s"])
+                rollover_uncertainty_ms = (
+                    float(after_rollover["host_mid"]) - float(before_rollover["host_mid"])
+                ) * 1000.0
+                usable_for_trigger_timestamps = True
+                clock_sync_method = "integer_rollover"
+            else:
+                clock_sync_method = "integer_unusable_no_rollover"
+
+        summary = {
+            "samples": len(reads),
+            "valid_samples": len(valid),
+            "best_offset_s": best_offset_s,
+            "raw_best_offset_s": best_raw["offset_s"] if best_raw else None,
+            "best_read_latency_ms": best_raw["read_latency_ms"] if best_raw else None,
+            "offset_spread_ms": (
+                (max(offsets) - min(offsets)) * 1000.0 if len(offsets) >= 2 else None
+            ),
+            "clock_resolution": clock_resolution,
+            "clock_sync_method": clock_sync_method,
+            "usable_for_trigger_timestamps": usable_for_trigger_timestamps,
+            "rollover_uncertainty_ms": rollover_uncertainty_ms,
+            "reads": reads,
+        }
+        if store:
+            self.last_clock_sync = summary
+        if usable_for_trigger_timestamps:
+            logger.info(
+                "[OPS] Clock sync: method=%s offset=%.3fs best_read_latency=%.1fms "
+                "spread=%sms rollover_uncertainty=%sms (%d/%d valid)",
+                clock_sync_method,
+                best_offset_s,
+                best_raw["read_latency_ms"],
+                "n/a"
+                if summary["offset_spread_ms"] is None
+                else f"{summary['offset_spread_ms']:.1f}",
+                "n/a" if rollover_uncertainty_ms is None else f"{rollover_uncertainty_ms:.1f}",
+                len(valid),
+                len(reads),
+            )
+        elif valid:
+            logger.warning(
+                "[OPS] Clock sync unusable for trigger timestamps: method=%s "
+                "resolution=%s spread=%sms (%d/%d valid); falling back to first-byte timing",
+                clock_sync_method,
+                clock_resolution,
+                "n/a"
+                if summary["offset_spread_ms"] is None
+                else f"{summary['offset_spread_ms']:.1f}",
+                len(valid),
+                len(reads),
+            )
+        else:
+            logger.warning("[OPS] Clock sync: no valid C? responses (%d attempts)", len(reads))
+        return summary
+
+    def get_info(self) -> dict:
+        """
+        Get radar module information.
+
+        Returns:
+            Dict with product, version, settings info
+        """
+        response = self._send_command("??")
+        info = {}
+
+        for line in response.split("\n"):
+            line = line.strip()
+            if line.startswith("{") and line.endswith("}"):
+                try:
+                    data = json.loads(line)
+                    info.update(data)
+                except json.JSONDecodeError:
+                    pass
+
+        return info
+
+    def get_firmware_version(self) -> str:
+        """Get firmware version string."""
+        response = self._send_command("?V")
+        try:
+            data = json.loads(response)
+            return data.get("Version", "unknown")
+        except json.JSONDecodeError:
+            return response
+
+    def set_units(self, unit: SpeedUnit):
+        """
+        Set speed output units.
+
+        Args:
+            unit: SpeedUnit enum value
+        """
+        self._send_command(unit.value)
+        unit_names = {
+            SpeedUnit.MPS: "m/s",
+            SpeedUnit.MPH: "mph",
+            SpeedUnit.KPH: "kph",
+            SpeedUnit.FPS: "fps",
+            SpeedUnit.CMS: "cm/s",
+        }
+        self._unit = unit_names[unit]
+
+    def set_sample_rate(self, rate: int):
+        """
+        Set sampling rate for speed measurement.
+
+        Higher rates allow detecting faster objects but reduce resolution.
+        Max detectable speeds by rate:
+        - 10kHz: 69.5 mph (too slow for golf)
+        - 20kHz: 139.1 mph (marginal for fast shots)
+        - 30kHz: 208.5 mph (RECOMMENDED for golf per OmniPreSense)
+        - 50kHz: 347.7 mph (overkill, lower resolution)
+        - 100kHz: 695.4 mph (overkill)
+
+        Args:
+            rate: Sample rate in samples/second
+                  Common values: 10000, 20000, 30000 (recommended), 50000, 100000
+        """
+        rate_commands = {
+            1000: "SI",
+            5000: "SV",
+            10000: "SX",
+            20000: "S2",
+            50000: "SL",
+            100000: "SC",
+        }
+
+        if rate in rate_commands:
+            self._send_command(rate_commands[rate])
+        else:
+            # Use configurable rate command (S=nn where nn is in ksps)
+            # 30ksps is recommended for golf (S=30)
+            ksps = rate // 1000
+            self._send_command(f"S={ksps}")
+
+    def set_buffer_size(self, size: int):
+        """
+        Set sample buffer size.
+
+        Smaller buffers = faster updates but lower resolution.
+
+        Args:
+            size: Buffer size (128, 256, 512, or 1024)
+        """
+        size_commands = {128: "S(", 256: "S[", 512: "S<", 1024: "S>"}
+        if size in size_commands:
+            self._send_command(size_commands[size])
+
+    def set_min_speed_filter(self, min_speed: float):
+        """
+        Set minimum speed filter - ignore speeds below this.
+
+        Args:
+            min_speed: Minimum speed to report (in current units)
+        """
+        self._send_command(f"R>{min_speed}")
+
+    def set_max_speed_filter(self, max_speed: float):
+        """
+        Set maximum speed filter - ignore speeds above this.
+
+        Args:
+            max_speed: Maximum speed to report (in current units)
+        """
+        self._send_command(f"R<{max_speed}")
+
+    def set_magnitude_filter(self, min_mag: int = 0, max_mag: int = 0):
+        """
+        Set magnitude (signal strength) filter.
+
+        Higher magnitude = larger/closer/more reflective objects.
+
+        Args:
+            min_mag: Minimum magnitude to report (0 = no filter)
+            max_mag: Maximum magnitude to report (0 = no filter)
+        """
+        if min_mag > 0:
+            self._send_command(f"M>{min_mag}")
+        if max_mag > 0:
+            self._send_command(f"M<{max_mag}")
+
+    def set_direction_filter(self, direction: Optional[Direction]):
+        """
+        Filter by direction at the hardware level.
+
+        Per API doc AN-010-AD:
+        - R+ = Inbound Only Direction (toward radar)
+        - R- = Outbound Only Direction (away from radar)
+        - R| = Both directions
+
+        Args:
+            direction: Direction.INBOUND, Direction.OUTBOUND, or None for both
+        """
+        if direction == Direction.INBOUND:
+            cmd = "R+"
+        elif direction == Direction.OUTBOUND:
+            cmd = "R-"
+        else:
+            cmd = "R|"
+
+        logger.info("[OPS] Setting direction filter: %s", cmd)
+        self._send_command(cmd)
+
+    def enable_json_output(self, enabled: bool = True):
+        """
+        Enable/disable JSON formatted output.
+
+        Args:
+            enabled: True for JSON, False for plain numbers
+        """
+        self._send_command("OJ" if enabled else "Oj")
+        self._json_mode = enabled
+
+    def enable_magnitude_report(self, enabled: bool = True):
+        """
+        Enable/disable magnitude reporting with speed.
+
+        Args:
+            enabled: True to include magnitude in readings
+        """
+        self._send_command("OM" if enabled else "Om")
+        self._magnitude_enabled = enabled
+
+    def set_continuous_sampling_processing(self, enabled: bool = True) -> str:
+        """Enable or disable OPS continuous-sampling frame-window processing."""
+        response = self._send_command("SZ" if enabled else "Sz")
+        self._continuous_sampling_processing_enabled = enabled
+        logger.info(
+            "[OPS] Continuous Sampling Raw Data processing %s",
+            "enabled (SZ)" if enabled else "disabled (Sz)",
+        )
+        return response
+
+    @staticmethod
+    def _capture_has_complete_q(response: str) -> bool:
+        """Return whether the JSON Q array is complete in a capture response."""
+        q_index = response.rfind('"Q"')
+        if q_index < 0:
+            return False
+        remaining = response[q_index:]
+        return "]}" in remaining or (
+            remaining.rstrip().endswith("]") and remaining.count("[") == remaining.count("]")
+        )
+
+    @staticmethod
+    def _capture_start_index(response: str) -> Optional[int]:
+        """Return the start of the sample-time JSON object in a capture."""
+        sample_time_index = response.find('"sample_time"')
+        if sample_time_index < 0:
+            return None
+        line_start = response.rfind("\n", 0, sample_time_index) + 1
+        object_start = response.find("{", line_start, sample_time_index + 1)
+        return object_start if object_start >= 0 else None
+
+    @staticmethod
+    def _capture_processing_enabled_from_response(response: str) -> Optional[bool]:
+        """Read an explicit ContinuousSampling status marker when present."""
+        status: Optional[bool] = None
+        for line in response.splitlines():
+            try:
+                payload = json.loads(line.strip())
+            except json.JSONDecodeError:
+                continue
+            if not isinstance(payload, dict) or "ContinuousSampling" not in payload:
+                continue
+            value = str(payload["ContinuousSampling"]).lower()
+            if "enabled" in value:
+                status = True
+            elif "disabled" in value:
+                status = False
+        return status
+
+    @staticmethod
+    def _capture_has_sz_completion_marker(response: str) -> bool:
+        """Return whether SZ ended with its two firmware metadata records.
+
+        The correction-factor record is the completion lower bound for the
+        current response snapshot. Requiring it to be last avoids marking
+        completion early when an older firmware response places WindowFunction
+        metadata before board records; the reader still waits for a quiet gap
+        because some firmware emits more records afterward.
+        """
+        window_seen = False
+        correction_seen = False
+        last_payload = None
+        for line in response.splitlines():
+            if not line.strip():
+                continue
+            try:
+                payload = json.loads(line.strip())
+            except json.JSONDecodeError:
+                continue
+            if not isinstance(payload, dict):
+                continue
+            last_payload = payload
+            window_seen = window_seen or "WindowFunction" in payload
+            correction_seen = correction_seen or "windowing_amplitude_correction_factor" in payload
+        return (
+            window_seen
+            and correction_seen
+            and isinstance(last_payload, dict)
+            and "windowing_amplitude_correction_factor" in last_payload
+        )
+
+    def _capture_response_complete(self, response: str, q_complete: bool) -> bool:
+        """Apply the mode-specific end condition to a combined response."""
+        if not q_complete:
+            return False
+        explicit_mode = self._capture_processing_enabled_from_response(response)
+        processing_enabled = (
+            explicit_mode
+            if explicit_mode is not None
+            else bool(getattr(self, "_continuous_sampling_processing_enabled", False))
+        )
+        if not processing_enabled:
+            # In Sz/I-Q-only mode Q is the final payload.
+            return True
+        # In SZ mode Q is followed by board records and final metadata.
+        return self._capture_has_sz_completion_marker(response)
+
+    def set_transmit_power(self, level: int):
+        """
+        Set transmit power level.
+
+        Args:
+            level: 0-7, where 0 is max power and 7 is min power
+        """
+        if level < 0 or level > 7:
+            raise ValueError("Power level must be 0-7")
+        self._send_command(f"P{level}")
+
+    def enable_peak_averaging(self, enabled: bool = True):
+        """
+        Enable/disable peak speed averaging.
+
+        When enabled, filters out multiple speed reports from signal reflections
+        and provides just the primary speed of the detected object. Recommended
+        for golf to get cleaner ball speed readings.
+
+        Args:
+            enabled: True to enable averaging, False to disable
+        """
+        self._send_command("K+" if enabled else "K-")
+
+    def set_fft_size(self, size: int):
+        """
+        Set FFT size for frequency analysis.
+
+        FFT size affects speed resolution and report rate.
+        The X= command sets FFT size as a multiplier of buffer size:
+        - X=1: FFT = buffer size
+        - X=2: FFT = 2x buffer size
+        - X=32: FFT = 32x buffer size (4096 with 128 buffer)
+
+        With 30ksps and buffer 128:
+        - X=1 (128 FFT): ~234 Hz, ±1.6 mph resolution
+        - X=2 (256 FFT): ~117 Hz, ±0.8 mph resolution
+        - X=32 (4096 FFT): ~56 Hz, ±0.1 mph resolution (recommended for golf)
+
+        Args:
+            size: FFT multiplier (1, 2, 4, 8, 16, 32)
+        """
+        valid_sizes = [1, 2, 4, 8, 16, 32]
+        if size not in valid_sizes:
+            raise ValueError(f"FFT size must be one of {valid_sizes}")
+        self._send_command(f"X={size}")
+
+    def set_num_reports(self, num: int):
+        """
+        Set number of objects to report per sample cycle.
+
+        For golf, setting this to 4+ allows detecting both club head and ball
+        in the same sample window. The radar will report the N strongest
+        signals detected.
+
+        Args:
+            num: Number of reports per cycle (1-9 with On, up to 16 with O=n)
+        """
+        if num < 1:
+            num = 1
+        if num <= 9:
+            cmd = f"O{num}"
+        else:
+            cmd = f"O={num}"
+
+        logger.debug("[OPS] Sending num_reports command: %s", cmd)
+        self._send_command(cmd)
+
+    def system_reset(self):
+        """Perform a full system reset including the clock."""
+        self._send_command("P!")
+        time.sleep(1)
+
+    def get_serial_number(self) -> str:
+        """Get the radar's serial number."""
+        response = self._send_command("?N")
+        try:
+            data = json.loads(response)
+            return data.get("SerialNumber", "unknown")
+        except json.JSONDecodeError:
+            return response
+
+    def get_speed_filter(self) -> dict:
+        """
+        Get current speed filter settings.
+
+        Returns:
+            Dict with min/max speed filter values
+        """
+        response = self._send_command("R?")
+        try:
+            return json.loads(response)
+        except json.JSONDecodeError:
+            return {"raw": response}
+
+    @staticmethod
+    def _parse_query_response(response: str):
+        """Decode a query response while retaining unknown firmware formats."""
+        if not response:
+            return ""
+        payloads = []
+        for line in response.splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                payloads.append(json.loads(line))
+            except json.JSONDecodeError:
+                pass
+        if len(payloads) == 1:
+            return payloads[0]
+        return payloads if payloads else response
+
+    @staticmethod
+    def _format_internal_trigger_threshold(threshold_mph: float) -> str:
+        """Format an outbound internal-trigger threshold for the ``ST`` wire command."""
+        return f"-{abs(float(threshold_mph)):g}"
+
+    def verify_internal_speed_trigger_configuration(self) -> dict:
+        """Query and log the effective detector settings after initial setup.
+
+        Re-arm restores the same cached settings without issuing these queries
+        while the trigger path is live. Rev D firmware revisions expose these
+        values with slightly different
+        JSON keys, so the raw replies are retained instead of pretending that
+        one parser can normalize every build.  The requested signed condition
+        is recorded alongside the positive wire magnitude and the replies.
+        """
+        requested = getattr(self, "_internal_speed_trigger_config", None)
+        if requested is None:
+            raise RuntimeError("Internal speed trigger has not been configured")
+        threshold, _pre_trigger_segments, trigger_magnitude, _sample_rate = requested
+        verification = {
+            "requested": {
+                "trigger_velocity_threshold_mph": -abs(float(threshold)),
+                "trigger_magnitude": trigger_magnitude,
+                "direction": "outbound",
+                "wire_threshold_mph": abs(float(threshold)),
+                "st_command": f"ST{self._format_internal_trigger_threshold(threshold)}",
+            },
+            "queries": {},
+        }
+        for name, command in (
+            ("uart_baud", "I?"),
+            ("speed_filter", "R?"),
+            ("magnitude_filter", "M?"),
+            ("trigger_magnitude", "SM?"),
+            ("output", "O?"),
+            ("settings", "??"),
+        ):
+            try:
+                raw = self._send_command(command)
+                verification["queries"][name] = {
+                    "command": command,
+                    "raw": raw,
+                    "parsed": self._parse_query_response(raw),
+                }
+            except (OSError, serial.SerialException) as error:
+                verification["queries"][name] = {
+                    "command": command,
+                    "error": str(error),
+                }
+                logger.warning("[OPS] Effective setting query %s failed: %s", command, error)
+
+        speed_raw = str(verification["queries"].get("speed_filter", {}).get("raw", ""))
+        speed_lower = speed_raw.lower()
+        if ("r+" in speed_lower or "inbound" in speed_lower or "toward" in speed_lower) and not (
+            "r-" in speed_lower or "outbound" in speed_lower or "away" in speed_lower
+        ):
+            logger.warning(
+                "[OPS] Effective direction query disagrees with requested outbound filter: %s",
+                speed_raw,
+            )
+
+        self.last_internal_speed_trigger_verification = verification
+        logger.info(
+            "[OPS] Effective internal trigger settings: %s",
+            json.dumps(verification, sort_keys=True, default=str),
+        )
+        return verification
+
+    def get_current_units(self) -> str:
+        """Get the currently configured speed units."""
+        response = self._send_command("U?")
+        try:
+            data = json.loads(response)
+            return data.get("Units", "unknown")
+        except json.JSONDecodeError:
+            return response
+
+    def _parse_reading(self, line: str) -> Optional[SpeedReading]:
+        """
+        Parse a reading from the radar output.
+
+        Direction is determined by the SIGN of the speed value.
+
+        With R| (both directions) mode:
+        - Negative speed = OUTBOUND (away from radar - ball flight)
+        - Positive speed = INBOUND (toward radar - backswing)
+
+        With O4 (multi-object) mode, speed and magnitude are arrays.
+        We return the first/strongest reading here; the full array is
+        available via read_speed_multi().
+
+        Args:
+            line: Raw line from serial output
+
+        Returns:
+            SpeedReading or None if parse fails
+        """
+        # Always log raw line when debugging enabled (before any parsing)
+        if _show_raw_readings:
+            print(f"[SERIAL] {line!r}")
+
+        try:
+            if self._json_mode and line.startswith("{"):
+                data = json.loads(line)
+                speed_data = data.get("speed", 0)
+                magnitude_data = data.get("magnitude")
+
+                # Handle array format from O4 multi-object mode
+                # Arrays are ordered by magnitude (strongest first)
+                if isinstance(speed_data, list):
+                    if not speed_data:
+                        return None
+                    speed = float(speed_data[0])
+                    magnitude = float(magnitude_data[0]) if magnitude_data else None
+
+                    if _show_raw_readings:
+                        print(
+                            f"[MULTI] {len(speed_data)} objects: speeds={speed_data} mags={magnitude_data}"
+                        )
+                else:
+                    speed = float(speed_data)
+                    magnitude = float(magnitude_data) if magnitude_data else None
+
+                # Direction from sign of speed value
+                # Negative = OUTBOUND (away from radar - golf ball flight)
+                # Positive = INBOUND (toward radar - backswing)
+                if speed > 0:
+                    direction = Direction.INBOUND
+                else:
+                    direction = Direction.OUTBOUND
+
+                # Debug: print raw reading to console (sign indicates direction)
+                if _show_raw_readings:
+                    print(f"[RAW] {speed:+.1f} mph -> {direction.value} (mag: {magnitude})")
+
+                # Log parsed reading for debugging
+                logger.debug(
+                    "[OPS] PARSED: raw_speed=%.2f abs_speed=%.2f dir=%s mag=%s",
+                    speed,
+                    abs(speed),
+                    direction.value,
+                    magnitude,
+                )
+
+                return SpeedReading(
+                    speed=abs(speed),
+                    direction=direction,
+                    magnitude=magnitude,
+                    timestamp=time.time(),
+                    unit=self._unit,
+                )
+
+            # Plain number format - direction from sign
+            speed = float(line)
+            if speed > 0:
+                direction = Direction.INBOUND
+            else:
+                direction = Direction.OUTBOUND
+
+            # Debug: print raw reading to console
+            if _show_raw_readings:
+                print(f"[RAW] {speed:+.1f} mph -> {direction.value}")
+
+            logger.debug(
+                "[OPS] PARSED (plain): raw_speed=%.2f abs_speed=%.2f dir=%s",
+                speed,
+                abs(speed),
+                direction.value,
+            )
+
+            return SpeedReading(
+                speed=abs(speed), direction=direction, timestamp=time.time(), unit=self._unit
+            )
+        except (ValueError, json.JSONDecodeError) as e:
+            logger.warning("[OPS] Failed to parse reading: %r - %s", line, e)
+            return None
+
+    def save_config(self):
+        """Save current configuration to persistent memory."""
+        self._send_command("A!")
+        time.sleep(1)  # Wait for flash write
+
+    def reset_config(self):
+        """Reset configuration to factory defaults."""
+        self._send_command("AX")
+        time.sleep(1)
+
+    # =========================================================================
+    # Rolling Buffer Mode (G1)
+    # =========================================================================
+
+    def enter_rolling_buffer_mode(self, pre_trigger_segments: int = 16, sample_rate_ksps: int = 30):
+        """
+        Enter rolling buffer mode using the verified working sequence.
+
+        This is the SINGLE SOURCE OF TRUTH for entering rolling buffer mode.
+        All other methods that need rolling buffer mode should call this.
+
+        The sequence follows OmniPreSense API doc AN-010-AD exactly:
+        1. PI - reset to idle (clean state)
+        2. GC - enter rolling buffer mode
+        3. PA - activate sampling
+        4. S=30 - set sample rate (with \\r)
+        5. S#n - set trigger split (with \\r)
+        6. PA - reactivate (CRITICAL after settings changes)
+        7. Wait for buffer to fill
+
+        Args:
+            pre_trigger_segments: Number of pre-trigger segments (0-32).
+                Each segment = 128 samples = ~4.27ms at 30ksps.
+                Default 12 gives ~51ms pre-trigger, ~85ms post-trigger.
+        """
+        if not self.serial or not self.serial.is_open:
+            raise ConnectionError("Not connected to radar")
+
+        print(
+            f"[RADAR] Entering rolling buffer mode (S#{pre_trigger_segments}, S={sample_rate_ksps})..."
+        )
+        logger.info(
+            "[OPS] Entering rolling buffer mode (pre_trigger_segments=%d)...", pre_trigger_segments
+        )
+
+        # Clear any stale data
+        self.serial.reset_input_buffer()
+
+        # Step 1: Reset to idle for clean state
+        self.serial.write(b"PI")
+        time.sleep(0.2)
+        logger.debug("[OPS] PI: reset to idle")
+
+        # Step 2: Enter rolling buffer mode
+        self.serial.write(b"GC")
+        time.sleep(0.1)
+        logger.debug("[OPS] GC: rolling buffer mode")
+
+        # Step 3: Activate sampling
+        self.serial.write(b"PA")
+        time.sleep(0.1)
+        logger.debug("[OPS] PA: activate sampling")
+
+        # Step 4: Set sample rate - requires \r
+        self.serial.write(f"S={sample_rate_ksps}\r".encode())
+        self.serial.flush()
+        time.sleep(0.15)
+        logger.debug("[OPS] S=%d: %dksps sample rate", sample_rate_ksps, sample_rate_ksps)
+
+        # Step 5: Set trigger split - requires \r
+        pre_trigger_segments = max(0, min(32, pre_trigger_segments))
+        self.serial.write(f"S#{pre_trigger_segments}\r".encode())
+        self.serial.flush()
+        time.sleep(0.15)
+        logger.debug("[OPS] S#%d: pre-trigger segments", pre_trigger_segments)
+
+        # Step 6: CRITICAL - Reactivate after settings changes
+        self.serial.write(b"PA")
+        time.sleep(0.1)
+        logger.debug("[OPS] PA: reactivate sampling")
+
+        # Clear any response data from commands
+        self.serial.reset_input_buffer()
+
+        # Step 7: Wait for buffer to fill
+        # At 30ksps, 4096 samples takes ~137ms, but we wait a bit longer
+        # to ensure stable state before accepting triggers
+        time.sleep(0.3)
+
+        print(
+            f"[RADAR] Rolling buffer mode ACTIVE (S#{pre_trigger_segments}, {sample_rate_ksps}ksps)"
+        )
+        logger.info(
+            "[OPS] Rolling buffer mode active (S#%d, %dksps)",
+            pre_trigger_segments,
+            sample_rate_ksps,
+        )
+
+    def disable_rolling_buffer(self):
+        """Disable rolling buffer mode and return to normal CW mode."""
+        logger.info("[OPS] Disabling rolling buffer mode...")
+        self._send_command("GS")  # Return to standard CW mode
+        time.sleep(0.1)
+        logger.info("[OPS] Rolling buffer mode disabled (returned to CW mode)")
+
+    def persist_rolling_buffer_mode(
+        self, pre_trigger_segments: int = 16, sample_rate_ksps: int = 30
+    ):
+        """
+        Save rolling buffer mode to persistent memory.
+
+        The OPS243-A has a bug where the HOST_INT pin mode switches
+        unexpectedly when transitioning from normal mode (GS) to rolling
+        buffer mode (GC) at runtime. OmniPreSense workaround:
+
+        1. Enter rolling buffer mode (GC) with desired settings
+        2. Save to persistent memory (A!)
+        3. Power cycle the board
+
+        After power cycle, the board starts in rolling buffer mode and
+        HOST_INT works correctly. Re-arm after each capture with PA.
+
+        This only needs to be done ONCE per radar board (or when changing
+        sample rate / pre-trigger settings).
+
+        Args:
+            pre_trigger_segments: Number of pre-trigger segments (0-32).
+            sample_rate_ksps: Sample rate in ksps (default: 30).
+        """
+        if not self.serial or not self.serial.is_open:
+            raise ConnectionError("Not connected to radar")
+
+        logger.info("[OPS] Persisting rolling buffer mode to flash memory...")
+
+        # Enter rolling buffer mode with desired settings
+        self.enter_rolling_buffer_mode(
+            pre_trigger_segments=pre_trigger_segments, sample_rate_ksps=sample_rate_ksps
+        )
+
+        # Save to persistent memory
+        self.serial.write(b"A!")
+        time.sleep(0.5)
+
+        logger.info(
+            "[OPS] Rolling buffer mode saved to persistent memory. "
+            "Power cycle the board for changes to take effect."
+        )
+        print("[RADAR] Settings saved to persistent memory.")
+        print("[RADAR] Power cycle the board (unplug USB, wait 3s, replug).")
+
+    def trigger_capture(self, timeout: Optional[float] = None) -> str:
+        """
+        Trigger buffer capture and return raw I/Q data.
+
+        Sends S! command to dump the rolling buffer contents.
+        The response contains:
+        - {"sample_time": "xxx.xxx"}
+        - {"trigger_time": "xxx.xxx"}
+        - {"I": [4096 integers...]}
+        - {"Q": [4096 integers...]}
+
+        Note: one dump is ~40.6KB of JSON — 1.8s over UART at 230,400 baud,
+        21s at the 19,200 factory default. The timeout is therefore a floor
+        that scales with the negotiated baud, not an absolute.
+
+        Args:
+            timeout: Minimum time to wait for the response (default 10s).
+                Scaled up when the current baud needs longer.
+
+        Returns:
+            Raw response string containing JSON lines
+        """
+        if not self.serial or not self.serial.is_open:
+            raise ConnectionError("Not connected to radar")
+
+        timeout = self.transfer_budget_s(floor=10.0 if timeout is None else timeout)
+
+        # Clear input buffer
+        self.serial.reset_input_buffer()
+
+        # Send trigger command
+        self.serial.write(b"S!\r")
+        self.serial.flush()
+
+        response_lines = []
+        start_time = time.time()
+        read_deadline = start_time + timeout
+        last_data_time = start_time
+        q_complete = False
+        sz_completion_seen = False
+        bytes_received = 0
+        consecutive_read_errors = 0
+        self.last_capture_receive_error = None
+
+        # Read data until timeout or complete response
+        while time.time() < read_deadline:
+            try:
+                bytes_waiting = self.serial.in_waiting
+                chunk = self.serial.read(bytes_waiting) if bytes_waiting else b""
+                if bytes_waiting and not chunk:
+                    raise serial.SerialException("serial read returned no data")
+            except (OSError, serial.SerialException) as error:
+                consecutive_read_errors += 1
+                self.last_capture_receive_error = str(error)
+                # A USB readiness race can be transient. Keep retrying through
+                # the normal capture deadline, but avoid flooding the terminal
+                # if the device has genuinely disappeared.
+                if consecutive_read_errors == 1 or consecutive_read_errors % 50 == 0:
+                    logger.warning(
+                        "[OPS] S! serial read failed (%d consecutive; retrying): %s",
+                        consecutive_read_errors,
+                        error,
+                    )
+                time.sleep(0.02)
+                continue
+
+            if bytes_waiting:
+                consecutive_read_errors = 0
+                self.last_capture_receive_error = None
+                response_lines.append(chunk.decode("ascii", errors="ignore"))
+                bytes_received += len(chunk)
+                last_data_time = time.time()
+
+                # Q is final only for Sz/I-Q-only responses. SZ appends board
+                # records and metadata; the metadata marker is not always the
+                # final bytes on every firmware revision, so continue until a
+                # quiet gap after the marker.
+                full_response = "".join(response_lines)
+                q_complete = q_complete or self._capture_has_complete_q(full_response)
+                if q_complete and self._capture_response_complete(full_response, q_complete):
+                    processing_enabled = self._capture_processing_enabled_from_response(
+                        full_response
+                    )
+                    if processing_enabled is None:
+                        processing_enabled = bool(
+                            getattr(self, "_continuous_sampling_processing_enabled", False)
+                        )
+                    if processing_enabled:
+                        sz_completion_seen = True
+                    else:
+                        break
+                if q_complete:
+                    # Allow the board's frame-window records to drain after Q.
+                    read_deadline = max(read_deadline, time.time() + 8.0)
+
+                time.sleep(0.01)  # Short sleep to accumulate data
+            else:
+                # No data available.  For SZ, require a quiet gap after the
+                # completion marker because more board records can follow it.
+                quiet_period = self.SZ_COMPLETION_QUIET_S if sz_completion_seen else 0.5
+                if q_complete and (time.time() - last_data_time) > quiet_period:
+                    full_response = "".join(response_lines)
+                    break
+                time.sleep(0.02)
+
+        full_response = "".join(response_lines)
+
+        # Only log issues, not normal operation
+        if not full_response:
+            logger.warning(
+                "[OPS] S! trigger returned empty response after %.1fs", time.time() - start_time
+            )
+        else:
+            logger.info(
+                "[OPS] S! trigger: %d bytes in %.1fs", len(full_response), time.time() - start_time
+            )
+            if len(full_response) < 1000:
+                # Short response usually means mode not configured correctly
+                logger.info(
+                    "[OPS] S! response too short (%s bytes): %s",
+                    len(full_response),
+                    repr(full_response[:100]),
+                )
+
+        return full_response
+
+    def wait_for_hardware_trigger(
+        self,
+        timeout: float = 30.0,
+        dump_grace: Optional[float] = None,
+        board_processing_enabled: Optional[bool] = None,
+    ) -> str:
+        """
+        Wait for hardware trigger to fire and read the buffer dump.
+
+        Unlike trigger_capture() which sends S!, this method just waits
+        for data to appear on serial — triggered externally via J3 pin 3
+        (HOST_INT). Used with SoundTrigger (SparkFun SEN-14262).
+
+        Args:
+            timeout: Maximum time to wait for the trigger to fire
+            dump_grace: Extra time allowed for the dump to finish once the
+                first byte has arrived. A trigger firing near the end of the
+                timeout window must not have its dump cut off by the original
+                deadline. None derives it from baud (floor 8s): the ~40.6KB
+                dump takes ~1.8s over UART at 230,400 but 21s at 19,200.
+                The combined I/Q + SZ dump can exceed 10 seconds at 57,600
+                baud; a trigger firing near the end of the timeout must not
+                be cut off by the original deadline.
+            board_processing_enabled: Explicitly select the response mode.
+                True drains trailing SZ output, False stops at Q, and None
+                uses the firmware marker or the driver's configured state.
+
+        Returns:
+            Raw response string containing JSON lines, or empty string on timeout
+        """
+        if not self.serial or not self.serial.is_open:
+            raise ConnectionError("Not connected to radar")
+
+        if dump_grace is None:
+            dump_grace = self.transfer_budget_s(floor=8.0)
+
+        # Clear any stale data
+        self.serial.reset_input_buffer()
+
+        response_lines = []
+        recovery_required = bool(getattr(self, "_hardware_trigger_recovery_required", False))
+        capture_started = not recovery_required
+        recovery_buffer = ""
+        if recovery_required:
+            logger.info(
+                "[OPS] Re-arm recovery: discarding trailing output until a fresh capture starts"
+            )
+        start_time = time.time()
+        start_monotonic = time.monotonic()
+        deadline = start_time + timeout
+        last_data_time = None
+        first_byte_monotonic = None
+        q_complete = False
+        sz_completion_seen = False
+        bytes_received = 0
+        self.last_hardware_trigger_first_byte_timestamp = None
+        self.last_hardware_trigger_wait_ms = None
+        self.last_hardware_trigger_dump_ms = None
+        self.last_hardware_trigger_total_ms = None
+
+        while time.time() < deadline:
+            if self.serial.in_waiting:
+                first_byte_timestamp = time.time() if last_data_time is None else None
+                chunk = self.serial.read(self.serial.in_waiting)
+                decoded_chunk = chunk.decode("ascii", errors="ignore")
+
+                if recovery_required and not capture_started:
+                    # A failed re-arm can leave a stream of SZ speed records
+                    # in front of the next real dump. Keep only a small tail
+                    # while looking for the next sample_time object; this
+                    # handles a marker split across serial reads without
+                    # accumulating an unbounded stale response.
+                    candidate = recovery_buffer + decoded_chunk
+                    capture_start = self._capture_start_index(candidate)
+                    if capture_start is None:
+                        recovery_buffer = candidate[-1024:]
+                        time.sleep(0.01)
+                        continue
+                    decoded_chunk = candidate[capture_start:]
+                    recovery_buffer = ""
+                    capture_started = True
+                    self._hardware_trigger_recovery_required = False
+                    logger.info("[OPS] Re-arm recovery: fresh capture boundary found")
+
+                response_lines.append(decoded_chunk)
+                bytes_received += len(decoded_chunk)
+                if first_byte_timestamp is not None:
+                    last_data_time = first_byte_timestamp
+                    first_byte_monotonic = time.monotonic()
+                    self.last_hardware_trigger_first_byte_timestamp = last_data_time
+                    # The trigger fired — the dump is now in flight. Extend
+                    # the deadline so a late trigger gets its full dump.
+                    deadline = max(deadline, last_data_time + dump_grace)
+                    logger.debug(
+                        "[OPS] Hardware trigger: first byte after %.1fs",
+                        last_data_time - start_time,
+                    )
+                else:
+                    last_data_time = time.time()
+
+                # Q is final only for Sz/I-Q-only responses. SZ appends
+                # board records and metadata; the metadata marker is not
+                # always the final bytes on every firmware revision, so
+                # continue until a quiet gap after the marker.
+                full_response = "".join(response_lines)
+                q_complete = q_complete or self._capture_has_complete_q(full_response)
+                if q_complete and self._capture_response_complete(full_response, q_complete):
+                    processing_enabled = board_processing_enabled
+                    if processing_enabled is None:
+                        processing_enabled = self._capture_processing_enabled_from_response(
+                            full_response
+                        )
+                        if processing_enabled is None:
+                            processing_enabled = bool(
+                                getattr(self, "_continuous_sampling_processing_enabled", False)
+                            )
+                    if processing_enabled:
+                        sz_completion_seen = True
+                    else:
+                        break
+                if q_complete:
+                    deadline = max(deadline, time.time() + dump_grace)
+
+                time.sleep(0.01)
+            else:
+                quiet_period = self.SZ_COMPLETION_QUIET_S if sz_completion_seen else 0.5
+                if q_complete and last_data_time and (time.time() - last_data_time) > quiet_period:
+                    break
+                time.sleep(0.02)
+
+        full_response = "".join(response_lines) if capture_started else ""
+        end_monotonic = time.monotonic()
+        self.last_hardware_trigger_total_ms = (end_monotonic - start_monotonic) * 1000.0
+        if first_byte_monotonic is None:
+            self.last_hardware_trigger_wait_ms = self.last_hardware_trigger_total_ms
+        else:
+            self.last_hardware_trigger_wait_ms = (first_byte_monotonic - start_monotonic) * 1000.0
+            self.last_hardware_trigger_dump_ms = (end_monotonic - first_byte_monotonic) * 1000.0
+
+        if not full_response:
+            logger.info("[OPS] Hardware trigger: no data received within %.0fs", timeout)
+        else:
+            logger.info(
+                "[OPS] Hardware trigger: %d bytes in %.1fs (wait %.0fms, dump %.0fms)",
+                len(full_response),
+                time.time() - start_time,
+                self.last_hardware_trigger_wait_ms or 0.0,
+                self.last_hardware_trigger_dump_ms or 0.0,
+            )
+
+        return full_response
+
+    def _drain_rearm_serial(self):
+        """Drain trailing capture output before sending re-arm commands."""
+        # A full I/Q dump can still be in the driver buffer when the final
+        # metadata record is observed.  Wait for a quiet gap, but never let a
+        # continuously-chatty radar hold the monitor thread forever.
+        drain_budget = self.transfer_budget_s(floor=self.REARM_DRAIN_TIMEOUT_S)
+        drain_start = time.time()
+        total_drained = 0
+        drain_tail = b""
+        drain_timed_out = False
+        while True:
+            waiting = getattr(self.serial, "in_waiting", 0)
+            if waiting:
+                chunk = self.serial.read(waiting)
+                total_drained += len(chunk)
+                drain_tail = (drain_tail + chunk)[-200:]
+            time.sleep(0.2)
+            if getattr(self.serial, "in_waiting", 0) == 0:
+                break
+            if time.time() - drain_start > drain_budget:
+                drain_timed_out = True
+                break
+        if drain_timed_out:
+            logger.warning(
+                "[OPS] Re-arm drain timed out after %.1fs (%d bytes and still "
+                "streaming) — radar is continuously sending. Last bytes: %r",
+                drain_budget,
+                total_drained,
+                drain_tail.decode("ascii", errors="replace"),
+            )
+        else:
+            logger.info(
+                "[OPS] Re-arm drain: %d bytes in %.1fs", total_drained, time.time() - drain_start
+            )
+
+    def rearm_rolling_buffer(self, pre_trigger_segments: int = 16):
+        """
+        Re-arm rolling buffer for next capture.
+
+        After a hardware trigger dumps data, the sensor pauses in Idle mode.
+        Per OmniPreSense: "do a PA or GC to start the Rolling Buffer
+        sampling again" after each capture.
+
+        We also re-send S#n to ensure the pre/post trigger split is
+        correct, then PA again to activate with the new setting.
+
+        Args:
+            pre_trigger_segments: Number of pre-trigger segments (0-32).
+                Each segment = 128 samples = ~4.27ms at 30ksps.
+        """
+        if not self.serial or not self.serial.is_open:
+            raise ConnectionError("Not connected to radar")
+
+        self._drain_rearm_serial()
+
+        pre_trigger_segments = max(0, min(32, pre_trigger_segments))
+        try:
+            # Restart sampling
+            self.serial.write(b"PA")
+            self.serial.flush()
+            time.sleep(0.1)
+
+            # Re-send trigger split (may reset after capture dump)
+            self.serial.write(f"S#{pre_trigger_segments}\r".encode())
+            self.serial.flush()
+            time.sleep(0.1)
+
+            # Reactivate after settings change
+            self.serial.write(b"PA")
+            self.serial.flush()
+            time.sleep(0.15)
+        except serial.SerialTimeoutException:
+            # Radar not servicing commands (likely mid-dump from an
+            # immediate re-trigger). Don't hang the capture thread — the
+            # next wait cycle reads out whatever the radar is sending and
+            # re-arms again.
+            logger.warning(
+                "[OPS] Re-arm write timed out — radar busy (mid-dump?); "
+                "re-arm will be retried after the next capture cycle"
+            )
+            return
+
+        self.set_continuous_sampling_processing(
+            bool(getattr(self, "_continuous_sampling_processing_enabled", False))
+        )
+        self.serial.reset_input_buffer()
+        logger.info("[OPS] Rolling buffer re-armed (S#%d)", pre_trigger_segments)
+
+    def configure_for_internal_speed_trigger(
+        self,
+        trigger_threshold_mph: float = 25.0,
+        pre_trigger_segments: int = 16,
+        trigger_magnitude: int = 40,
+        sample_rate_ksps: int = 30,
+        process_continuous_sampling: bool = False,
+    ):
+        """Configure the OPS243's built-in speed-triggered rolling buffer.
+
+        This board firmware requires its rolling-buffer trigger commands in
+        the exact order ``PI -> ST-n -> GC -> S=n``.  The preceding commands
+        retain the detector settings previously used by OpenFlight's software
+        speed trigger, but the board—not the host—now decides when to dump
+        the rolling buffer.
+        """
+        if not self.serial or not self.serial.is_open:
+            raise ConnectionError("Not connected to radar")
+        if trigger_threshold_mph < 0:
+            raise ValueError("Trigger threshold must be non-negative")
+        if not 1 <= trigger_magnitude <= 2000:
+            raise ValueError("Trigger magnitude must be between 1 and 2000")
+        if sample_rate_ksps != 30:
+            raise ValueError("Internal speed trigger requires a 30 ksps sample rate")
+
+        pre_trigger_segments = max(0, min(32, pre_trigger_segments))
+        signed_threshold = self._format_internal_trigger_threshold(trigger_threshold_mph)
+        self._speed_read_buffer = ""
+        self.serial.reset_input_buffer()
+
+        # Required internal-trigger ordering.  ST does not contain one of the
+        # generic helper's CR-triggering characters, so terminate it directly.
+        self._send_command("PI")
+        self.serial.write(f"ST{signed_threshold}\r".encode("ascii"))
+        self.serial.flush()
+        time.sleep(0.1)
+        self._send_command("GC")
+        self._internal_speed_trigger_config = (
+            trigger_threshold_mph,
+            pre_trigger_segments,
+            trigger_magnitude,
+            sample_rate_ksps,
+        )
+        self._restore_internal_speed_trigger_settings()
+        if process_continuous_sampling:
+            self.set_continuous_sampling_processing(True)
+        else:
+            # SZ is persistent in the sensor across host process restarts.
+            # Explicitly put the no-board-processing path back into Sz mode;
+            # _send_command drains the reply and the reset below clears any
+            # remaining tail without changing the tested SZ-enabled path.
+            self.set_continuous_sampling_processing(False)
+        self.serial.reset_input_buffer()
+
+        # A complete 4,096-sample rolling buffer needs 136.5 ms at 30 ksps.
+        time.sleep(0.3)
+        logger.info(
+            "[OPS] Internal speed trigger armed (ST%s, S#%d, S=%d)",
+            signed_threshold,
+            pre_trigger_segments,
+            sample_rate_ksps,
+        )
+
+    def _restore_internal_speed_trigger_settings(self):
+        """Restore settings that the board resets whenever ``GC`` is sent."""
+        trigger_threshold_mph, pre_trigger_segments, trigger_magnitude, sample_rate_ksps = (
+            self._internal_speed_trigger_config
+        )
+        wire_threshold = f"{abs(float(trigger_threshold_mph)):g}"
+        signed_threshold = self._format_internal_trigger_threshold(trigger_threshold_mph)
+
+        # GC restores this firmware's detector defaults (m/s, 1,024-sample
+        # buffer, X=1, and cleared filters).  Restore the former OpenFlight
+        # detector configuration only after GC and S=30.  Re-sending signed ST
+        # after US keeps its threshold in mph rather than the reset m/s unit.
+        self._send_command(f"S={sample_rate_ksps}")
+        self.set_units(SpeedUnit.MPH)
+        self.set_transmit_power(0)
+        self.set_buffer_size(128)
+        self.set_fft_size(2)
+        self._send_command("R-")
+        self._send_command(f"R>{wire_threshold}")
+        self.enable_json_output(True)
+        self.enable_magnitude_report(True)
+        self._send_command("W0")
+        self._send_command(f"S#{pre_trigger_segments}")
+        self.serial.write(f"ST{signed_threshold}\r".encode("ascii"))
+        self.serial.write(f"SM{trigger_magnitude}\r".encode("ascii"))
+        self.serial.flush()
+        time.sleep(0.1)
+
+    def rearm_internal_speed_trigger(self, sample_rate_ksps: int = 30) -> bool:
+        """Re-arm the board-managed trigger after its complete I/Q dump.
+
+        The board firmware resumes internal rolling-buffer trigger mode on
+        ``GC``, but GC resets detector settings. Restore the cached hardware
+        trigger configuration afterward; never send ``PA`` or ``S#0``.
+
+        Keep the historical wire sequence intact: ``GC`` first, followed by
+        the cached detector settings and the signed ``ST``/``SM`` writes.  If
+        board-side SZ processing was enabled, restore it only after those
+        settings.  A failed re-arm is reported to the caller but does not
+        discard the capture that was just received.
+        """
+        if not self.serial or not self.serial.is_open:
+            raise ConnectionError("Not connected to radar")
+        if sample_rate_ksps <= 0:
+            raise ValueError("Sample rate must be positive")
+
+        rearm_started = time.monotonic()
+        self.last_rearm_latency_ms = None
+        process_continuous_sampling = bool(
+            getattr(self, "_continuous_sampling_processing_enabled", False)
+        )
+        try:
+            # This is the field-tested re-arm order.  GC must be the first
+            # command after the completed dump; the restore helper then sends
+            # S=30, detector settings, ST-<threshold>, and SM in order.
+            self.serial.reset_input_buffer()
+            self.serial.write(b"GC")
+            self.serial.flush()
+            if hasattr(self, "_internal_speed_trigger_config"):
+                self._restore_internal_speed_trigger_settings()
+            else:
+                logger.warning(
+                    "[OPS] Internal trigger re-armed without cached configuration; "
+                    "GC defaults remain active"
+                )
+            if process_continuous_sampling:
+                self.set_continuous_sampling_processing(True)
+        except serial.SerialTimeoutException as error:
+            # A busy radar must not turn one valid capture into a monitor
+            # crash.  The next trigger cycle can retry the re-arm sequence.
+            self._hardware_trigger_recovery_required = True
+            self._continuous_sampling_processing_enabled = False
+            logger.warning(
+                "[OPS] Internal trigger re-arm write timed out — capture retained; "
+                "re-arm will be retried after the next capture cycle: %s",
+                error,
+            )
+            self.last_rearm_latency_ms = (time.monotonic() - rearm_started) * 1000.0
+            return False
+
+        # Let the newly armed rolling history fill before a club can trigger.
+        time.sleep((4096 / (sample_rate_ksps * 1000)) + 0.05)
+        self.last_rearm_latency_ms = (time.monotonic() - rearm_started) * 1000.0
+        logger.info("[OPS] Internal speed trigger re-armed (GC)")
+        return True
+
+    def configure_for_rolling_buffer(
+        self,
+        pre_trigger_segments: int = 16,
+        sample_rate_ksps: int = 30,
+        process_continuous_sampling: bool = False,
+    ):
+        """
+        Configure radar optimally for rolling buffer mode.
+
+        This is the high-level API for entering rolling buffer mode.
+        Internally calls enter_rolling_buffer_mode() which uses the
+        verified working sequence.
+
+        Settings:
+        - Units: MPH
+        - Transmit power: Level 3 (reduced to avoid ADC clipping)
+        - Sample rate: 30ksps (max ~208 mph, required for golf)
+        - Rolling buffer enabled (GC command)
+        - Trigger split: Configurable pre-trigger segments
+
+        Args:
+            pre_trigger_segments: Number of pre-trigger segments (0-32).
+                Each segment = 128 samples = ~4.27ms at 30ksps.
+                Default 12 gives ~51ms pre-trigger, ~85ms post-trigger.
+        """
+        # Set units to MPH first
+        self.set_units(SpeedUnit.MPH)
+        logger.info("[OPS] Units: MPH")
+
+        # Reduced transmit power to avoid ADC saturation on close targets.
+        # Level 0=max, 7=min. Rolling buffer captures raw I/Q at short range,
+        # so max power clips the 12-bit ADC.
+        self.set_transmit_power(3)
+        logger.info("[OPS] Transmit power: level 3 (reduced to avoid clipping)")
+
+        # Enter rolling buffer mode using the single source of truth
+        self.enter_rolling_buffer_mode(
+            pre_trigger_segments=pre_trigger_segments, sample_rate_ksps=sample_rate_ksps
+        )
+        self.set_continuous_sampling_processing(process_continuous_sampling)
+
+        logger.info("[OPS] Rolling buffer mode configured")
+
+    def configure_for_speed_trigger(self, min_trigger_speed_mph: float = 25.0):
+        """
+        Configure radar for fast speed detection to trigger rolling buffer capture.
+
+        Per OmniPreSense manufacturer recommendation for golf:
+        - 30ksps sample rate
+        - 128 buffer size
+        - 256 FFT size (X=2) for ~150-200Hz report rate (5-6ms between reports)
+        - Configurable minimum speed filter (25mph by default)
+        - R- = outbound only (ball/club going away from radar)
+
+        This mode is used to detect the initial club swing, then we switch
+        to rolling buffer mode (GC) to capture high-resolution ball data.
+
+        Expected timing:
+        - Club detected in speed mode
+        - ~5-6ms to switch to rolling buffer
+        - Club to ball impact is 20-40ms, so we capture the ball
+        """
+        if min_trigger_speed_mph < 0:
+            raise ValueError("Minimum trigger speed must be non-negative")
+
+        logger.info(
+            "[OPS] Configuring for fast speed trigger mode (threshold > %.1f mph)...",
+            min_trigger_speed_mph,
+        )
+        self._speed_read_buffer = ""
+
+        # Start from clean state
+        self._send_command("GS")  # Ensure CW mode (not rolling buffer)
+        self._continuous_sampling_processing_enabled = False
+        time.sleep(0.1)
+
+        self._send_command("PI")  # Idle mode
+        time.sleep(0.1)
+
+        # Set units to MPH
+        self.set_units(SpeedUnit.MPH)
+        logger.info("[OPS] Units: MPH")
+
+        # Max transmit power for best detection range
+        self.set_transmit_power(0)
+        logger.info("[OPS] Transmit power: max (P0)")
+
+        # 30ksps sample rate
+        self.set_sample_rate(30000)
+        time.sleep(0.1)
+        logger.info("[OPS] Sample rate: 30ksps")
+
+        # 128 buffer size for fast report rate
+        self.set_buffer_size(128)
+        time.sleep(0.1)
+        logger.info("[OPS] Buffer size: 128")
+
+        # 256 FFT size (X=2) for ~150-200Hz report rate
+        # Report rate = 30000 / 128 / 2 ≈ 117 Hz per spec, but empirically faster
+        self.set_fft_size(2)
+        time.sleep(0.1)
+        logger.info("[OPS] FFT size: 256 (X=2) for fast reports")
+
+        # Outbound only - ignore backswing (R-)
+        self._send_command("R-")
+        time.sleep(0.05)
+        logger.info("[OPS] Direction filter: outbound only (R-)")
+
+        # Keep the hardware report filter aligned with the software trigger.
+        threshold = f"{min_trigger_speed_mph:g}"
+        self._send_command(f"R>{threshold}")
+        time.sleep(0.05)
+        logger.info("[OPS] Min speed filter: %s mph (R>%s)", threshold, threshold)
+
+        # Enable JSON output for parsing
+        self.enable_json_output(True)
+
+        # Enable magnitude reporting
+        self.enable_magnitude_report(True)
+
+        # No inter-report delay
+        self._send_command("W0")
+        time.sleep(0.05)
+
+        # Activate
+        self._send_command("PA")
+        time.sleep(0.1)
+        logger.info("[OPS] Speed trigger mode ready (PA)")
+
+        # Verify settings
+        response = self._send_command("S?")
+        logger.info("[OPS] Settings: %s", response)
+
+    def switch_to_rolling_buffer(self, process_continuous_sampling: bool = False):
+        """
+        Quickly switch from speed detection mode to rolling buffer capture.
+
+        Called immediately when a speed trigger is detected. Uses S#0 to
+        capture only new data (no pre-trigger history) since we want the
+        ball impact which happens AFTER the club detection.
+
+        Per manufacturer: "have it report all the immediate data captured
+        with no history (S#0 API command)"
+        """
+        # Switch to rolling buffer mode - radar goes active immediately
+        self._send_command("GC")
+        time.sleep(0.02)  # Brief delay for mode switch
+
+        # S#0 = no pre-trigger history, only capture new samples
+        self._send_command("S#0")
+        time.sleep(0.02)
+
+        # 30ksps sample rate (GC may reset to default)
+        self.set_sample_rate(30000)
+        time.sleep(0.02)
+        self.set_continuous_sampling_processing(process_continuous_sampling)
+
+    def read_speed_nonblocking(self) -> Optional[SpeedReading]:
+        """
+        Non-blocking speed read for trigger detection.
+
+        Returns immediately with a reading if one is available,
+        or None if no complete line in buffer.
+        """
+        try:
+            if not self.serial or not self.serial.is_open:
+                return None
+
+            waiting = self.serial.in_waiting
+            if waiting == 0:
+                return None
+
+            raw_bytes = self.serial.read(waiting)
+            self._speed_read_buffer = getattr(self, "_speed_read_buffer", "") + raw_bytes.decode(
+                "ascii", errors="ignore"
+            )
+
+            # Parse only complete CR/LF-delimited reports. The OPS243 UART can
+            # split a JSON message at an arbitrary byte boundary, so parsing an
+            # unterminated tail would discard the speed field before it arrives.
+            complete_lines = []
+            tail = ""
+            for line in self._speed_read_buffer.splitlines(keepends=True):
+                if line.endswith(("\r", "\n")):
+                    complete_lines.append(line.strip())
+                else:
+                    tail += line
+            self._speed_read_buffer = tail[-8192:]
+
+            # A single USB read may carry several reports; use the newest one.
+            for candidate in reversed(complete_lines):
+                if candidate.startswith("{"):
+                    reading = self._parse_reading(candidate)
+                    if reading:
+                        return reading
+
+            return None
+        except (OSError, serial.SerialException):
+            # The monitor may close the port while its capture thread is
+            # finishing a non-blocking poll during shutdown.
+            return None
+
+    def __enter__(self):
+        """Context manager entry."""
+        self.connect()
+        return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        """Context manager exit."""
+        self.disconnect()
+        return False

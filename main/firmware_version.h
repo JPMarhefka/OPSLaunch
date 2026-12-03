@@ -1,0 +1,8 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+
+#ifndef OPSLAUNCH_FIRMWARE_VERSION_H
+#define OPSLAUNCH_FIRMWARE_VERSION_H
+
+#define OPS_FIRMWARE_VERSION "0.1.13"
+
+#endif /* OPSLAUNCH_FIRMWARE_VERSION_H */

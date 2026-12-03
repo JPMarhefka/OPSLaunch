@@ -1,0 +1,561 @@
+[
+  {
+    "resourceID": "fixture-floor-prototype-04b37c83c230c1cc",
+    "sourceResourceID": "model-prototype-04b37c83c230c1cc",
+    "sourcePayloadSHA256": "453a49fa7fec459ac1cfbd60b9e1eaef567c70c061d35a77e5bf5db15caa47b3",
+    "prototypeID": "prototype-04b37c83c230c1cc",
+    "ownerID": "obj-fringe-red-100-4973",
+    "framePayloadSHA256": "f3c2c3754cfabe0488a0429a74b87fa8c44166b47ad579c169f3e4d32454e5a3",
+    "cornerCount": 3132,
+    "sourceOwnerMatrixBits": [
+      1065353216,
+      0,
+      0,
+      0,
+      0,
+      1065353216,
+      0,
+      0,
+      0,
+      0,
+      1065353216,
+      0,
+      0,
+      0,
+      0,
+      1065353216
+    ],
+    "frameIdentity": {
+      "sourcePositionsSHA256": "a088c0aa9b93c924910c0629ae9864a392416a9ae5b4ebe4e98616313fda272c",
+      "sourcePointNormalsSHA256": "c1abb5b9178120ba4cdb50feeb155ffc2e965c802186fc906cc9b3866d547340",
+      "sourceAssociationsSHA256": "bb84a09db11ef323b31c595efc0393328ba62d8e7eb1b585cc754e1d3c6ca412",
+      "originalIndicesSHA256": "837a429aa643f5218b879ae662fcb9ef65abb29544c25d4df740201a163ca843",
+      "sourceSlotsSHA256": "e71721e2c1418bf00a46998846ddaefed9c954ac4f1c4d0f12b26be8c8ea3a68",
+      "nativeIndicesSHA256": "837a429aa643f5218b879ae662fcb9ef65abb29544c25d4df740201a163ca843",
+      "nativeToSourceSHA256": "61020b2a25bacd46aebdae067e95cecd7be306c2f1b06ea2561a11c299aa044f",
+      "sectionsSHA256": "b86132c843c3c99d1f247d2d719aa73210ec495272931229d2b6fdbc20f9f545"
+    },
+    "sections": [
+      {
+        "sourceSlot": 0,
+        "triangleCount": 1044,
+        "dataMaterial": "Target_Fringe",
+        "effectiveMaterial": "Target_Fringe",
+        "link": "DATA"
+      }
+    ]
+  },
+  {
+    "resourceID": "fixture-floor-prototype-35b0583b177ce7fc",
+    "sourceResourceID": "model-prototype-35b0583b177ce7fc",
+    "sourcePayloadSHA256": "448850cbf89da917bb885e126522eba78fe266f2d8469a82971b85105ddae326",
+    "prototypeID": "prototype-35b0583b177ce7fc",
+    "ownerID": "obj-green-yellow-250-4980",
+    "framePayloadSHA256": "8f891c694421ba2552dd77e4ac0457246f2dd46cb2ad055ad6311749b542f46d",
+    "cornerCount": 6324,
+    "sourceOwnerMatrixBits": [
+      1065353216,
+      0,
+      0,
+      0,
+      0,
+      1065353216,
+      0,
+      0,
+      0,
+      0,
+      1065353216,
+      0,
+      0,
+      0,
+      0,
+      1065353216
+    ],
+    "frameIdentity": {
+      "sourcePositionsSHA256": "9bf4bda5f90dbe446a075d5c9f2b7d330dc274cb3670ee2ac6d5c2fc7a9ba6a8",
+      "sourcePointNormalsSHA256": "f18af1039e599f64ded2ee17465ed7aeb7c7394514317b9fcc66695d95b106b9",
+      "sourceAssociationsSHA256": "34f4377bae60133d08f503b515a5f5ac2c48cce4fd11b97efc0c75569b520134",
+      "originalIndicesSHA256": "7c768be4ff13dd8eed4151f089e3dcd377ce67d7d1ae1c47c7ff75a6dfc49bc3",
+      "sourceSlotsSHA256": "446f6374635b0b10793aaee275523522712c56164f642f7d337d7f23b0041805",
+      "nativeIndicesSHA256": "7c768be4ff13dd8eed4151f089e3dcd377ce67d7d1ae1c47c7ff75a6dfc49bc3",
+      "nativeToSourceSHA256": "09e1200aa38f35d21a9c44675643b52e3042e0b9077faf2ff45a984891c6193d",
+      "sectionsSHA256": "f32adbe3552cb3f3afe0ae7bc07525238218ed5fff393e2b2afe3301890a2863"
+    },
+    "sections": [
+      {
+        "sourceSlot": 0,
+        "triangleCount": 2108,
+        "dataMaterial": "Target_Green",
+        "effectiveMaterial": "Target_Green",
+        "link": "DATA"
+      }
+    ]
+  },
+  {
+    "resourceID": "fixture-floor-prototype-42f859f2c86110f5",
+    "sourceResourceID": "model-prototype-42f859f2c86110f5",
+    "sourcePayloadSHA256": "af1ab44425d0b32db0c7c8bdca33d826375c5919285aefb08d1175908593ba51",
+    "prototypeID": "prototype-42f859f2c86110f5",
+    "ownerID": "obj-fringe-gold-300-4972",
+    "framePayloadSHA256": "2148e91875077267da4382653e44ed5986f5c3e2696650c3ca9f0314c666f66f",
+    "cornerCount": 3816,
+    "sourceOwnerMatrixBits": [
+      1065353216,
+      0,
+      0,
+      0,
+      0,
+      1065353216,
+      0,
+      0,
+      0,
+      0,
+      1065353216,
+      0,
+      0,
+      0,
+      0,
+      1065353216
+    ],
+    "frameIdentity": {
+      "sourcePositionsSHA256": "b3e0625580e37bb1307b0f9e8025655e012ae6cf8592d956fc11446ae38b8836",
+      "sourcePointNormalsSHA256": "e46bec1fa4e361377558f574271fea6e224071ac2d787f329bc7ca31a15d6c20",
+      "sourceAssociationsSHA256": "0b787d2ebd55cad188e13ee7feb6eb9bb9904d85d37daf41e714d456842b6fef",
+      "originalIndicesSHA256": "6373fd53fcde8b0917cea24e6cc202b3cf85c38e507a6230aa4cc98016c38aa6",
+      "sourceSlotsSHA256": "8371a48345464e5caab70a6c56b652d3e9dc8f74baa97451e062a0d6faac5736",
+      "nativeIndicesSHA256": "6373fd53fcde8b0917cea24e6cc202b3cf85c38e507a6230aa4cc98016c38aa6",
+      "nativeToSourceSHA256": "b7684a3a370057371bfd83c5d3c6d96ac6f9eee557bb138f486af2268323085b",
+      "sectionsSHA256": "dd202eb3d53b108344111038c17ca49cddcb89119059a9c1c7d48a0efb05744b"
+    },
+    "sections": [
+      {
+        "sourceSlot": 0,
+        "triangleCount": 1272,
+        "dataMaterial": "Target_Fringe",
+        "effectiveMaterial": "Target_Fringe",
+        "link": "DATA"
+      }
+    ]
+  },
+  {
+    "resourceID": "fixture-floor-prototype-50038bb74a6aa78b",
+    "sourceResourceID": "model-prototype-50038bb74a6aa78b",
+    "sourcePayloadSHA256": "9cbddee141846a4dea8fb9ede0d3f7c32086a058492bdbebd38b126f8dccf1d6",
+    "prototypeID": "prototype-50038bb74a6aa78b",
+    "ownerID": "obj-fringe-yellow-250-4975",
+    "framePayloadSHA256": "7547c1aa905271ab7e71d196bfb06eb6a0411550c120b41080e43b0bedbcbfc1",
+    "cornerCount": 4329,
+    "sourceOwnerMatrixBits": [
+      1065353216,
+      0,
+      0,
+      0,
+      0,
+      1065353216,
+      0,
+      0,
+      0,
+      0,
+      1065353216,
+      0,
+      0,
+      0,
+      0,
+      1065353216
+    ],
+    "frameIdentity": {
+      "sourcePositionsSHA256": "3170340cad1bf9222d20fa358e8dbf1f014f4f40546b66907740706ac551d89c",
+      "sourcePointNormalsSHA256": "1c60848c5e6a00f02aabaf383f34b9aa3813b8908988f76ea67e6d7d27eabd84",
+      "sourceAssociationsSHA256": "18087626a0ee55d5c98b7efe8b4ef03cc7ad309683731fd93820a9c3575e4d0a",
+      "originalIndicesSHA256": "e0c2ec93c9cfab63b183e24dbdf629b7b1f6d7508cc363a677c6aee0b21bdd43",
+      "sourceSlotsSHA256": "9146c2385e968310d4358f9ae347ddfde58d411222ae85e07baa500d55f2a689",
+      "nativeIndicesSHA256": "e0c2ec93c9cfab63b183e24dbdf629b7b1f6d7508cc363a677c6aee0b21bdd43",
+      "nativeToSourceSHA256": "26281c435186a8fd7251b8c599fe6d0e3277a26d96bf3b493c75510b9e1e9a80",
+      "sectionsSHA256": "b14f50b4e5bfd457f093ec909185f517270cce53cbc2b96dda85d79bf7922d08"
+    },
+    "sections": [
+      {
+        "sourceSlot": 0,
+        "triangleCount": 1443,
+        "dataMaterial": "Target_Fringe",
+        "effectiveMaterial": "Target_Fringe",
+        "link": "DATA"
+      }
+    ]
+  },
+  {
+    "resourceID": "fixture-floor-prototype-56597f9066e16d16",
+    "sourceResourceID": "model-prototype-56597f9066e16d16",
+    "sourcePayloadSHA256": "e6a83dae4913cad5b2c2a492050abb723821cb5ddbd51b909316eb291e563d68",
+    "prototypeID": "prototype-56597f9066e16d16",
+    "ownerID": "obj-fringe-white-150-4974",
+    "framePayloadSHA256": "6265c8c9d0a3e779a71edaef72c23401521829b05db63a7793511650a4cc17af",
+    "cornerCount": 4047,
+    "sourceOwnerMatrixBits": [
+      1065353216,
+      0,
+      0,
+      0,
+      0,
+      1065353216,
+      0,
+      0,
+      0,
+      0,
+      1065353216,
+      0,
+      0,
+      0,
+      0,
+      1065353216
+    ],
+    "frameIdentity": {
+      "sourcePositionsSHA256": "b3fa4e5467a7421b78c86c9e599750a663070bbca30b62ad73ec33357c762d48",
+      "sourcePointNormalsSHA256": "ac2282c0cee716f38370c9a87a82e9c32eafffc9d93dad1d69fe4625ff62f89d",
+      "sourceAssociationsSHA256": "8afb8b752c04d76f8382b9bb903142631906bee0cd39bb873b0c5e9dc3b0254e",
+      "originalIndicesSHA256": "e7f32d0d977e25387da298a86be607d589f04e4b93dddfdb048147d4ab1a066a",
+      "sourceSlotsSHA256": "f6164f5a61911e579974c3b93d77ebbe553933bbc4d0c6bc3d58ea571e6ead49",
+      "nativeIndicesSHA256": "e7f32d0d977e25387da298a86be607d589f04e4b93dddfdb048147d4ab1a066a",
+      "nativeToSourceSHA256": "561a6c18d46831966350148b8a719c542827edcb6b27e3926ecf830cdae5f1d6",
+      "sectionsSHA256": "700cc9d8f246568216c60f658c2f749a9d91373804bf679f0f8bf498b39f79f2"
+    },
+    "sections": [
+      {
+        "sourceSlot": 0,
+        "triangleCount": 1349,
+        "dataMaterial": "Target_Fringe",
+        "effectiveMaterial": "Target_Fringe",
+        "link": "DATA"
+      }
+    ]
+  },
+  {
+    "resourceID": "fixture-floor-prototype-5c2215f95b801464",
+    "sourceResourceID": "model-prototype-5c2215f95b801464",
+    "sourcePayloadSHA256": "0651a23830788ca5be7ff7dc3a9da6f2f31cc028426bce517f7d930cf4f08452",
+    "prototypeID": "prototype-5c2215f95b801464",
+    "ownerID": "obj-green-white-150-4979",
+    "framePayloadSHA256": "236ad890a56b524d84f4d4e065b0c0a22643deed62af9b1f0832df35f8aa1d1a",
+    "cornerCount": 7014,
+    "sourceOwnerMatrixBits": [
+      1065353216,
+      0,
+      0,
+      0,
+      0,
+      1065353216,
+      0,
+      0,
+      0,
+      0,
+      1065353216,
+      0,
+      0,
+      0,
+      0,
+      1065353216
+    ],
+    "frameIdentity": {
+      "sourcePositionsSHA256": "912a37aa406b68ca6c887d28e0095311337793bb91879c1cf7deb630deb987f1",
+      "sourcePointNormalsSHA256": "5cfa484c1363afb827ba87a355cd3f1668a5b4532de375b52874a29c1d53438f",
+      "sourceAssociationsSHA256": "4927c032f951fdb9ad718c756aa9e404793c90b603f4d79cbfee4d5ae9ab4849",
+      "originalIndicesSHA256": "bbc3d4f74c91f7eb2b0b7b63ed81e7ee6338c99e04367e13873911cc38bc3f51",
+      "sourceSlotsSHA256": "7121263fd0dfb24d5a9ad8cb05b39d37e5be64c46f6acdc11472b39ee0e9debb",
+      "nativeIndicesSHA256": "bbc3d4f74c91f7eb2b0b7b63ed81e7ee6338c99e04367e13873911cc38bc3f51",
+      "nativeToSourceSHA256": "78804d139ccbd260f044539ad418282d52c8e58cf0b0611347eb92b257f8725c",
+      "sectionsSHA256": "bb7733f8e8517e970f7ee2d17d98d16a4d752f5c21aa3ff91d168ac21c6e1d84"
+    },
+    "sections": [
+      {
+        "sourceSlot": 0,
+        "triangleCount": 2338,
+        "dataMaterial": "Target_Green",
+        "effectiveMaterial": "Target_Green",
+        "link": "DATA"
+      }
+    ]
+  },
+  {
+    "resourceID": "fixture-floor-prototype-627c3a918a4ae3c1",
+    "sourceResourceID": "model-prototype-627c3a918a4ae3c1",
+    "sourcePayloadSHA256": "530ad49a5e365530bba23e2cedc0d0e878607622857942f296cd1bf42f20427e",
+    "prototypeID": "prototype-627c3a918a4ae3c1",
+    "ownerID": "obj-fringe-blue-200-4971",
+    "framePayloadSHA256": "65fbe08d14e66e33c275aff6608137716d7e93894af2573afe9cfef04cc79ffc",
+    "cornerCount": 2760,
+    "sourceOwnerMatrixBits": [
+      1065353216,
+      0,
+      0,
+      0,
+      0,
+      1065353216,
+      0,
+      0,
+      0,
+      0,
+      1065353216,
+      0,
+      0,
+      0,
+      0,
+      1065353216
+    ],
+    "frameIdentity": {
+      "sourcePositionsSHA256": "f7131a5bae508bbf7964ee45e5e10c080047421fc6b608124bfd1b69307ee7e3",
+      "sourcePointNormalsSHA256": "0354bc4a1be5fa565d26aeff429c57fe91c514d7413131bb92e0854e511ae4f8",
+      "sourceAssociationsSHA256": "d47cdf40a7c5a90af45879b19266be213c3fbd084cf235bc9f13aedbbd1c555f",
+      "originalIndicesSHA256": "6238a93c9056a5403b5d0a1d0087815afff1c4636776574690f0be24e32ff4ff",
+      "sourceSlotsSHA256": "5bf20baa8e81253184e83e29702e76687430b972a8233683351fa1a158abdcff",
+      "nativeIndicesSHA256": "6238a93c9056a5403b5d0a1d0087815afff1c4636776574690f0be24e32ff4ff",
+      "nativeToSourceSHA256": "8fe0e0634205bdf3b753773531c70fc33d226f7210a56faa737c6eabab78421c",
+      "sectionsSHA256": "3fecf4044a17493005e2d393ff376028e290c745ba8b2eba385c47551afaf587"
+    },
+    "sections": [
+      {
+        "sourceSlot": 0,
+        "triangleCount": 920,
+        "dataMaterial": "Target_Fringe",
+        "effectiveMaterial": "Target_Fringe",
+        "link": "DATA"
+      }
+    ]
+  },
+  {
+    "resourceID": "fixture-floor-prototype-8ae1105a27374122",
+    "sourceResourceID": "model-prototype-8ae1105a27374122",
+    "sourcePayloadSHA256": "866419a090670a8bcf4f7a88025586a2390e50e54f386ca2c88d8133807bfb77",
+    "prototypeID": "prototype-8ae1105a27374122",
+    "ownerID": "obj-pass24-scenicputtinggreen-2702",
+    "framePayloadSHA256": "32a5e4892927c605558d7cc32ea6a0d98452f9bd3da605cfc5476f76fefadd0d",
+    "cornerCount": 28320,
+    "sourceOwnerMatrixBits": [
+      1065353216,
+      0,
+      0,
+      0,
+      0,
+      1065353216,
+      0,
+      0,
+      0,
+      0,
+      1065353216,
+      0,
+      0,
+      0,
+      0,
+      1065353216
+    ],
+    "frameIdentity": {
+      "sourcePositionsSHA256": "28a0a4ca497d7aa71774412689750cdc77d815c9eca167d69040c1662f80ed2b",
+      "sourcePointNormalsSHA256": "1f30b0aa2fbb08303b7823227483b9790a7b756a8cefab70c1a6cb51bc3e48bb",
+      "sourceAssociationsSHA256": "33d90c84bdb4c47efe5868efa1bdde166e05e0e207d44f9b2bd93480ca61e83a",
+      "originalIndicesSHA256": "c746c9045fe3156a0019c109de747b56d832401ab3c84be98b3ff4e733de2cd9",
+      "sourceSlotsSHA256": "acccc48e26d3af111d10b6c1450c06474de0957b1a69ea99b1b571105fb4717d",
+      "nativeIndicesSHA256": "d67fd5f3a7d0d8a64281f07fb0c66f50c42310c8775c4acc49f19e945221c0a6",
+      "nativeToSourceSHA256": "8b0cee0a7ae19a1c7ee07bb50218fdf7831223fcb3e84cef1198bb3bd6161fa4",
+      "sectionsSHA256": "0290dc780a349b42165eb784f7cf4ad97995d10b16e12c26468f912d901f1c44"
+    },
+    "sections": [
+      {
+        "sourceSlot": 0,
+        "triangleCount": 4834,
+        "dataMaterial": "Pass24_PuttingTurf",
+        "effectiveMaterial": "Target_Green",
+        "link": "OBJECT"
+      },
+      {
+        "sourceSlot": 1,
+        "triangleCount": 4606,
+        "dataMaterial": "Pass24_PuttingStripe",
+        "effectiveMaterial": "Target_Green",
+        "link": "OBJECT"
+      }
+    ]
+  },
+  {
+    "resourceID": "fixture-floor-prototype-a77701d6a167bd42",
+    "sourceResourceID": "model-prototype-a77701d6a167bd42",
+    "sourcePayloadSHA256": "1e87078f1042620c8c312219e45795241bc11cbf3fd139827d9d30adfc756192",
+    "prototypeID": "prototype-a77701d6a167bd42",
+    "ownerID": "obj-pass24-mowncollar-2618",
+    "framePayloadSHA256": "5dee70edc60fe9ed8123984fcb1abb2d2592a1e2c1c235a30ee2e6a1ee4a2ce4",
+    "cornerCount": 3840,
+    "sourceOwnerMatrixBits": [
+      1065353216,
+      0,
+      0,
+      0,
+      0,
+      1065353216,
+      0,
+      0,
+      0,
+      0,
+      1065353216,
+      0,
+      0,
+      0,
+      0,
+      1065353216
+    ],
+    "frameIdentity": {
+      "sourcePositionsSHA256": "bb9a48b87ef50d86f3c73d95bda26dbc4bdf7f5d7bf353e564d8eca87be20ffd",
+      "sourcePointNormalsSHA256": "5b4988bff8c455f8e4c365f211a982817820820afc0ee8521f44c317325d8c43",
+      "sourceAssociationsSHA256": "be51e608771dac645e5e5ddad76875a394bc5df4698c813c08a7c669f531c060",
+      "originalIndicesSHA256": "2e4fe81826eba2c6cba9db4b0ef3f48512b8beff71775f60410c36c99319f126",
+      "sourceSlotsSHA256": "a11937f356a9b0ba592c82f5290bac8016cb33a3f9bc68d3490147c158ebb10d",
+      "nativeIndicesSHA256": "2e4fe81826eba2c6cba9db4b0ef3f48512b8beff71775f60410c36c99319f126",
+      "nativeToSourceSHA256": "24ce3a71f18b05e7471f8c052363c243f6b03748b58b9588adcd14c4e1bd4f08",
+      "sectionsSHA256": "1ed6e73d0f32982544174492bb79c262711ac7464ff08ae2d3d95147cb5cfbd2"
+    },
+    "sections": [
+      {
+        "sourceSlot": 0,
+        "triangleCount": 1280,
+        "dataMaterial": "Pass24_CollarTurf",
+        "effectiveMaterial": "Target_Fringe",
+        "link": "OBJECT"
+      }
+    ]
+  },
+  {
+    "resourceID": "fixture-floor-prototype-b3b1263fffe6e086",
+    "sourceResourceID": "model-prototype-b3b1263fffe6e086",
+    "sourcePayloadSHA256": "9d82c319b11c87801d2c02c1d8e53bd53aef3bb8600840ed27825f40841a619a",
+    "prototypeID": "prototype-b3b1263fffe6e086",
+    "ownerID": "obj-green-red-100-4978",
+    "framePayloadSHA256": "e52fbdad736e6c79fdc5a6e2576b468ce65fe3acac66479a989a0c04f20f7e3e",
+    "cornerCount": 4581,
+    "sourceOwnerMatrixBits": [
+      1065353216,
+      0,
+      0,
+      0,
+      0,
+      1065353216,
+      0,
+      0,
+      0,
+      0,
+      1065353216,
+      0,
+      0,
+      0,
+      0,
+      1065353216
+    ],
+    "frameIdentity": {
+      "sourcePositionsSHA256": "0c0c4065a6169c76ce84b686ca7191454ad81a6acedce8340b0d74955469a867",
+      "sourcePointNormalsSHA256": "b113ad2403db76aca99219bf26cad444a9476d41ae9d8abca7e1a4418b7777c0",
+      "sourceAssociationsSHA256": "29111810223d8cafc7dd0818ecd43435fe7c8a07e3d95c25bbc3da0cbc7f4bde",
+      "originalIndicesSHA256": "de82d2a066116097f1f95a0312e4f162c2b146707a7477f842977df41b1349fc",
+      "sourceSlotsSHA256": "66163e6b40f2d0c98fc885e6f1a03ff6cb70a3fa636ce1fc55e0c96d0ee2a3ea",
+      "nativeIndicesSHA256": "de82d2a066116097f1f95a0312e4f162c2b146707a7477f842977df41b1349fc",
+      "nativeToSourceSHA256": "1e1b411ef7f05e443149157df373521723ec5c4d92fa392ffb6961154104cf9a",
+      "sectionsSHA256": "87f525a4ce41bb78064c219c58bb2561424b146a693e580015c95889ecdec300"
+    },
+    "sections": [
+      {
+        "sourceSlot": 0,
+        "triangleCount": 1527,
+        "dataMaterial": "Target_Green",
+        "effectiveMaterial": "Target_Green",
+        "link": "DATA"
+      }
+    ]
+  },
+  {
+    "resourceID": "fixture-floor-prototype-dadbaef39d522217",
+    "sourceResourceID": "model-prototype-dadbaef39d522217",
+    "sourcePayloadSHA256": "0113a5bfdf82bff8242905ccd23b42db65c775748f6bf8c703c087335779f950",
+    "prototypeID": "prototype-dadbaef39d522217",
+    "ownerID": "obj-green-gold-300-4977",
+    "framePayloadSHA256": "64feb810b13b3fe7ac9342c5c81f6b6920daac6149265c805b9e5a64733aa1be",
+    "cornerCount": 5964,
+    "sourceOwnerMatrixBits": [
+      1065353216,
+      0,
+      0,
+      0,
+      0,
+      1065353216,
+      0,
+      0,
+      0,
+      0,
+      1065353216,
+      0,
+      0,
+      0,
+      0,
+      1065353216
+    ],
+    "frameIdentity": {
+      "sourcePositionsSHA256": "6de0a91ae33174a8ff24f45f0618a529a712c897a0b80c25a5d3de1ae8204f47",
+      "sourcePointNormalsSHA256": "33984d61d70ab5e25e1378f4cfd878782c215b3f52d7d7f3f1650fe54f101eaa",
+      "sourceAssociationsSHA256": "d991c334694a76b4444ddc045611d33371a45d8967441797553baecbe356b273",
+      "originalIndicesSHA256": "14460aef9ef4f10465fee5235b5f785dba27d492a2ed4aa43e42af185bd45ba4",
+      "sourceSlotsSHA256": "c3d8455c6fc836ae8ae68944728caa652e20884230fb462bbb036e8879d197ba",
+      "nativeIndicesSHA256": "14460aef9ef4f10465fee5235b5f785dba27d492a2ed4aa43e42af185bd45ba4",
+      "nativeToSourceSHA256": "de53f833b51c55327d6a1331784e129e0f8a111a118cbbd4518a775e05e70eb1",
+      "sectionsSHA256": "1e84e7ffc788347f02c9ce699ade1b02324b7ee4b9a538c0de42bbef2b319200"
+    },
+    "sections": [
+      {
+        "sourceSlot": 0,
+        "triangleCount": 1988,
+        "dataMaterial": "Target_Green",
+        "effectiveMaterial": "Target_Green",
+        "link": "DATA"
+      }
+    ]
+  },
+  {
+    "resourceID": "fixture-floor-prototype-fce9c00e0091edca",
+    "sourceResourceID": "model-prototype-fce9c00e0091edca",
+    "sourcePayloadSHA256": "68653d99946e5556d4e12937c178413dab0408e2eab43ba79d168da7e1a082c3",
+    "prototypeID": "prototype-fce9c00e0091edca",
+    "ownerID": "obj-green-blue-200-4976",
+    "framePayloadSHA256": "d243eac9997745d5cd09338028a3dbf18a4667cddc22e59c1202335f25a1cab1",
+    "cornerCount": 4551,
+    "sourceOwnerMatrixBits": [
+      1065353216,
+      0,
+      0,
+      0,
+      0,
+      1065353216,
+      0,
+      0,
+      0,
+      0,
+      1065353216,
+      0,
+      0,
+      0,
+      0,
+      1065353216
+    ],
+    "frameIdentity": {
+      "sourcePositionsSHA256": "8ab30ba595d50b39d046883b5a9a70afbafeb65dad07a102b4e596a564907c2a",
+      "sourcePointNormalsSHA256": "810cb4d783212a1dcd1571083c2eabee0ba5eb56799874a3ac08b4cc955b2ae2",
+      "sourceAssociationsSHA256": "1dda0e0153fa508884d788b916c04067216db8c8241c2a5c4251d11d28ebbd90",
+      "originalIndicesSHA256": "cecb77bfee47bf0daec967da14e0530c4e19b2949a835f5290707a2a504e96ee",
+      "sourceSlotsSHA256": "f2964d361973c204c7700c9930bd19f9c093e1dd96d9b35b0a674fa94afc3dc0",
+      "nativeIndicesSHA256": "cecb77bfee47bf0daec967da14e0530c4e19b2949a835f5290707a2a504e96ee",
+      "nativeToSourceSHA256": "7d6c92d4788e2be53b2acead3fc1ae787fb7bb00f454c7f865bf327e42623063",
+      "sectionsSHA256": "b10b0201e2246c198b712a06b22a5fa8d447c83116ca331f71d3923a7e02c21f"
+    },
+    "sections": [
+      {
+        "sourceSlot": 0,
+        "triangleCount": 1517,
+        "dataMaterial": "Target_Green",
+        "effectiveMaterial": "Target_Green",
+        "link": "DATA"
+      }
+    ]
+  }
+]

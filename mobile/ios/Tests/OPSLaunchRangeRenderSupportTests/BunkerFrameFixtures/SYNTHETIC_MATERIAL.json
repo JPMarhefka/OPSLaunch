@@ -1,0 +1,728 @@
+{
+  "scope": "TEST-ONLY manifest/capability. MapRange [true,false] is deliberately synthetic, NOT observed source metadata or an admitted child.",
+  "material": {
+    "id": "test-only-source-bunker",
+    "mode": "pbr",
+    "mapResourceIDs": {
+      "baseColorResourceID": "tex-bunker-source-v1-baseColor-5ae7812a026f7250",
+      "normalResourceID": "tex-bunker-source-v1-normal-ac04d448bb279da8",
+      "roughnessResourceID": "tex-bunker-source-v1-roughness-96d2871f3b1f2c8e",
+      "heightResourceID": "tex-bunker-source-v1-height-5a38b1a2c3a7b0a1"
+    },
+    "scalarParameters": {
+      "Alpha": 1,
+      "Metallic": 0
+    },
+    "opacityMode": "opaque",
+    "doubleSided": true,
+    "shaderRecipeID": "sourceFrameBunkerDiagnosticV1",
+    "shaderContractID": "Native29SourceFrameBunkerContractV1",
+    "slotBindings": {},
+    "sourceBunker": {
+      "schemaVersion": 1,
+      "sourceGraphSHA256": "bb448e35caf6f4a3f470b0404f3412b470b3b57c1dada7ab273ca251bc6a0182",
+      "sourceFramePolicy": "savedStaticIdentitySmoothCornerDisplacedOpenGLV1",
+      "coordinatePolicy": "sourceObjectXYLiteralGeneratedWorldV1",
+      "samplerPolicy": "repeatLinearMipLinearAniso4V1",
+      "mapRangePolicy": {
+        "dataType": "FLOAT",
+        "interpolation": "LINEAR",
+        "clamp": [
+          true,
+          false
+        ]
+      },
+      "proceduralApproximation": "nativeNoiseRasterBumpV1",
+      "colorPolicy": "sourceBViaPinnedP3InverseV1",
+      "luminanceApproximation": "priorSameBuildRGBToYCalibrationV1",
+      "brdfApproximation": "nativeDefaultPBRV1",
+      "operationBits": {
+        "objectScale": [
+          1062333317,
+          1062333317,
+          1065353216
+        ],
+        "objectLocation": [
+          0,
+          0,
+          0
+        ],
+        "objectRotation": [
+          0,
+          0,
+          0
+        ],
+        "tintFactor": [
+          1054280253
+        ],
+        "tintRGB": [
+          1065353216,
+          1063339950,
+          1059984507
+        ],
+        "surfaceFactor": [
+          1049582633
+        ],
+        "normalStrength": [
+          1051931443
+        ],
+        "bump": [
+          1036831949,
+          1000593162,
+          1036831949
+        ],
+        "heightFactor": [
+          1052938076
+        ],
+        "grainNoise": [
+          1103101952,
+          1082130432,
+          1059984507,
+          1073741824,
+          0
+        ],
+        "rakeWave": [
+          1077936128,
+          1088421888,
+          1073741824,
+          1077936128,
+          1056964608,
+          0
+        ],
+        "rakeFactor": [
+          1036831949
+        ],
+        "grainRamp0": [
+          0,
+          1058977874,
+          1055622431,
+          1049247089,
+          1065353216
+        ],
+        "grainRamp1": [
+          1065353216,
+          1065353216,
+          1063004406,
+          1059313418,
+          1065353216
+        ],
+        "slopeRange": [
+          1063675494,
+          1065336439,
+          1058977874,
+          1065353216
+        ],
+        "depthRange": [
+          3190019850,
+          1054951342,
+          1059313418,
+          1065353216
+        ],
+        "slopeFactor": [
+          1065353216
+        ],
+        "depthFactor": [
+          1065353216
+        ],
+        "sourceIORSpecular": [
+          1069547520,
+          1056964608
+        ],
+        "colorToFloatWeights": [
+          1046068752,
+          1060574547,
+          1033099722
+        ]
+      },
+      "aoIdentity": {
+        "nodeIndex": 18,
+        "factorBits": 0,
+        "factorLinked": false,
+        "useClamp": false,
+        "mute": false,
+        "blendType": "MULTIPLY",
+        "provenancePayloadSHA256": "c50a23fea82f28a45209f48e0dc60e2b9a95a602a0218526543f384cc214b345"
+      },
+      "models": [
+        {
+          "resourceID": "model-bunker-source-frame-v1-db3821f536eec9c0",
+          "sourceResourceID": "model-prototype-db3821f536eec9c0",
+          "prototypeID": "prototype-db3821f536eec9c0",
+          "ownerID": "obj-bunker-yellow-250-b-4933",
+          "slot": 0,
+          "cornerCount": 2394,
+          "frameIdentity": {
+            "sourceJoinSHA256": "498e67ae0af1594ad127b6a1b7b6da94563bd436734abfab0ce1867498613feb",
+            "sourceFrameSHA256": "ce8080f3af247c00dc3a4cf34c008a3da72a0e3c014e85c02e518f78bfbc5132",
+            "generatedSHA256": "0f09acbf9a60ea8a64c7ef5010a9bf8a2688b68d2db3902cf5264529bab6354a"
+          }
+        }
+      ]
+    }
+  },
+  "resources": [
+    {
+      "id": "tex-bunker-source-v1-baseColor-5ae7812a026f7250",
+      "kind": "texture",
+      "path": "textures/bunker-source-v1/baseColor-5ae7812a026f7250.rgba16f",
+      "sha256": "5ae7812a026f7250cce7155069d917dd754a5e13e066a8493e53b641e42a2198",
+      "dependencies": [],
+      "residencyGroup": "source-bunker-shared-v1",
+      "estimatedDecodedBytes": 11184808,
+      "triangleCount": 0,
+      "submissionCount": 1,
+      "width": 1024,
+      "height": 1024,
+      "mipLevels": 11,
+      "colorSpace": "Linear Display P3 D65",
+      "semantic": "baseColor",
+      "channels": 4,
+      "format": "application/x-native29-rgba16f-mips",
+      "suppliedTextureMips": {
+        "schemaVersion": 1,
+        "storage": "rgba16FloatLE",
+        "rowOrder": "topDown",
+        "alphaMode": "one",
+        "interpretation": "linearDisplayP3D65",
+        "mipRule": "boxFloat32HalfV1",
+        "preparation": {
+          "sourceArraySHA256": "4334352ba1250542fd61399e443b9b548fd0e9816dd20cafc2a2b3172e86d168",
+          "sourceConfigSHA256": "df5714c85d5afb5e9762281503a0c48a9f65dadb22d32a3aee50c454a0821f62",
+          "transform": "linearRec709ToDisplayP3SourceConfigV1",
+          "rowConversion": "bottomUpToTopDownV1",
+          "quantization": "float32ToHalfRNTEV1",
+          "matrixBits": [
+            1062374622,
+            1043713162,
+            846934414,
+            1023932063,
+            1064796310,
+            3004016349,
+            1015804119,
+            1033127196,
+            1063851989
+          ]
+        },
+        "levels": [
+          {
+            "level": 0,
+            "width": 1024,
+            "height": 1024,
+            "offsetBytes": 0,
+            "bytesPerRow": 8192,
+            "byteCount": 8388608,
+            "sha256": "d8e98227769a3a26a7122b600fccde8455f3a8efbd0e5fde2bdff5c70798b129"
+          },
+          {
+            "level": 1,
+            "width": 512,
+            "height": 512,
+            "offsetBytes": 8388608,
+            "bytesPerRow": 4096,
+            "byteCount": 2097152,
+            "sha256": "54087d823c59436983db5fe6a6c1a4797f7ab93071413470a6a3fba574820b3e"
+          },
+          {
+            "level": 2,
+            "width": 256,
+            "height": 256,
+            "offsetBytes": 10485760,
+            "bytesPerRow": 2048,
+            "byteCount": 524288,
+            "sha256": "5dace42fa7ec73b8e2022bd6bdc94bea6c16246db7562a590627f23b8574402d"
+          },
+          {
+            "level": 3,
+            "width": 128,
+            "height": 128,
+            "offsetBytes": 11010048,
+            "bytesPerRow": 1024,
+            "byteCount": 131072,
+            "sha256": "434be1f189e317eb2d76c3014a287153da7a9e34ff58afe52792bfa45c994d6e"
+          },
+          {
+            "level": 4,
+            "width": 64,
+            "height": 64,
+            "offsetBytes": 11141120,
+            "bytesPerRow": 512,
+            "byteCount": 32768,
+            "sha256": "0e6dc8e581fc1e0d70957f54b368d0b66a3793b7ef96e26a244e1d9d08af8d33"
+          },
+          {
+            "level": 5,
+            "width": 32,
+            "height": 32,
+            "offsetBytes": 11173888,
+            "bytesPerRow": 256,
+            "byteCount": 8192,
+            "sha256": "289dcf243083defdfc2bdad6ea9c661bac439b72e540a435574b498d8a4dbd7a"
+          },
+          {
+            "level": 6,
+            "width": 16,
+            "height": 16,
+            "offsetBytes": 11182080,
+            "bytesPerRow": 128,
+            "byteCount": 2048,
+            "sha256": "309bf179c9785904f53b4408a0b92750750e86c6c96a8f53d3beacb926204001"
+          },
+          {
+            "level": 7,
+            "width": 8,
+            "height": 8,
+            "offsetBytes": 11184128,
+            "bytesPerRow": 64,
+            "byteCount": 512,
+            "sha256": "868b045f23701015e68644ec734317ee254ec2366f43bb4e8c4286d87d610707"
+          },
+          {
+            "level": 8,
+            "width": 4,
+            "height": 4,
+            "offsetBytes": 11184640,
+            "bytesPerRow": 32,
+            "byteCount": 128,
+            "sha256": "222fe95e8d0dc92aa170e2fb6b4392399342b4afcaadfab000aeb0205402fcb5"
+          },
+          {
+            "level": 9,
+            "width": 2,
+            "height": 2,
+            "offsetBytes": 11184768,
+            "bytesPerRow": 16,
+            "byteCount": 32,
+            "sha256": "3e1aa40a32a5fac3a1f2ebce49d0134ecf582a95e4661a6b0e1be82ccc4ef49a"
+          },
+          {
+            "level": 10,
+            "width": 1,
+            "height": 1,
+            "offsetBytes": 11184800,
+            "bytesPerRow": 8,
+            "byteCount": 8,
+            "sha256": "0eb4facf938ffdbb35cf5ef3eb926c2589241b393cadd6728204dac2c9dc4635"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tex-bunker-source-v1-normal-ac04d448bb279da8",
+      "kind": "texture",
+      "path": "textures/bunker-source-v1/normal-ac04d448bb279da8.rgba16f",
+      "sha256": "ac04d448bb279da831f531f0c2b3868c8116d30bfddb85d88eef3ce2860c4596",
+      "dependencies": [],
+      "residencyGroup": "source-bunker-shared-v1",
+      "estimatedDecodedBytes": 11184808,
+      "triangleCount": 0,
+      "submissionCount": 1,
+      "width": 1024,
+      "height": 1024,
+      "mipLevels": 11,
+      "colorSpace": "Non-Color",
+      "semantic": "raw",
+      "channels": 4,
+      "format": "application/x-native29-rgba16f-mips",
+      "suppliedTextureMips": {
+        "schemaVersion": 1,
+        "storage": "rgba16FloatLE",
+        "rowOrder": "topDown",
+        "alphaMode": "one",
+        "interpretation": "sourceNonColorRGB",
+        "mipRule": "boxFloat32HalfV1",
+        "preparation": {
+          "sourceArraySHA256": "a5f45e88f27b3e0f5d46afb65710affbd6f3fc88dcdb5565742f4feca3cdd7d4",
+          "sourceConfigSHA256": "df5714c85d5afb5e9762281503a0c48a9f65dadb22d32a3aee50c454a0821f62",
+          "transform": "identityRGBV1",
+          "rowConversion": "bottomUpToTopDownV1",
+          "quantization": "float32ToHalfRNTEV1",
+          "matrixBits": []
+        },
+        "levels": [
+          {
+            "level": 0,
+            "width": 1024,
+            "height": 1024,
+            "offsetBytes": 0,
+            "bytesPerRow": 8192,
+            "byteCount": 8388608,
+            "sha256": "d9aec831d82b0d71e4cfbc0fba4516ddcb07ecc4d5dc9d85736f2d3eed156bbd"
+          },
+          {
+            "level": 1,
+            "width": 512,
+            "height": 512,
+            "offsetBytes": 8388608,
+            "bytesPerRow": 4096,
+            "byteCount": 2097152,
+            "sha256": "8ad8755ed93700334322f01be17c97073f601aeaf348c1ca9607706522e4ec16"
+          },
+          {
+            "level": 2,
+            "width": 256,
+            "height": 256,
+            "offsetBytes": 10485760,
+            "bytesPerRow": 2048,
+            "byteCount": 524288,
+            "sha256": "b4015205d18ff0a6e4397498e92cee9875d2c7771e6ade4a616e43b5fc42b067"
+          },
+          {
+            "level": 3,
+            "width": 128,
+            "height": 128,
+            "offsetBytes": 11010048,
+            "bytesPerRow": 1024,
+            "byteCount": 131072,
+            "sha256": "60fa71b135da630b1d9dd180a4f4ca6121d0f1b27ec452e2582b792a0a1314a1"
+          },
+          {
+            "level": 4,
+            "width": 64,
+            "height": 64,
+            "offsetBytes": 11141120,
+            "bytesPerRow": 512,
+            "byteCount": 32768,
+            "sha256": "c502439a6d737efea858b7522c9ee7d8cf766db6426525473d838a3dfbd6170b"
+          },
+          {
+            "level": 5,
+            "width": 32,
+            "height": 32,
+            "offsetBytes": 11173888,
+            "bytesPerRow": 256,
+            "byteCount": 8192,
+            "sha256": "9703a0961150539695edfb12d3cbebaf783ba905297ef790257e79218bd215fd"
+          },
+          {
+            "level": 6,
+            "width": 16,
+            "height": 16,
+            "offsetBytes": 11182080,
+            "bytesPerRow": 128,
+            "byteCount": 2048,
+            "sha256": "ad58ac4932dbb0dec5b73642a7002a94955e0d61959b52735809d8c43a72b319"
+          },
+          {
+            "level": 7,
+            "width": 8,
+            "height": 8,
+            "offsetBytes": 11184128,
+            "bytesPerRow": 64,
+            "byteCount": 512,
+            "sha256": "b48c38c434420099b5fbb5a996aaf39af761d59b1d4f36267f8c82f62ece4e3c"
+          },
+          {
+            "level": 8,
+            "width": 4,
+            "height": 4,
+            "offsetBytes": 11184640,
+            "bytesPerRow": 32,
+            "byteCount": 128,
+            "sha256": "302f086e6b3dbaf5e8021dfcfd3cda072c77013ee43471b4fcf8a72c52a9e897"
+          },
+          {
+            "level": 9,
+            "width": 2,
+            "height": 2,
+            "offsetBytes": 11184768,
+            "bytesPerRow": 16,
+            "byteCount": 32,
+            "sha256": "55a805849a8d0c7ea6d0b42a0fe9f462b59a3d7f2e78a4cb63b9416bf0fda77b"
+          },
+          {
+            "level": 10,
+            "width": 1,
+            "height": 1,
+            "offsetBytes": 11184800,
+            "bytesPerRow": 8,
+            "byteCount": 8,
+            "sha256": "93187d56982ddadcd21331183c2f931e802b6d5691bc58a48bbdee0ea64d6ee8"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tex-bunker-source-v1-roughness-96d2871f3b1f2c8e",
+      "kind": "texture",
+      "path": "textures/bunker-source-v1/roughness-96d2871f3b1f2c8e.rgba16f",
+      "sha256": "96d2871f3b1f2c8e8e91b7bf7334250d2a60ce2b24d91b8c7d4e19f62aca93f3",
+      "dependencies": [],
+      "residencyGroup": "source-bunker-shared-v1",
+      "estimatedDecodedBytes": 11184808,
+      "triangleCount": 0,
+      "submissionCount": 1,
+      "width": 1024,
+      "height": 1024,
+      "mipLevels": 11,
+      "colorSpace": "Non-Color",
+      "semantic": "raw",
+      "channels": 4,
+      "format": "application/x-native29-rgba16f-mips",
+      "suppliedTextureMips": {
+        "schemaVersion": 1,
+        "storage": "rgba16FloatLE",
+        "rowOrder": "topDown",
+        "alphaMode": "one",
+        "interpretation": "sourceNonColorRGB",
+        "mipRule": "boxFloat32HalfV1",
+        "preparation": {
+          "sourceArraySHA256": "3ea91025ac9515dd8748724f7efdccc1d50e540e76a840b5554a3eb0e51623d4",
+          "sourceConfigSHA256": "df5714c85d5afb5e9762281503a0c48a9f65dadb22d32a3aee50c454a0821f62",
+          "transform": "identityRGBV1",
+          "rowConversion": "bottomUpToTopDownV1",
+          "quantization": "float32ToHalfRNTEV1",
+          "matrixBits": []
+        },
+        "levels": [
+          {
+            "level": 0,
+            "width": 1024,
+            "height": 1024,
+            "offsetBytes": 0,
+            "bytesPerRow": 8192,
+            "byteCount": 8388608,
+            "sha256": "8924c01ca7198dc3622fd31ffa746aba1622960a0e204e7fecc1ed8a293fcf4c"
+          },
+          {
+            "level": 1,
+            "width": 512,
+            "height": 512,
+            "offsetBytes": 8388608,
+            "bytesPerRow": 4096,
+            "byteCount": 2097152,
+            "sha256": "215428a813f1e10b31fb1bc125e45050bd7f36494c56d77649eedf37e57a4fb9"
+          },
+          {
+            "level": 2,
+            "width": 256,
+            "height": 256,
+            "offsetBytes": 10485760,
+            "bytesPerRow": 2048,
+            "byteCount": 524288,
+            "sha256": "7b8f8447148e1ff9028aa7d9f34ef9ed913fc6f8e76193a3c765d0e9af971e6f"
+          },
+          {
+            "level": 3,
+            "width": 128,
+            "height": 128,
+            "offsetBytes": 11010048,
+            "bytesPerRow": 1024,
+            "byteCount": 131072,
+            "sha256": "dc85414cf1ec765eec53a26ec780aa71d935b3d56f80d82ecc822e3814cf0e89"
+          },
+          {
+            "level": 4,
+            "width": 64,
+            "height": 64,
+            "offsetBytes": 11141120,
+            "bytesPerRow": 512,
+            "byteCount": 32768,
+            "sha256": "7caef21664d8ef7b3fca72637e43f5f72527eda42b6d236c1cb06cf40e5072e4"
+          },
+          {
+            "level": 5,
+            "width": 32,
+            "height": 32,
+            "offsetBytes": 11173888,
+            "bytesPerRow": 256,
+            "byteCount": 8192,
+            "sha256": "151b4b8c4ac810516fdd8ae3423e9440e7fc78a4fd93887c8875816822e9e0d7"
+          },
+          {
+            "level": 6,
+            "width": 16,
+            "height": 16,
+            "offsetBytes": 11182080,
+            "bytesPerRow": 128,
+            "byteCount": 2048,
+            "sha256": "a3976cbd7a3ffc216ec55ef6a17c264c240bf8ff76f58c1ede69fa63bd437f5f"
+          },
+          {
+            "level": 7,
+            "width": 8,
+            "height": 8,
+            "offsetBytes": 11184128,
+            "bytesPerRow": 64,
+            "byteCount": 512,
+            "sha256": "4289662431819910f3669c6ffc97fb710725244359eee2516d5dde044f886571"
+          },
+          {
+            "level": 8,
+            "width": 4,
+            "height": 4,
+            "offsetBytes": 11184640,
+            "bytesPerRow": 32,
+            "byteCount": 128,
+            "sha256": "21244d0b6fb3e721357e8547f6ced28fbdb9041449dc3135f869cfb3611ac2ab"
+          },
+          {
+            "level": 9,
+            "width": 2,
+            "height": 2,
+            "offsetBytes": 11184768,
+            "bytesPerRow": 16,
+            "byteCount": 32,
+            "sha256": "a515b6312f7ddf7d2456847d84202eb7a1b6dbf57241a5be2e47b09bd4075382"
+          },
+          {
+            "level": 10,
+            "width": 1,
+            "height": 1,
+            "offsetBytes": 11184800,
+            "bytesPerRow": 8,
+            "byteCount": 8,
+            "sha256": "100647932fec8d677d20783cdcd791ab6f60daa04e6926c8b8d6716dc196deed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tex-bunker-source-v1-height-5a38b1a2c3a7b0a1",
+      "kind": "texture",
+      "path": "textures/bunker-source-v1/height-5a38b1a2c3a7b0a1.rgba16f",
+      "sha256": "5a38b1a2c3a7b0a198bf814385b5ed53e69227aff59dc6191cde4d7365925a76",
+      "dependencies": [],
+      "residencyGroup": "source-bunker-shared-v1",
+      "estimatedDecodedBytes": 11184808,
+      "triangleCount": 0,
+      "submissionCount": 1,
+      "width": 1024,
+      "height": 1024,
+      "mipLevels": 11,
+      "colorSpace": "Non-Color",
+      "semantic": "raw",
+      "channels": 4,
+      "format": "application/x-native29-rgba16f-mips",
+      "suppliedTextureMips": {
+        "schemaVersion": 1,
+        "storage": "rgba16FloatLE",
+        "rowOrder": "topDown",
+        "alphaMode": "one",
+        "interpretation": "sourceNonColorRGB",
+        "mipRule": "boxFloat32HalfV1",
+        "preparation": {
+          "sourceArraySHA256": "3e9f55c7cfd523506b324cca6ba115969e424ec3349d22045846a2ee5d8376bb",
+          "sourceConfigSHA256": "df5714c85d5afb5e9762281503a0c48a9f65dadb22d32a3aee50c454a0821f62",
+          "transform": "identityRGBV1",
+          "rowConversion": "bottomUpToTopDownV1",
+          "quantization": "float32ToHalfRNTEV1",
+          "matrixBits": []
+        },
+        "levels": [
+          {
+            "level": 0,
+            "width": 1024,
+            "height": 1024,
+            "offsetBytes": 0,
+            "bytesPerRow": 8192,
+            "byteCount": 8388608,
+            "sha256": "393bc6a7952c7d3852582b7f855e0997d2b3f91f3bc5ebdceff8e7f3975a6d15"
+          },
+          {
+            "level": 1,
+            "width": 512,
+            "height": 512,
+            "offsetBytes": 8388608,
+            "bytesPerRow": 4096,
+            "byteCount": 2097152,
+            "sha256": "0f57cff3abbb8180c23c01bbee17db9fe0781871f33ec4350ee6e269f51ff964"
+          },
+          {
+            "level": 2,
+            "width": 256,
+            "height": 256,
+            "offsetBytes": 10485760,
+            "bytesPerRow": 2048,
+            "byteCount": 524288,
+            "sha256": "1a17e8eb6f94ad8a5b3ad3656ab7d84ad8982cd25c0be0381216b278ce87d152"
+          },
+          {
+            "level": 3,
+            "width": 128,
+            "height": 128,
+            "offsetBytes": 11010048,
+            "bytesPerRow": 1024,
+            "byteCount": 131072,
+            "sha256": "903def3cb5ad92c800be9e48fbeac200e9f5426ba494926c05412fcfb110ee40"
+          },
+          {
+            "level": 4,
+            "width": 64,
+            "height": 64,
+            "offsetBytes": 11141120,
+            "bytesPerRow": 512,
+            "byteCount": 32768,
+            "sha256": "26975f8955a6ac3eeb30525b825c96abd909b19f0e679b863a47db08907fb8ab"
+          },
+          {
+            "level": 5,
+            "width": 32,
+            "height": 32,
+            "offsetBytes": 11173888,
+            "bytesPerRow": 256,
+            "byteCount": 8192,
+            "sha256": "7d63a49ff579503109b85a5832aa9e59c6fc48e4c7e45c293a55ff46065231bb"
+          },
+          {
+            "level": 6,
+            "width": 16,
+            "height": 16,
+            "offsetBytes": 11182080,
+            "bytesPerRow": 128,
+            "byteCount": 2048,
+            "sha256": "d3560a90401d4d2907bf533a958ab9728c6b7fa85d60009e0c0cc8ccdb91b00c"
+          },
+          {
+            "level": 7,
+            "width": 8,
+            "height": 8,
+            "offsetBytes": 11184128,
+            "bytesPerRow": 64,
+            "byteCount": 512,
+            "sha256": "591699123a3c138dbec8d5dabc16228ca09f9129eded304b2eb24751f7d9cd47"
+          },
+          {
+            "level": 8,
+            "width": 4,
+            "height": 4,
+            "offsetBytes": 11184640,
+            "bytesPerRow": 32,
+            "byteCount": 128,
+            "sha256": "9280d9efae6d89fbce6e128ee2a087e8be5a4c5d96f84fddb2c565fe60ac0395"
+          },
+          {
+            "level": 9,
+            "width": 2,
+            "height": 2,
+            "offsetBytes": 11184768,
+            "bytesPerRow": 16,
+            "byteCount": 32,
+            "sha256": "ae5459f5d04d91b47e587f5bccfbe75edd348081643133afd7ffad7d8cfe7b0a"
+          },
+          {
+            "level": 10,
+            "width": 1,
+            "height": 1,
+            "offsetBytes": 11184800,
+            "bytesPerRow": 8,
+            "byteCount": 8,
+            "sha256": "21a6a0970fcac4008f61fffb594c9c6d2243f1bee0465c7fdddf79768c40a9ce"
+          }
+        ]
+      }
+    }
+  ],
+  "model": {
+    "id": "model-bunker-source-frame-v1-db3821f536eec9c0",
+    "kind": "model",
+    "path": "models/bunker-source-v1/prototype-db3821f536eec9c0.bunkerframe",
+    "sha256": "58b6f9eb1fb58d9947ddf275a8a1d1b24c3a245cbd0818ef24ba3bdc0370c75a",
+    "dependencies": [],
+    "residencyGroup": "source-bunker-models-v1",
+    "estimatedDecodedBytes": 277704,
+    "triangleCount": 798,
+    "submissionCount": 1,
+    "format": "application/x-native29-source-bunker-frame-v1",
+    "attributeContract": "native29-source-bunker-corner112-v1"
+  }
+}

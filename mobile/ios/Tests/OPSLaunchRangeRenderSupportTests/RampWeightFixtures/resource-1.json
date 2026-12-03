@@ -1,0 +1,140 @@
+{
+  "id": "tex-ceilingtimber1-rampweight-slot1-2048-r1",
+  "kind": "texture",
+  "path": "textures/ceiling-ramp-weight-r1/slot1.r16f",
+  "sha256": "91c6d9d0ac0dbff98728570c47bd6496330645c6d17292957c546b0ce35672e2",
+  "dependencies": [],
+  "residencyGroup": "ceiling-ramp-weight-r1",
+  "estimatedDecodedBytes": 11184810,
+  "triangleCount": 0,
+  "submissionCount": 1,
+  "width": 2048,
+  "height": 2048,
+  "mipLevels": 12,
+  "channels": 1,
+  "semantic": "effectiveRampWeight",
+  "colorSpace": "Non-Color",
+  "format": "application/x-native29-ramp-weight-r16f-mips",
+  "sourceRampWeightMips": {
+    "schemaVersion": 1,
+    "storage": "r16FloatLE",
+    "rowOrder": "bottomLeft",
+    "interpretation": "effectiveRampWeight",
+    "mipRule": "boxUnquantizedFloat32IndependentHalfV1",
+    "quantization": "float32ToHalfRNTEV1",
+    "payloadByteCount": 11184810,
+    "descriptorSHA256": "5f692174114da72bc02d23b64f48f4a282429e446f4db47222902eb7cbc0350c",
+    "sourceBindingSHA256": "7ac093c85e92bd2c44f398703ed5724903428aa520b4f99fe8d6734518dc297f",
+    "sourceContractSHA256": "b2fa6c561a9b5c1b999af8dc7ceb7c9f39c053628b979c39b8eac231ab17449a",
+    "levels": [
+      {
+        "level": 0,
+        "width": 2048,
+        "height": 2048,
+        "offsetBytes": 0,
+        "bytesPerRow": 4096,
+        "byteCount": 8388608,
+        "sha256": "926440d889e2403578e9f7bb56fa2eaaafef7fa832ed551692be9c61e7a96b4a"
+      },
+      {
+        "level": 1,
+        "width": 1024,
+        "height": 1024,
+        "offsetBytes": 8388608,
+        "bytesPerRow": 2048,
+        "byteCount": 2097152,
+        "sha256": "fb116b970626ddbc8f22b33d2cc7f935078b61327c69f1e3b0f591c567687f5e"
+      },
+      {
+        "level": 2,
+        "width": 512,
+        "height": 512,
+        "offsetBytes": 10485760,
+        "bytesPerRow": 1024,
+        "byteCount": 524288,
+        "sha256": "40fb690640682bec8d04baa77aca174c6ad51e0dcf72d94af5a96b10776e69ba"
+      },
+      {
+        "level": 3,
+        "width": 256,
+        "height": 256,
+        "offsetBytes": 11010048,
+        "bytesPerRow": 512,
+        "byteCount": 131072,
+        "sha256": "a0eb2c3fb75d23d36998fdc81ce5623b19f5020dedaa238d7e24ebdc5dbb46fb"
+      },
+      {
+        "level": 4,
+        "width": 128,
+        "height": 128,
+        "offsetBytes": 11141120,
+        "bytesPerRow": 256,
+        "byteCount": 32768,
+        "sha256": "c914c735d5f0b905065f8d17d087c8ad34365d18756bdbe902b42349ef649406"
+      },
+      {
+        "level": 5,
+        "width": 64,
+        "height": 64,
+        "offsetBytes": 11173888,
+        "bytesPerRow": 128,
+        "byteCount": 8192,
+        "sha256": "7a9b136bb7e01c30f2a2dbc141a419a929e0826af33ff48518ca9bacb5378907"
+      },
+      {
+        "level": 6,
+        "width": 32,
+        "height": 32,
+        "offsetBytes": 11182080,
+        "bytesPerRow": 64,
+        "byteCount": 2048,
+        "sha256": "1b872e8b0b620ee7b2eb1fb2674bb98dae95281f35b24878c1d5809c067cdc96"
+      },
+      {
+        "level": 7,
+        "width": 16,
+        "height": 16,
+        "offsetBytes": 11184128,
+        "bytesPerRow": 32,
+        "byteCount": 512,
+        "sha256": "2e83c62a3b250de6d7567d54bb10431c8a49a7ccc681a33802342a37d7c87fb9"
+      },
+      {
+        "level": 8,
+        "width": 8,
+        "height": 8,
+        "offsetBytes": 11184640,
+        "bytesPerRow": 16,
+        "byteCount": 128,
+        "sha256": "25edb4acb5411e6dbd9e07d81800f620b821670d4e02d021627cb9e6bffe2a19"
+      },
+      {
+        "level": 9,
+        "width": 4,
+        "height": 4,
+        "offsetBytes": 11184768,
+        "bytesPerRow": 8,
+        "byteCount": 32,
+        "sha256": "49a21a5fe7adb67d6c3fd5d5d49bed9d8127536bb4a51ecf1355d4eb8c0838b5"
+      },
+      {
+        "level": 10,
+        "width": 2,
+        "height": 2,
+        "offsetBytes": 11184800,
+        "bytesPerRow": 4,
+        "byteCount": 8,
+        "sha256": "40f14251d774e5e8017604d3dc68f25d1eba4a9f2100ef82453dec01a6ad29b1"
+      },
+      {
+        "level": 11,
+        "width": 1,
+        "height": 1,
+        "offsetBytes": 11184808,
+        "bytesPerRow": 2,
+        "byteCount": 2,
+        "sha256": "d9471772249568d6b3897e4dae0461610a7e6d66012955c0ad2961415ca0122a"
+      }
+    ]
+  }
+}

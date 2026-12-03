@@ -1,0 +1,233 @@
+{
+  "archive_sha256": "9aad963526607bebf4e10c85e0810d22aeabbaea98938860e30de5115f0fb09e",
+  "generator": {
+    "mode": "development-only",
+    "name": "generate_golden.py",
+    "version": "1.1.0"
+  },
+  "generator_version": "1.1.0",
+  "openflight_archive_sha256": "ba2b386242f5c7787ab09301969729c3e04c764bbc5a885e54ea1802b12f9360",
+  "provenance": {
+    "adapter": {
+      "adapter_sha256": "58822128dab8c685b408160726f64335a586dcac02406985bf38026a2d14ece4",
+      "derivation": "direct public OpenFlight RollingBufferProcessor instrumentation",
+      "license": "AGPL-3.0-or-later",
+      "name": "openflight_rolling_buffer_adapter.py",
+      "source_file_sha256": {
+        "src/openflight/rolling_buffer/processor.py": "69ccf713634c67f9207c34f737b00238a492465d01851d52d2dc7445a78065f0",
+        "src/openflight/rolling_buffer/types.py": "fff7fd728a400c83d788adbebf37fed5b1024319a963c5c640718fe66971b0fa"
+      },
+      "source_paths": [
+        "src/openflight/rolling_buffer/processor.py",
+        "src/openflight/rolling_buffer/types.py"
+      ],
+      "source_sha256": "4ac07da4542c9826573d5181f1fcb46a725dc5f5e5440ae1e8156ab095b9e829",
+      "version": "openflight-rolling-buffer-adapter-v1"
+    },
+    "archive": {
+      "authoritative": true,
+      "path": "docs/session-20260813T004127Z.zip",
+      "sha256": "9aad963526607bebf4e10c85e0810d22aeabbaea98938860e30de5115f0fb09e"
+    },
+    "generator": {
+      "mode": "development-only",
+      "name": "generate_golden.py",
+      "version": "1.1.0"
+    },
+    "openflight": {
+      "archive_sha256": "ba2b386242f5c7787ab09301969729c3e04c764bbc5a885e54ea1802b12f9360",
+      "bounded_source_file_sha256": {
+        "pyproject.toml": "a8978605a11b85c1e8383722bc408f071dd433f669e7492c1eceb2cc05dae8b6",
+        "scripts/analysis/reprocess_sigmf_session.py": "761e5cc06daeb5ab654308813e77cf4104492c688478ac2ee742e01fe58fabb9",
+        "src/openflight/ops243.py": "6a7fdfe5bbd53f938e1799433b933a61d944475ed0dd7ee876fe72d43070336b",
+        "src/openflight/rolling_buffer/processor.py": "69ccf713634c67f9207c34f737b00238a492465d01851d52d2dc7445a78065f0",
+        "src/openflight/rolling_buffer/types.py": "fff7fd728a400c83d788adbebf37fed5b1024319a963c5c640718fe66971b0fa",
+        "src/openflight/sigmf_capture.py": "d05de7b823fc76a6eb137b7bacaa1f3b02393109c3a7421800179cb2920e97ab",
+        "tests/test_ops243.py": "733bac0c3d22726b0ee41761f75c87cb32e4e86f23d5c6859637b60be5b7bfd5",
+        "tests/test_reprocess_sigmf_session.py": "9b2593d151114007e6918dc485c5335d7bdc2b8f9495202afdef5598a227ae16",
+        "uv.lock": "6f97f7800b743071d16514c77063f1bbf685a45f436965489295b38ad3c81b38"
+      },
+      "bounded_source_files": [
+        "src/openflight/rolling_buffer/processor.py",
+        "src/openflight/rolling_buffer/types.py",
+        "src/openflight/ops243.py",
+        "src/openflight/sigmf_capture.py",
+        "scripts/analysis/reprocess_sigmf_session.py",
+        "tests/test_reprocess_sigmf_session.py",
+        "tests/test_ops243.py",
+        "pyproject.toml",
+        "uv.lock"
+      ],
+      "canonical_script": "reference/openflight/scripts/analysis/reprocess_sigmf_session.py",
+      "content_manifest_sha256": "1bd9e07f3e66ad43a53bb74f4a3f38d56a5f783f3dc4ccf93bfe89c4c8b62519",
+      "embedded_commit": "a00b8e48cb977faf05be513f76454bce67bdf28f",
+      "environment": "uv run --project reference/openflight --locked --isolated --python 3.11 python",
+      "snapshot": "dirty-supplied-snapshot",
+      "source_root": "reference/openflight",
+      "status": "dirty",
+      "status_lines": [
+        " M README.md",
+        " M docs/kiosk-configuration-commands.md",
+        " M docs/ops243-uart-migration.md",
+        " M docs/rolling_buffer_spin_detection.md",
+        " M docs/sigmf/openflight.sigmf-ext.md",
+        " M src/openflight/ops243.py",
+        " M src/openflight/rolling_buffer/__init__.py",
+        " M src/openflight/rolling_buffer/monitor.py",
+        " M src/openflight/rolling_buffer/processor.py",
+        " M src/openflight/rolling_buffer/trigger.py",
+        " M src/openflight/rolling_buffer/types.py",
+        " M src/openflight/server.py",
+        " M src/openflight/session_logger.py",
+        " M src/openflight/shot_visualization.py",
+        " M src/openflight/sigmf_capture.py",
+        " M tests/test_ops243.py",
+        " M tests/test_ops243_uart.py",
+        " M tests/test_rolling_buffer.py",
+        " M tests/test_session_logger.py",
+        " M tests/test_sigmf_capture.py"
+      ]
+    }
+  },
+  "schema_version": "ops243-reference-v1",
+  "shots": [
+    {
+      "archive_sha256": "9aad963526607bebf4e10c85e0810d22aeabbaea98938860e30de5115f0fb09e",
+      "artifacts": {
+        "input.json": "e9bbdea620d786e54aa54cc4126febf05c633201dc24088fecf7d7e0b0c81275",
+        "output.json": "1a9a771262ad48f47db495b568f47418a8720f0550f8ad170d12f620344332f5",
+        "stages.json": "9febced9e8c089ac97bc957999f64831545a47ec9456d6fe402d4e3d8a5e4f78",
+        "sz.jsonl": "25dfc5b6f2cfc508c020a715adf87c2a098537ad5a8012996ab890ec2c1413be"
+      },
+      "generator_version": "1.1.0",
+      "openflight_archive_sha256": "ba2b386242f5c7787ab09301969729c3e04c764bbc5a885e54ea1802b12f9360",
+      "record_sha256": "6dd0fcf34aa852f7195534608ad88446a52c450692fccf9278469b5bb918e0e9",
+      "shot_id": "shot-01",
+      "source_member": "session-20260813T004127Z/hit-0001-20260813T004149-466578Z/",
+      "validity": {
+        "clipped": false,
+        "clipping": "clean",
+        "invalid_fields": [],
+        "missing_fields": [],
+        "preserved_without_repair": true,
+        "sample_count": 4096,
+        "status": "valid"
+      }
+    },
+    {
+      "archive_sha256": "9aad963526607bebf4e10c85e0810d22aeabbaea98938860e30de5115f0fb09e",
+      "artifacts": {
+        "input.json": "a68053030819f3e7e078a4df4c2e9279328eb44ce2b5b2899a6dc902931d3e00",
+        "output.json": "bee0ea7a2e5adc8735da34f4d14de0d5cf00b6dc6396e1d6b73ead92ba834b71",
+        "stages.json": "cd7c4c9ebd14546cc36a7831eec15937c6a94b24a95e385d3ab9c067d7fb31b6",
+        "sz.jsonl": "cdd026d1e48f0b65330c14c938a3e7f42350ad44b9da24cc223b9a5ca8666b01"
+      },
+      "generator_version": "1.1.0",
+      "openflight_archive_sha256": "ba2b386242f5c7787ab09301969729c3e04c764bbc5a885e54ea1802b12f9360",
+      "record_sha256": "6ab5ad70784208069276b7427a9e7a2b441f541e7262dcb5252562b95606a1dc",
+      "shot_id": "shot-02",
+      "source_member": "session-20260813T004127Z/hit-0002-20260813T004407-894924Z/",
+      "validity": {
+        "clipped": true,
+        "clipping": "severely_clipped",
+        "invalid_fields": [],
+        "missing_fields": [],
+        "preserved_without_repair": true,
+        "sample_count": 4096,
+        "status": "valid"
+      }
+    },
+    {
+      "archive_sha256": "9aad963526607bebf4e10c85e0810d22aeabbaea98938860e30de5115f0fb09e",
+      "artifacts": {
+        "input.json": "51a6ba6f1cb3ad2777e2a1557bad2528cb6e630e80f3cc09e9ca598a48ca1bed",
+        "output.json": "51cb5089367249bda1ea5d13665832f2a400b99f9fc91dfbe0738be8220311ac",
+        "stages.json": "d4bfc2f70188ae4354a6faa863337a22b6b622c7c5ef7586c60700ac069f453b",
+        "sz.jsonl": "9e1006bdf46f5459dc8b5d3fe9307310340649b71a307df976c993479c606e24"
+      },
+      "generator_version": "1.1.0",
+      "openflight_archive_sha256": "ba2b386242f5c7787ab09301969729c3e04c764bbc5a885e54ea1802b12f9360",
+      "record_sha256": "6495ac3cbe6be915ebefb25114d23b6bcd034b7f40a3b06e94f56c50b615702d",
+      "shot_id": "shot-03",
+      "source_member": "session-20260813T004127Z/hit-0003-20260813T004506-881550Z/",
+      "validity": {
+        "clipped": true,
+        "clipping": "partially_clipped",
+        "invalid_fields": [],
+        "missing_fields": [],
+        "preserved_without_repair": true,
+        "sample_count": 4096,
+        "status": "valid"
+      }
+    },
+    {
+      "archive_sha256": "9aad963526607bebf4e10c85e0810d22aeabbaea98938860e30de5115f0fb09e",
+      "artifacts": {
+        "input.json": "de6c5ceb7e614cc1639f3ddc8e5b4549683306e615b9f74b0296b9ddb1eb1bcb",
+        "output.json": "550ff40ca45ddba9f56040bcda57b5d2b91fc59d96dcc19c7a4b8171d8e8cb05",
+        "stages.json": "2d6cbe83f5997206a61b72fc64333bd5c73a6b1c03e2d18008fb190e9e810066",
+        "sz.jsonl": "c65479ca2ad196120cb7713d222c69d4451aa3335bb4d1e86f5651d525b60893"
+      },
+      "generator_version": "1.1.0",
+      "openflight_archive_sha256": "ba2b386242f5c7787ab09301969729c3e04c764bbc5a885e54ea1802b12f9360",
+      "record_sha256": "c9bac16e5c186c6a42bc8aa5d60046d97944ba8a1b5a73ecbd974c050d2497c2",
+      "shot_id": "shot-04",
+      "source_member": "session-20260813T004127Z/hit-0004-20260813T004540-722405Z/",
+      "validity": {
+        "clipped": true,
+        "clipping": "partially_clipped",
+        "invalid_fields": [],
+        "missing_fields": [],
+        "preserved_without_repair": true,
+        "sample_count": 4096,
+        "status": "valid"
+      }
+    },
+    {
+      "archive_sha256": "9aad963526607bebf4e10c85e0810d22aeabbaea98938860e30de5115f0fb09e",
+      "artifacts": {
+        "input.json": "f39d8cc90b62ab7e2e8df4c626cd9357e1f6d40788485ed4a622d83f27e7c6e3",
+        "output.json": "d4f1f8cb7c171994c0784fc1fcbe2c683b0ce8fd1f0a8c962efd282af4ba767a",
+        "stages.json": "6648671e2771fa89e79abd904199f27cb610b1fe9de69ba99a0b80f3b2aff4af",
+        "sz.jsonl": "e73f909f49aa2d6636d5ad6d738ef8d90d62e728e6adae4480a6a14578885aa8"
+      },
+      "generator_version": "1.1.0",
+      "openflight_archive_sha256": "ba2b386242f5c7787ab09301969729c3e04c764bbc5a885e54ea1802b12f9360",
+      "record_sha256": "f5862906497812ec2dfa203ad2698da11275bd3ff5a59ffc6baadaf3e2bf6d73",
+      "shot_id": "shot-05",
+      "source_member": "session-20260813T004127Z/hit-0005-20260813T004604-238180Z/",
+      "validity": {
+        "clipped": true,
+        "clipping": "partially_clipped",
+        "invalid_fields": [],
+        "missing_fields": [],
+        "preserved_without_repair": true,
+        "sample_count": 4096,
+        "status": "valid"
+      }
+    },
+    {
+      "archive_sha256": "9aad963526607bebf4e10c85e0810d22aeabbaea98938860e30de5115f0fb09e",
+      "artifacts": {
+        "input.json": "3f45ca70c2eb09b160359ac688346298bc54fef5c0843ed535e5f321c19bcb91",
+        "output.json": "6ee91d4fc7d9e9ede4d430949467be184060cb099a8185757370e604d722f614",
+        "stages.json": "90a3f40071c3b33f9d9bd558eeca5a820bdee787a4acfaa39b0e5146f6fc4467",
+        "sz.jsonl": "915c536950138041408b4843723330aa19b3460ac9a64a2b9110319fa07c8a5b"
+      },
+      "generator_version": "1.1.0",
+      "openflight_archive_sha256": "ba2b386242f5c7787ab09301969729c3e04c764bbc5a885e54ea1802b12f9360",
+      "record_sha256": "ec49ce48be276dc628b08b31cdb2a0fdb7148df62e4be93a04abb51a362a0006",
+      "shot_id": "shot-06",
+      "source_member": "session-20260813T004127Z/hit-0006-20260813T004622-161249Z/",
+      "validity": {
+        "clipped": true,
+        "clipping": "partially_clipped",
+        "invalid_fields": [],
+        "missing_fields": [],
+        "preserved_without_repair": true,
+        "sample_count": 4096,
+        "status": "valid"
+      }
+    }
+  ]
+}

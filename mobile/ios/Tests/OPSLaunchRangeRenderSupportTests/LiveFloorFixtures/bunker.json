@@ -1,0 +1,324 @@
+{
+  "appearanceConformanceAdmitted": false,
+  "blendMethod": "HASHED",
+  "generatedBoundsNativeByResourceID": {
+    "model-prototype-127b015a0354e97c": [
+      121.98788452148438,
+      3.1734747886657715,
+      -0.24224598705768585,
+      133.46693420410156,
+      12.361995697021484,
+      0.36049142479896545
+    ],
+    "model-prototype-15129c2daaaee331": [
+      233.14401245117188,
+      36.97173309326172,
+      -0.8700158596038818,
+      239.59939575195312,
+      43.35162353515625,
+      -0.20262643694877625
+    ],
+    "model-prototype-23be4ee19d78e7b2": [
+      -73.1520004272461,
+      -140,
+      -0.8780158758163452,
+      420,
+      140,
+      0.9380424618721008
+    ],
+    "model-prototype-2d9ee4707b680379": [
+      74.84673309326172,
+      -39.12542724609375,
+      -0.13082841038703918,
+      90.91803741455078,
+      -31.744855880737305,
+      0.4564254581928253
+    ],
+    "model-prototype-411d9a10104c095f": [
+      92.90364074707031,
+      -13.168144226074219,
+      -0.15618784725666046,
+      100.87030029296875,
+      -6.143187999725342,
+      0.4639236032962799
+    ],
+    "model-prototype-4a28a6c72065d43d": [
+      185.07574462890625,
+      -16.332971572875977,
+      -0.369309663772583,
+      192.29495239257812,
+      -9.251904487609863,
+      0.26480013132095337
+    ],
+    "model-prototype-51709978377c714b": [
+      269.8600769042969,
+      13.884368896484375,
+      -0.7804331183433533,
+      281.0124206542969,
+      20.60019874572754,
+      -0.14387643337249756
+    ],
+    "model-prototype-949992a4560a0ed5": [
+      131.4664306640625,
+      34.900943756103516,
+      -0.22183386981487274,
+      144.5261993408203,
+      39.8125,
+      0.4088711440563202
+    ],
+    "model-prototype-a229e480b44c857b": [
+      254.9437255859375,
+      -20.17813491821289,
+      -0.753272294998169,
+      275.1796569824219,
+      -2.8152801990509033,
+      -0.16834168136119843
+    ],
+    "model-prototype-ae476447592ed9ca": [
+      167.40362548828125,
+      -47.728675842285156,
+      -0.6027114987373352,
+      184.15150451660156,
+      -37.20108413696289,
+      0.06006096675992012
+    ],
+    "model-prototype-bb71ff569d3b327a": [
+      213.26564025878906,
+      36.53544998168945,
+      -0.789975643157959,
+      226.53005981445312,
+      45.4136962890625,
+      -0.17251837253570557
+    ],
+    "model-prototype-db3821f536eec9c0": [
+      222.68515014648438,
+      10.146862983703613,
+      -0.7752884030342102,
+      233.17283630371094,
+      15.899913787841797,
+      -0.12586939334869385
+    ],
+    "model-prototype-f379e4b20edd11ca": [
+      141.76197814941406,
+      5.620598793029785,
+      -0.32179296016693115,
+      147.60757446289062,
+      13.32890510559082,
+      0.3660365343093872
+    ]
+  },
+  "imageResourceIDs": {
+    "ambientOcclusion": "floor-live-shared-749a90d068367d54-ambientOcclusion",
+    "baseColor": "floor-live-shared-02c975ea6ffecaa4-baseColor",
+    "height": "floor-live-shared-ac0ba5042567ff8c-height",
+    "normal": "floor-live-shared-6a388280962e8fa8-normal",
+    "roughness": "floor-live-shared-eca4f98d12f968b8-roughness"
+  },
+  "imageRoles": {
+    "ambientOcclusion": {
+      "colorSpace": "Non-Color",
+      "extension": "REPEAT",
+      "interpolation": "Linear",
+      "node": "Bunker_Sand_PBR_AmbientOcclusion",
+      "size": [
+        1024,
+        1024
+      ],
+      "sourceImage": "Ground093A_1K-JPG_AmbientOcclusion.jpg",
+      "sourcePath": "fixtures/source_materials/Ground093A_1K-JPG/Ground093A_1K-JPG_AmbientOcclusion.jpg",
+      "sourceSHA256": "749a90d068367d54058b4ad88af3299940e0e81b05415cf2dc713b799aa97d59"
+    },
+    "baseColor": {
+      "colorSpace": "sRGB",
+      "extension": "REPEAT",
+      "interpolation": "Linear",
+      "node": "Bunker_Sand_PBR_Color",
+      "size": [
+        1024,
+        1024
+      ],
+      "sourceImage": "Ground093A_1K-JPG_Color.jpg",
+      "sourcePath": "fixtures/source_materials/Ground093A_1K-JPG/Ground093A_1K-JPG_Color.jpg",
+      "sourceSHA256": "02c975ea6ffecaa4cc1201a1a5a0455470137eaa01b64677700d7ac91ca41ab0"
+    },
+    "height": {
+      "colorSpace": "Non-Color",
+      "extension": "REPEAT",
+      "interpolation": "Linear",
+      "node": "Bunker_Sand_PBR_Displacement",
+      "size": [
+        1024,
+        1024
+      ],
+      "sourceImage": "Ground093A_1K-JPG_Displacement.jpg",
+      "sourcePath": "fixtures/source_materials/Ground093A_1K-JPG/Ground093A_1K-JPG_Displacement.jpg",
+      "sourceSHA256": "ac0ba5042567ff8c738efb26fddd45d863928b4dc8a6dcd1f318052bd0486fe6"
+    },
+    "normal": {
+      "colorSpace": "Non-Color",
+      "extension": "REPEAT",
+      "interpolation": "Linear",
+      "node": "Bunker_Sand_PBR_NormalGL",
+      "size": [
+        1024,
+        1024
+      ],
+      "sourceImage": "Ground093A_1K-JPG_NormalGL.jpg",
+      "sourcePath": "fixtures/source_materials/Ground093A_1K-JPG/Ground093A_1K-JPG_NormalGL.jpg",
+      "sourceSHA256": "6a388280962e8fa8fb412669fbf0a35a4903211ca750bd81407a99e76a3cc768"
+    },
+    "roughness": {
+      "colorSpace": "Non-Color",
+      "extension": "REPEAT",
+      "interpolation": "Linear",
+      "node": "Bunker_Sand_PBR_Roughness",
+      "size": [
+        1024,
+        1024
+      ],
+      "sourceImage": "Ground093A_1K-JPG_Roughness.jpg",
+      "sourcePath": "fixtures/source_materials/Ground093A_1K-JPG/Ground093A_1K-JPG_Roughness.jpg",
+      "sourceSHA256": "eca4f98d12f968b8221ad9756464be5c402e8e19423a1edb061625f7fd702908"
+    }
+  },
+  "ownerCount": 12,
+  "ownerNames": [
+    "bunker.blue.200.a",
+    "bunker.blue.200.b",
+    "bunker.gold.300.a",
+    "bunker.gold.300.b",
+    "bunker.red.100.a",
+    "bunker.red.100.b",
+    "bunker.white.150.a",
+    "bunker.white.150.b",
+    "bunker.white.150.c",
+    "bunker.yellow.250.a",
+    "bunker.yellow.250.b",
+    "bunker.yellow.250.c"
+  ],
+  "parameters": {
+    "bump.distanceMeters": 0.004999999888241291,
+    "bump.filterWidth": 0.10000000149011612,
+    "bump.strength": 0.10000000149011612,
+    "depthRange.fromMaximum": 0.4399999976158142,
+    "depthRange.fromMinimum": -0.1599999964237213,
+    "depthRange.toMaximum": 1,
+    "depthRange.toMinimum": 0.6399999856948853,
+    "grainMixFactor": 0.30000001192092896,
+    "grainNoise.Detail": 4,
+    "grainNoise.Distortion": 0,
+    "grainNoise.Lacunarity": 2,
+    "grainNoise.Roughness": 0.6800000071525574,
+    "grainNoise.Scale": 24,
+    "heightMixFactor": 0.3799999952316284,
+    "mapping.location[0]": 0,
+    "mapping.location[1]": 0,
+    "mapping.rotationRadians": 0,
+    "mapping.scale[0]": 0.8199999928474426,
+    "mapping.scale[1]": 0.8199999928474426,
+    "rakeMixFactor": 0.10000000149011612,
+    "rakeWave.detail": 2,
+    "rakeWave.detailScale": 3,
+    "rakeWave.distortion": 7,
+    "rakeWave.scale": 3,
+    "slopeRange.fromMaximum": 0.9990000128746033,
+    "slopeRange.fromMinimum": 0.8999999761581421,
+    "slopeRange.toMaximum": 1,
+    "slopeRange.toMinimum": 0.6200000047683716,
+    "surfaceMixFactor": 0.2800000011920929
+  },
+  "pcConsumerWitness": {
+    "fullProceduralColorRMSE": {
+      "red": 0,
+      "white": 0,
+      "yellow": 0
+    },
+    "metalExecutionPending": true,
+    "normalRMSE": {
+      "red": 0.0013994764641099549,
+      "white": 0.0018851906125569036,
+      "yellow": 0.003133515945284923
+    },
+    "path": "diagnostics/bunker_source_consumer_witness_v1/bunker_source_consumer_witness_v1.json",
+    "sourceHash": "d81499809097b81f1a5435363219fb413defd136f0c68c619debbbc3f85800a4",
+    "status": "passed-bounded-bunker-source-consumer-image-procedural-normal-heightmix-witness"
+  },
+  "program": {
+    "coordinateSource": "native-world-xyz-from-world-position",
+    "familyKind": "bunker",
+    "heightTransport": "standard-emissive-texture-slot-cleared-after-sampling-v1",
+    "normalSource": "active-Bunker_Bump-normalgl-heightmix-v1",
+    "textureSource": "source-object-point-mapping"
+  },
+  "ramps": {
+    "colorVariation": [
+      {
+        "colorLinear": {
+          "a": 1,
+          "b": 0.18000000715255737,
+          "g": 0.36000001430511475,
+          "r": 0.5400000214576721
+        },
+        "position": 0
+      },
+      {
+        "colorLinear": {
+          "a": 1,
+          "b": 0.3799999952316284,
+          "g": 0.6399999856948853,
+          "r": 0.8299999833106995
+        },
+        "position": 1
+      }
+    ],
+    "grainColor": [
+      {
+        "colorLinear": {
+          "a": 1,
+          "b": 0.27000001072883606,
+          "g": 0.46000000834465027,
+          "r": 0.6200000047683716
+        },
+        "position": 0
+      },
+      {
+        "colorLinear": {
+          "a": 1,
+          "b": 0.6399999856948853,
+          "g": 0.8600000143051147,
+          "r": 1
+        },
+        "position": 1
+      }
+    ]
+  },
+  "recipeID": "range.floor.source-live-3d-v1",
+  "renderMethod": "DITHERED",
+  "schemaVersion": "pass29.floor-live-family.v1",
+  "sourceBoundsNative": {
+    "maximum": [
+      269.8600769042969,
+      36.97173309326172,
+      -0.13082841038703918
+    ],
+    "minimum": [
+      74.84673309326172,
+      -47.728675842285156,
+      -0.8700158596038818
+    ]
+  },
+  "sourceCoordinateEncoding": "native-world-xyz-from-world-position-v1",
+  "sourceHash": "d81499809097b81f1a5435363219fb413defd136f0c68c619debbbc3f85800a4",
+  "sourceMaterialName": "Bunker_Sand",
+  "status": "source-qualified-live-3d-bunker-normalgl-heightmix-v1;mac-custommaterial-pending",
+  "useBackfaceCulling": false,
+  "uvContract": {
+    "activeUVPerOwner": "preserve-captured-owner-UV",
+    "generatedBoundsEncoding": "[minX,minY,minZ,maxX,maxY,maxZ] Native object data bounds; normalize Generated then mapping.scale",
+    "generatedFrameByResource": "captured-owner-native-bounds-v1",
+    "imageOrigin": "source-image-native",
+    "normalTransport": "active-NormalGL-through-imported-UV0-TBN-plus-Displacement-Rake-HeightMix-Bump-v1;emissive-texture-height-transport;mac-metal-pending",
+    "tangentUV": "active-source-tangent-frame",
+    "textureSpace": "source-object-point"
+  }
+}

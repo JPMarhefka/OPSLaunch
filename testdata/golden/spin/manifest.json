@@ -1,0 +1,109 @@
+{
+  "generator_version": "ops243-spin-golden-v3",
+  "provenance": {
+    "adapter_sha256": "0f8e73d78d7fde615cdbb02041b0bce4aa5b151c4e069f581c276a50f5f83d9f",
+    "fft_size": 8192,
+    "generator": {
+      "name": "generate_spin_golden.py",
+      "version": "ops243-spin-golden-v3"
+    },
+    "instrumentation": {
+      "line_map": {
+        "_ball_signal_end_sample": 662,
+        "_build_spin_candidates": 1275,
+        "_local_noise_floor": 588,
+        "_phase_spin_candidate": 1385,
+        "_phase_spin_confirmation": 1332,
+        "_select_spin_peak": 1452,
+        "_spin_peak_is_persistent": 625,
+        "detect_spin": 809
+      },
+      "line_map_sha256": "0eb4f42e280ebfcf84fd778b99b8d589c9f29a3a4432e9dbc9d80801f0305a5e",
+      "name": "spin_trace_adapter.py",
+      "sha256": "d71bb2cd5487e8b81da3c98f15ec6b006e5a880e7cf670b7d6561d2ce3643626",
+      "version": "ops243-spin-trace-v1"
+    },
+    "license": "AGPL-3.0-or-later",
+    "reference_root": "reference/openflight",
+    "sample_rate_hz": 30000,
+    "scipy": "butter(output='sos') + sosfiltfilt(padtype='odd')",
+    "scipy_implementation_adapted": false,
+    "scipy_license": "BSD-3-Clause; development/numeric reference only",
+    "source_file_sha256": {
+      "pyproject.toml": "a8978605a11b85c1e8383722bc408f071dd433f669e7492c1eceb2cc05dae8b6",
+      "src/openflight/rolling_buffer/processor.py": "69ccf713634c67f9207c34f737b00238a492465d01851d52d2dc7445a78065f0",
+      "src/openflight/rolling_buffer/types.py": "fff7fd728a400c83d788adbebf37fed5b1024319a963c5c640718fe66971b0fa",
+      "uv.lock": "6f97f7800b743071d16514c77063f1bbf685a45f436965489295b38ad3c81b38"
+    },
+    "source_paths": [
+      "src/openflight/rolling_buffer/processor.py",
+      "src/openflight/rolling_buffer/types.py",
+      "pyproject.toml",
+      "uv.lock"
+    ],
+    "source_sha256": "44223549a039cf400499c9982e30f7161aa78f8d2459fb0e20340485b5860c7d"
+  },
+  "schema_version": "ops243-spin-golden-manifest-v2",
+  "shots": [
+    {
+      "artifact": "shot-01.json",
+      "artifact_sha256": "720cadb598e393824e57022fcbb1d83070c2802af2efffdaac3e4ef81a690f8a",
+      "input_sha256": "e9bbdea620d786e54aa54cc4126febf05c633201dc24088fecf7d7e0b0c81275",
+      "output_sha256": "1a9a771262ad48f47db495b568f47418a8720f0550f8ad170d12f620344332f5",
+      "present": false,
+      "rejection_reason": "Ball signal too short (324 samples, need 600)",
+      "selected_bin": null,
+      "shot_id": "shot-01"
+    },
+    {
+      "artifact": "shot-02.json",
+      "artifact_sha256": "63cb5bde7adda1eec0532391f852f98ff69707493d2c53504ccd12cc354cdc6c",
+      "input_sha256": "a68053030819f3e7e078a4df4c2e9279328eb44ce2b5b2899a6dc902931d3e00",
+      "output_sha256": "bee0ea7a2e5adc8735da34f4d14de0d5cf00b6dc6396e1d6b73ead92ba834b71",
+      "present": false,
+      "rejection_reason": "Upper-rail peak at 11865 RPM (SNR 4.4 below high threshold 8)",
+      "selected_bin": 54,
+      "shot_id": "shot-02"
+    },
+    {
+      "artifact": "shot-03.json",
+      "artifact_sha256": "85241a1290821d2ed566db010c8d0e94eeb75abe0daaeb889cb1bab38b96dfcc",
+      "input_sha256": "51a6ba6f1cb3ad2777e2a1557bad2528cb6e630e80f3cc09e9ca598a48ca1bed",
+      "output_sha256": "51cb5089367249bda1ea5d13665832f2a400b99f9fc91dfbe0738be8220311ac",
+      "present": false,
+      "rejection_reason": "Lower-rail peak at 2417 RPM (mod 1.0356, SNR 2.5, envelope-drift leakage suspected)",
+      "selected_bin": 11,
+      "shot_id": "shot-03"
+    },
+    {
+      "artifact": "shot-04.json",
+      "artifact_sha256": "4a55d209a9b27880799cb367f902a78a22fc84fd92657c236fc9485ac62029a4",
+      "input_sha256": "de6c5ceb7e614cc1639f3ddc8e5b4549683306e615b9f74b0296b9ddb1eb1bcb",
+      "output_sha256": "550ff40ca45ddba9f56040bcda57b5d2b91fc59d96dcc19c7a4b8171d8e8cb05",
+      "present": false,
+      "rejection_reason": "SNR too low (1.20, need 2.5)",
+      "selected_bin": 44,
+      "shot_id": "shot-04"
+    },
+    {
+      "artifact": "shot-05.json",
+      "artifact_sha256": "7a2f80e48602a0581c6fa675eff9408718b72fd98ade202f493d9f923eafc493",
+      "input_sha256": "f39d8cc90b62ab7e2e8df4c626cd9357e1f6d40788485ed4a622d83f27e7c6e3",
+      "output_sha256": "d4f1f8cb7c171994c0784fc1fcbe2c683b0ce8fd1f0a8c962efd282af4ba767a",
+      "present": false,
+      "rejection_reason": "SNR too low (1.64, need 2.5)",
+      "selected_bin": 17,
+      "shot_id": "shot-05"
+    },
+    {
+      "artifact": "shot-06.json",
+      "artifact_sha256": "138ea422dd9eaf552db35b7dc0932cbba823f22e3aa0d8be12bf7b4c972d36c7",
+      "input_sha256": "3f45ca70c2eb09b160359ac688346298bc54fef5c0843ed535e5f321c19bcb91",
+      "output_sha256": "6ee91d4fc7d9e9ede4d430949467be184060cb099a8185757370e604d722f614",
+      "present": true,
+      "rejection_reason": null,
+      "selected_bin": 14,
+      "shot_id": "shot-06"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+// Portable project defaults for the Native29 diagnostic package.
+//
+// The package is deliberately supplied by an ignored per-machine config. The
+// tracked project never contains a machine path or a symlink to the package.
+#include "Version.xcconfig"
+
+NATIVE29_DIAGNOSTIC_PACKAGE_ROOT =
+NATIVE29_DIAGNOSTIC_CONTRACT_PATH =
+// Optional, separately authenticated texture pilot; staged only for Debug.
+NATIVE29_SOURCE_BASELINE_TEXTURE_PILOT_ROOT =
+// Exact R15 raw attribute diagnostic only; staged only for Debug.
+NATIVE29_RAW_GEOMETRY_ROOT =
+// Exact original Source camera EXR plus a compact authenticated context;
+// staged only in Debug under a sibling namespace, never into the sealed
+// Native29 diagnostic package.
+NATIVE29_SOURCE_CAMERA_SKY_ROOT =
+
+// Native29Assets.local.xcconfig is ignored and is expected only in a checked
+// out validation/build workspace. An empty configuration is valid: the build
+// phase removes any stale diagnostic namespace and the app reports assets as
+// unavailable instead of serving stale geometry.
+#include? "Native29Assets.local.xcconfig"

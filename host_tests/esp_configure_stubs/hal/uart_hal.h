@@ -1,0 +1,3 @@
+#ifndef OPSLAUNCH_TEST_UART_HAL_H
+#define OPSLAUNCH_TEST_UART_HAL_H
+#endif

@@ -1,0 +1,9 @@
+rst:0x1 (POWERON_RESET
+rst:0x1 (POWERON_RESET	OOT
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+I (1000) opslaunch: capture[first-rx] sequence=1
+I (1100) opslaunch: capture[complete] sequence=1
+E (1200) ***ERROR*** A stack overflow in task main has been detected.
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+I (2000) opslaunch: capture[first-rx] sequence=2
+E (2100) BOD: Brownout dE...

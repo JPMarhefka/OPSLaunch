@@ -1,0 +1,1064 @@
+{
+  "baselineReadinessBlockers": [],
+  "blockers": [],
+  "capturePending": [
+    "Mac ACK/checksum and measured physical 96px extent are later capture outputs, not preflight input blockers"
+  ],
+  "deviceAcceptancePending": [
+    "Apple6 role-field/readback and appearance/device acceptance remain pending; no portable baseline admission is inferred"
+  ],
+  "inputPinBlockers": [],
+  "manifest": {
+    "bytes": 128508551,
+    "path": "artifacts/mobile_range/pass29/final/forest_mobile_runtime_checkpoint_v47_container_repair/mobile_manifest.json",
+    "sha256": "12b6303e49dbb9c2b3c60c386b4aad269ac710d74f0e7f644bebb79376f42d2b"
+  },
+  "materials": {
+    "slot0": {
+      "doubleSided": true,
+      "id": "mat-tree-small-02-trunk-0192",
+      "mapResourceIDs": {
+        "baseColorResourceID": "tex-sha2564e0093f407b3a1120a36de49a48ebe5a465a9a9b77e361c7a3e66866e115e404-jpg-baseColor",
+        "normalResourceID": "tex-sha256cf999e30663267b55b6fab43ca97c1e96176bdc67268e6c25854d53f15267d64-exr",
+        "roughnessResourceID": "tex-sha2561ed5ad24397c065beb2b2d3521470730f24e957cbd5fb323ad3f9b6d267b4585-exr"
+      },
+      "mode": "pbr",
+      "opacityMode": "opaque",
+      "scalarParameters": {
+        "Alpha": 1,
+        "Base Color.a": 1,
+        "Base Color.b": 0.800000011920929,
+        "Base Color.g": 0.800000011920929,
+        "Base Color.r": 0.800000011920929,
+        "Metallic": 0,
+        "Normal.x": 0,
+        "Normal.y": 0,
+        "Normal.z": 0,
+        "Roughness": 0.5
+      },
+      "shaderProvenance": "Native29:tree_small_02_trunk;sourceSocketCatalog;active-image-UV-export-reimport-qualified",
+      "slotBindings": {
+        "tree_small_02_trunk": "mat-tree-small-02-trunk-0192"
+      },
+      "textureCoordinates": {
+        "baseColorResourceID": {
+          "offset": [
+            0,
+            0
+          ],
+          "rotationRadians": 0,
+          "scale": [
+            1,
+            1
+          ],
+          "tangentUVIndex": 0,
+          "uvIndex": 0,
+          "uvName": "UVMap"
+        },
+        "normalResourceID": {
+          "offset": [
+            0,
+            0
+          ],
+          "rotationRadians": 0,
+          "scale": [
+            1,
+            1
+          ],
+          "tangentUVIndex": 0,
+          "uvIndex": 0,
+          "uvName": "UVMap"
+        },
+        "roughnessResourceID": {
+          "offset": [
+            0,
+            0
+          ],
+          "rotationRadians": 0,
+          "scale": [
+            1,
+            1
+          ],
+          "tangentUVIndex": 0,
+          "uvIndex": 0,
+          "uvName": "UVMap"
+        }
+      }
+    },
+    "slot1": {
+      "doubleSided": true,
+      "id": "mat-tree-small-02-branches-0190",
+      "mapResourceIDs": {
+        "baseColorResourceID": "tex-sha256a93ce54213c4a98cd01cb5c5f7ab46b77defcd66e1dd082e6912f6e60632e630-png-baseColor",
+        "normalResourceID": "tex-sha2560338a1400391893fdf6c6cbd1c22a573d6ab2300ad771d4916184bf206e1a671-png",
+        "roughnessResourceID": "tex-sha256f285a54d141f30e39c7741e84a813c5cbccd9e9ee397af687176213f77d3e9a5-png"
+      },
+      "mode": "pbr",
+      "opacityMode": "opaque",
+      "scalarParameters": {
+        "Alpha": 1,
+        "Base Color.a": 1,
+        "Base Color.b": 0.0490715391933918,
+        "Base Color.g": 0.0723760575056076,
+        "Base Color.r": 0.13757966458797455,
+        "Metallic": 0,
+        "Normal.x": 0,
+        "Normal.y": 0,
+        "Normal.z": 0,
+        "Roughness": 0.5
+      },
+      "shaderProvenance": "Native29:tree_small_02_branches;sourceSocketCatalog;active-image-UV-export-reimport-qualified",
+      "slotBindings": {
+        "tree_small_02_branches": "mat-tree-small-02-branches-0190"
+      },
+      "textureCoordinates": {
+        "baseColorResourceID": {
+          "offset": [
+            0,
+            0
+          ],
+          "rotationRadians": 0,
+          "scale": [
+            3,
+            0.5999999046325684
+          ],
+          "tangentUVIndex": 0,
+          "uvIndex": 1,
+          "uvName": "UV_map_01"
+        },
+        "normalResourceID": {
+          "offset": [
+            0,
+            0
+          ],
+          "rotationRadians": 0,
+          "scale": [
+            3,
+            0.5999999046325684
+          ],
+          "tangentUVIndex": 0,
+          "uvIndex": 1,
+          "uvName": "UV_map_01"
+        },
+        "roughnessResourceID": {
+          "offset": [
+            0,
+            0
+          ],
+          "rotationRadians": 0,
+          "scale": [
+            3,
+            0.5999999046325684
+          ],
+          "tangentUVIndex": 0,
+          "uvIndex": 1,
+          "uvName": "UV_map_01"
+        }
+      }
+    },
+    "slot2": {
+      "doubleSided": true,
+      "id": "mat-tree-small-02-leaves-0191",
+      "mapResourceIDs": {
+        "baseColorResourceID": "tex-sha256d3fc48522c76aa1f91076c6b86f302669822ebe4e2acabd67d42c4d57eaa5ba0-png-baseColor",
+        "normalResourceID": "tex-sha256fa4ad390f2e68b745db8f568cad64c3272696c5e01312ae564795e37724d79b8-png",
+        "opacityResourceID": "tex-sha2561f6ac90adb54ae60cedc4061685f1a9687c9427b202520921de35dad1afc845a-png-opacity-linear16",
+        "roughnessResourceID": "tex-sha256f005213467e38bcb355b00c9a6eb9896b8d810ee885d5c7fa308d9f3326ef602-png"
+      },
+      "mode": "pbr",
+      "opacityMode": "blend",
+      "scalarParameters": {
+        "sourceRandom": 0.5
+      },
+      "shaderContractID": "Native29TreeLeafLiveColorContractV1",
+      "shaderProvenance": "Native29:tree_small_02_leaves;sourceSocketCatalog;active-image-UV-export-reimport-qualified;portable-color-closure-bake-retained-as-unbound-diagnostic;raw-source-preserved;source-alpha-srgb-linear16-derivative=tex-sha2561f6ac90adb54ae60cedc4061685f1a9687c9427b202520921de35dad1afc845a-png-opacity-linear16;tree-leaf-live-v1;source-random-render-qualified;opacity-v4-channel-red",
+      "shaderRecipeID": "treeSmall02LiveV1",
+      "slotBindings": {
+        "tree_small_02_leaves": "mat-tree-small-02-leaves-0191"
+      },
+      "textureCoordinates": {
+        "baseColorResourceID": {
+          "offset": [
+            0,
+            0
+          ],
+          "rotationRadians": 0,
+          "scale": [
+            1,
+            1
+          ],
+          "tangentUVIndex": 0,
+          "uvIndex": 0,
+          "uvName": "UVMap"
+        },
+        "normalResourceID": {
+          "offset": [
+            0,
+            0
+          ],
+          "rotationRadians": 0,
+          "scale": [
+            1,
+            1
+          ],
+          "tangentUVIndex": 0,
+          "uvIndex": 0,
+          "uvName": "UVMap"
+        },
+        "opacityResourceID": {
+          "offset": [
+            0,
+            0
+          ],
+          "rotationRadians": 0,
+          "scale": [
+            1,
+            1
+          ],
+          "tangentUVIndex": 0,
+          "uvIndex": 0,
+          "uvName": "UVMap"
+        },
+        "roughnessResourceID": {
+          "offset": [
+            0,
+            0
+          ],
+          "rotationRadians": 0,
+          "scale": [
+            1,
+            1
+          ],
+          "tangentUVIndex": 0,
+          "uvIndex": 0,
+          "uvName": "UVMap"
+        }
+      }
+    }
+  },
+  "nextProductionBoundary": {
+    "maskContract": "selectedFaces + branchControlFaces + remainderFaces must cover every source face exactly once; selected/control attributes must carry source materialID and UV set; no mask is emitted by this preflight",
+    "mustPreserve": [
+      "source face IDs",
+      "UVMap and UV_map_01",
+      "slot material IDs",
+      "leaf blend/opacity semantics",
+      "twig caster/role evidence"
+    ],
+    "noExport": true,
+    "required": "reviewed source-face/leaf-cluster mask plus controlled producer implementation",
+    "status": "held"
+  },
+  "pinnedInputs": {
+    "canonicalUSDZ": {
+      "bytes": 34795710,
+      "expectedSHA256": "e7810a8705922efb192712396d8bad71a30b9345210e6a9835d7bfdcb15ecef2",
+      "matches": true,
+      "path": "artifacts/mobile_range/pass29/final/forest_fixed_fan_runtime_package_v4/turf_lod_runtime_gn_source_full_v1/gn-prototype-234f12cdf0ad0fee/near_uvcanonical_v1.usdz",
+      "sha256": "e7810a8705922efb192712396d8bad71a30b9345210e6a9835d7bfdcb15ecef2"
+    },
+    "canonicalUVReadbackReceipt": {
+      "bytes": 2523,
+      "expectedSHA256": "2e1a41b7f36b3d7c2feb469be3168f6ddece3fe9bc072b16c4390c04f4096104",
+      "matches": true,
+      "path": "artifacts/mobile_source_intake_v72/source_prep/package_stage/metadata/lineage/source_uv_canonical_candidate_v40_receipt.json",
+      "sha256": "2e1a41b7f36b3d7c2feb469be3168f6ddece3fe9bc072b16c4390c04f4096104"
+    },
+    "macDiagnosticContract": {
+      "bytes": 58638,
+      "expectedSHA256": "e1f81be45ac62c93d3abe1ced1c07131c7db498625d998543825c718ead2793c",
+      "matches": true,
+      "path": "artifacts/mobile_source_intake_v72/mac_contract/Native29_V72_Mac_Current_Diagnostic_Contract.json",
+      "sha256": "e1f81be45ac62c93d3abe1ced1c07131c7db498625d998543825c718ead2793c"
+    },
+    "macLightingRandomFixture": {
+      "bytes": 20589,
+      "expectedSHA256": "0f1ee749e5bc514228af5283d5aa0e1c245fa074272ad283ce8cb1dee737bdf3",
+      "matches": true,
+      "path": "artifacts/mobile_profile_preflight_v75/mac_lighting/verified_extract/native29-current-lighting-fixture-v75.json",
+      "sha256": "0f1ee749e5bc514228af5283d5aa0e1c245fa074272ad283ce8cb1dee737bdf3"
+    },
+    "macShadowAudit": {
+      "bytes": 9135,
+      "expectedSHA256": "72dde6675bfd712a8ec3f015fd13856d456e71a416e7a6e8e9a67b4052a62dca",
+      "matches": true,
+      "path": "artifacts/mobile_profile_strategy_v74/mac_interface/verified_extract/audit/noncard-shadow-interface-audit.json",
+      "sha256": "72dde6675bfd712a8ec3f015fd13856d456e71a416e7a6e8e9a67b4052a62dca"
+    },
+    "macSourceHeroQualificationR2": {
+      "bytes": 4353,
+      "expectedSHA256": "fe90222e302c9e0f02f4354176916827ed197c33dd0f72398edd125a76de90fd",
+      "matches": true,
+      "path": "artifacts/mobile_profile_preflight_v75/mac_baseline/verified_extract/gn234-sourcehero-qualification-r2-addendum.json",
+      "sha256": "fe90222e302c9e0f02f4354176916827ed197c33dd0f72398edd125a76de90fd"
+    },
+    "nativeIngestionReceipt": {
+      "bytes": 5427,
+      "expectedSHA256": "ccac1bdd229ab66d73d7ecbe8bf37afa2a660ea37b7ab82969fe15937d56673f",
+      "matches": true,
+      "path": "artifacts/mobile_source_intake_v72/verification/native_mesh_ingestion_v72.json",
+      "sha256": "ccac1bdd229ab66d73d7ecbe8bf37afa2a660ea37b7ab82969fe15937d56673f"
+    },
+    "physics": {
+      "bytes": 1930582,
+      "expectedSHA256": "585fbb1d09e0b82b93f84d85833909c79a481dfd5d053a4697dc2d98104132df",
+      "matches": true,
+      "path": "artifacts/mobile_range/pass29/final/physics/range_scene_native29.json",
+      "sha256": "585fbb1d09e0b82b93f84d85833909c79a481dfd5d053a4697dc2d98104132df"
+    },
+    "r4CameraFixture": {
+      "bytes": 1490173,
+      "expectedSHA256": "8e7488a9e702de804a2eb85453d2b23a03183e1cafa9a544c450a9861ef013ce",
+      "matches": true,
+      "path": "artifacts/mobile_profile_strategy_v74/mac_packet/native29-v72-current-producer-contract-r4.zip::evidence/prelod-current-compact.json",
+      "sha256": "8e7488a9e702de804a2eb85453d2b23a03183e1cafa9a544c450a9861ef013ce"
+    },
+    "resolvedInputClosure": {
+      "bytes": 742901,
+      "expectedSHA256": "e45d985598f0ab2f6a6ff497793976416d2f6d5dbc74254f10a4060fcddd5d13",
+      "matches": true,
+      "path": "artifacts/mobile_source_intake_v73/source_prep/runtime_input_closure_v73_resolved.json",
+      "sha256": "e45d985598f0ab2f6a6ff497793976416d2f6d5dbc74254f10a4060fcddd5d13"
+    },
+    "sourceMeshbin": {
+      "bytes": 41570812,
+      "expectedSHA256": "ff07adfe6e70e04dd268b08940d9de866cb96d1ebf1246437940900dd1f2d2e1",
+      "matches": true,
+      "path": "artifacts/mobile_range/pass29/final/gn_lod_all_candidate_v1_fixed/gn-prototype-234f12cdf0ad0fee/near.meshbin",
+      "sha256": "ff07adfe6e70e04dd268b08940d9de866cb96d1ebf1246437940900dd1f2d2e1"
+    },
+    "sourcePrepIndex": {
+      "bytes": 7750,
+      "expectedSHA256": "f76cd125cfda7570e3448f18bd8778b30b7336175eb235092f3c31470078dfe7",
+      "matches": true,
+      "path": "artifacts/mobile_source_intake_v72/source_prep/source_mesh_inputs_v72.json",
+      "sha256": "f76cd125cfda7570e3448f18bd8778b30b7336175eb235092f3c31470078dfe7"
+    },
+    "sourceSunWitness": {
+      "bytes": 1228,
+      "expectedSHA256": "6eeea2ad80f928f12b9cae7e0e9ca08cac5be97f43ff076f80ea1d28827c9d1d",
+      "matches": true,
+      "path": "artifacts/mobile_range/pass29/_strict_lighting_probe/lighting/source_sun.json",
+      "sha256": "6eeea2ad80f928f12b9cae7e0e9ca08cac5be97f43ff076f80ea1d28827c9d1d"
+    }
+  },
+  "productionAdmission": false,
+  "prototype": {
+    "boundsMaximum": null,
+    "boundsMinimum": null,
+    "candidateLODSourceHash": null,
+    "category": null,
+    "id": "gn-prototype-234f12cdf0ad0fee",
+    "lodMaterialBindings": null,
+    "lods": null,
+    "materialBindings": null
+  },
+  "readOnly": true,
+  "schema": "Native29.GN234ReadOnlyPreflight.v75",
+  "sourceContract": {
+    "approvedCSHA256": "1e36259f1cd9274bdb4ea2816e9307803d73bd0edd8315107b32a5b228bcbdb7",
+    "canonicalUSDZSHA256": "e7810a8705922efb192712396d8bad71a30b9345210e6a9835d7bfdcb15ecef2",
+    "diagnosticContractSHA256": "e1f81be45ac62c93d3abe1ced1c07131c7db498625d998543825c718ead2793c",
+    "macBaselineFraming": {
+      "approvedTarget": {
+        "flagPositionMeters": [
+          88.5363998413086,
+          22.860000610351562
+        ],
+        "id": "red",
+        "source": "range_scene_native29.json targets[id=red]"
+      },
+      "cameras": {
+        "overhead": {
+          "aspect": 2.174129353233831,
+          "cellIDsCount": 9933,
+          "cellIDsSHA256": "83242698e19ed6e4ddff7efb94670349fcc7394317e7b20a5cc917b65d35dd31",
+          "farMeters": 2000,
+          "lookAt": [
+            0,
+            0,
+            -173.42399978637695
+          ],
+          "nearMeters": 0.05,
+          "position": [
+            0,
+            417.2839575873482,
+            -173.42399978637695
+          ],
+          "up": [
+            -1,
+            0,
+            0
+          ],
+          "verticalFOVDegrees": 39.760704105218096,
+          "viewportHeightPixels": 1206
+        },
+        "tee": {
+          "aspect": 2.174129353233831,
+          "cellIDsCount": 1,
+          "cellIDsSHA256": "7b6c9bfd705a18d7cc2b1439cf22714f33ffd95311dd61ec3de4b9dd774fadb6",
+          "farMeters": 2000,
+          "lookAt": [
+            0,
+            0.550000011920929,
+            -55
+          ],
+          "nearMeters": 0.05,
+          "position": [
+            0,
+            1.7000000476837158,
+            17.600000381469727
+          ],
+          "up": [
+            0,
+            1,
+            0
+          ],
+          "verticalFOVDegrees": 22.895192899387926,
+          "viewportHeightPixels": 1206
+        }
+      },
+      "coordinateBasis": "RealityKit camera coordinates from the hash-bound R4 compact fixture; no PC-to-Mac axis conversion is applied here",
+      "fixture": {
+        "archiveSHA256": "8d51185d3d066b3438c9ddd8860de269078bdfd9baaa8125135bdb61b07bd36a",
+        "bytes": 1490173,
+        "member": "evidence/prelod-current-compact.json",
+        "path": "artifacts/mobile_profile_strategy_v74/mac_packet/native29-v72-current-producer-contract-r4.zip::evidence/prelod-current-compact.json",
+        "sha256": "8e7488a9e702de804a2eb85453d2b23a03183e1cafa9a544c450a9861ef013ce"
+      },
+      "lightingRandomFixture": {
+        "bytes": 20589,
+        "path": "artifacts/mobile_profile_preflight_v75/mac_lighting/verified_extract/native29-current-lighting-fixture-v75.json",
+        "sha256": "0f1ee749e5bc514228af5283d5aa0e1c245fa074272ad283ce8cb1dee737bdf3",
+        "status": "hash-bound current Mac source lighting/random input; read-only and not an appearance or production-admission claim"
+      },
+      "representativeOwners": [
+        {
+          "instanceID": "obj-coastalsourcetreescatter-03-2133:instance:000973",
+          "prototypeID": "gn-prototype-234f12cdf0ad0fee",
+          "source": "current hash-bound manifest owner record and authenticated Mac fixture owner example",
+          "sourceRandom": 0.09524142742156982,
+          "transformColumnMajor": [
+            0.3614211,
+            0,
+            1.4793004,
+            0,
+            0,
+            1.5228115,
+            0,
+            0,
+            -1.4793004,
+            0,
+            0.3614211,
+            0,
+            -6.843914,
+            7.9974585,
+            -384.8106689,
+            1
+          ],
+          "visibilityCellIDs": [
+            "cell-x-001-z-016",
+            "cell-x-001-z-017"
+          ]
+        },
+        {
+          "instanceID": "obj-coastalsourcetreescatter-03-2133:instance:000087",
+          "prototypeID": "gn-prototype-234f12cdf0ad0fee",
+          "source": "current hash-bound manifest owner record and authenticated Mac fixture owner example",
+          "sourceRandom": 0.28502312302589417,
+          "transformColumnMajor": [
+            -3.1006632,
+            0,
+            0.9989042,
+            0,
+            0,
+            3.2575946,
+            0,
+            0,
+            -0.9989042,
+            0,
+            -3.1006632,
+            0,
+            -7.4484258,
+            22.7235947,
+            -424.659729,
+            1
+          ],
+          "visibilityCellIDs": [
+            "cell-x-001-z-018"
+          ]
+        },
+        {
+          "instanceID": "obj-coastalsourcetreescatter-03-2133:instance:000127",
+          "prototypeID": "gn-prototype-234f12cdf0ad0fee",
+          "source": "current hash-bound manifest owner record and authenticated Mac fixture owner example",
+          "sourceRandom": 0.45916885137557983,
+          "transformColumnMajor": [
+            -2.909101,
+            0,
+            2.3498974,
+            0,
+            0,
+            3.7396371,
+            0,
+            0,
+            -2.3498974,
+            0,
+            -2.909101,
+            0,
+            -10.0960293,
+            23.8940659,
+            -430.9992981,
+            1
+          ],
+          "visibilityCellIDs": [
+            "cell-x-001-z-018",
+            "cell-x-001-z-019"
+          ]
+        }
+      ],
+      "requestedPhysicalOutputPixels": {
+        "height": 96,
+        "status": "requested input; later Mac measurement",
+        "width": 96
+      },
+      "sourceEnvironment": {
+        "bytes": 458,
+        "colorSpace": "scene-linear-HDR",
+        "exposure": 1,
+        "format": "RGBA16Float",
+        "intensityExponent": 0,
+        "path": "lighting/source.environment.exr",
+        "resourceID": "source.environment",
+        "rotationEulerRadians": [
+          0,
+          0,
+          0
+        ],
+        "sha256": "05539bc75f0a3c53403e393174b42a299e38345fdcc2a07cd6328699a511d7c0",
+        "sourceStrength": 0.41999998688697815,
+        "status": "source IBL value already baked into the authenticated fixture"
+      },
+      "sourceRandomEndpoints": {
+        "diagnosticInputs": [
+          {
+            "bucket": 0,
+            "input": 0,
+            "runtimeMidpoint": 0.015625
+          },
+          {
+            "bucket": 31,
+            "input": 1,
+            "runtimeMidpoint": 0.984375
+          }
+        ],
+        "ownerExampleIDs": [
+          "obj-coastalsourcetreescatter-03-2133:instance:000973",
+          "obj-coastalsourcetreescatter-03-2133:instance:000087",
+          "obj-coastalsourcetreescatter-03-2133:instance:000127"
+        ],
+        "ownerExamplesPresent": 6,
+        "reason": "mode A binds placed GN234 owners to their current-manifest sourceRandom and transform records; mode B binds diagnostic requests 0/1 to the typed Mac fixture bucket centers. The diagnostic mode is not presented as authored owner instances.",
+        "status": "resolved-owner-and-diagnostic-modes"
+      },
+      "sourceSun": {
+        "angularDiameterDegrees": 8.0,
+        "colorLinear": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "directionRealityKit": [
+          -0.2592373192310333,
+          -0.8186547756195068,
+          -0.5124455094337463
+        ],
+        "identity": "source.sun / Sun_Daylight",
+        "intensity": 2.799999952316284,
+        "path": "artifacts/mobile_profile_preflight_v75/mac_lighting/verified_extract/native29-current-lighting-fixture-v75.json",
+        "runtimeDirectionalIntensity": 5.599999904632568,
+        "sha256": "0f1ee749e5bc514228af5283d5aa0e1c245fa074272ad283ce8cb1dee737bdf3",
+        "shadow": "default DirectionalLight shadow; source angular diameter is not applied by this portable path",
+        "status": "one authenticated source sun record"
+      },
+      "sunB": {
+        "reason": "the current Mac source path installs one authored directional light source.sun; twin Sun A/B role declarations belong to the separate optimized-role gate",
+        "status": "not-a-second-physical-light-for-ordinary-baseline"
+      }
+    },
+    "macLightingRandomFixtureSHA256": "0f1ee749e5bc514228af5283d5aa0e1c245fa074272ad283ce8cb1dee737bdf3",
+    "macSourceHeroQualificationR2SHA256": "fe90222e302c9e0f02f4354176916827ed197c33dd0f72398edd125a76de90fd",
+    "meshSHA256": "ff07adfe6e70e04dd268b08940d9de866cb96d1ebf1246437940900dd1f2d2e1"
+  },
+  "sourceProof": {
+    "canonicalUVReadbackReceipt": "artifacts/mobile_source_intake_v72/source_prep/package_stage/metadata/lineage/source_uv_canonical_candidate_v40_receipt.json",
+    "canonicalUVReadbackReceiptSHA256": "2e1a41b7f36b3d7c2feb469be3168f6ddece3fe9bc072b16c4390c04f4096104",
+    "canonicalUVSourceMeshSHA256": "ff07adfe6e70e04dd268b08940d9de866cb96d1ebf1246437940900dd1f2d2e1",
+    "canonicalUVStatus": "candidate-only readback lineage; source mesh and canonical USDZ identities are bound, normal-repair delta is not asserted equal",
+    "canonicalUVUSDZSHA256": "e7810a8705922efb192712396d8bad71a30b9345210e6a9835d7bfdcb15ecef2",
+    "distinctPolygonCount": 269812,
+    "executedSourceBytes": 11417,
+    "executedSourceSHA256": "47b3be42f5aaaf7d1b8ac921b8df0b2477563798d6e6a45e142e3126ad489da1",
+    "faceMask": "not emitted; future cluster mask remains separate",
+    "header": {
+      "loopCount": 879443,
+      "materialNames": [
+        "tree_small_02_trunk",
+        "tree_small_02_branches",
+        "tree_small_02_leaves"
+      ],
+      "triangleCount": 339819,
+      "uvLayerCounts": {
+        "UVMap": 879443,
+        "UV_map_01": 879443
+      },
+      "uvNames": [
+        "UVMap",
+        "UV_map_01"
+      ],
+      "vertexCount": 505975
+    },
+    "kind": "full-source-read-only-lineage",
+    "materialBindingStatus": "source-slot-names-present",
+    "materialStats": {
+      "0": {
+        "distinctLoopCount": 13575,
+        "distinctPolygonCount": 4525,
+        "name": "tree_small_02_trunk",
+        "triangleCount": 4525
+      },
+      "1": {
+        "distinctLoopCount": 86423,
+        "distinctPolygonCount": 26145,
+        "name": "tree_small_02_branches",
+        "triangleCount": 34133
+      },
+      "2": {
+        "distinctLoopCount": 779445,
+        "distinctPolygonCount": 239142,
+        "name": "tree_small_02_leaves",
+        "triangleCount": 301161
+      }
+    },
+    "meshBytes": 41570812,
+    "meshIngestionReceipt": "artifacts/mobile_source_intake_v72/verification/native_mesh_ingestion_v72.json",
+    "meshIngestionReceiptSHA256": "ccac1bdd229ab66d73d7ecbe8bf37afa2a660ea37b7ab82969fe15937d56673f",
+    "meshPath": "artifacts/mobile_range/pass29/final/gn_lod_all_candidate_v1_fixed/gn-prototype-234f12cdf0ad0fee/near.meshbin",
+    "meshSHA256": "ff07adfe6e70e04dd268b08940d9de866cb96d1ebf1246437940900dd1f2d2e1",
+    "normalFieldSHA256": "93e142cb483da5a74ec53728bdd4e73886b85d5c7286fd536451978721e19bd8",
+    "polygonDomain": "distinct polygon_index values parsed from every native triangle record; sparse IDs are preserved",
+    "polygonIDMaximum": 269811,
+    "polygonIDMinimum": 0,
+    "polygonIDSetDigestSHA256": "7386b919589c3c7cfd6ef713d6a1f32cb3d601c14599052e882e80cce19b5e8f",
+    "readerBytes": 11417,
+    "readerPath": "art/blender/mobile_range/native_mesh_ingestion.py",
+    "readerSHA256": "47b3be42f5aaaf7d1b8ac921b8df0b2477563798d6e6a45e142e3126ad489da1",
+    "triangleRecordCount": 339819,
+    "triangleRecordDigestSHA256": "7b24e23386acb97a82d43499f9a02ac9b0beb1e433f989997f868b934becd188",
+    "uvLayerFieldSHA256": {
+      "UVMap": "6c5783080555518c91d5c355706015f44521dc8c24d12c7a0eddbe2fae2ffcb5",
+      "UV_map_01": "b4e5c2702b0093896e44f7d4974a88d2e5b9455eb47b80d520d9f91c389a948b"
+    }
+  },
+  "sourceUVRecords": [
+    {
+      "materialSlots": {
+        "slot0": {
+          "materialID": "mat-tree-small-02-trunk-0192",
+          "runtimeUV": "st",
+          "sourceUV": "UVMap",
+          "triangleCount": 4525
+        },
+        "slot1": {
+          "materialID": "mat-tree-small-02-branches-0190",
+          "runtimeUV": "st_UV_map_01",
+          "sourceUV": "UV_map_01",
+          "triangleCount": 34133
+        },
+        "slot2": {
+          "materialID": "mat-tree-small-02-leaves-0191",
+          "runtimeUV": "st",
+          "sourceUV": "UVMap",
+          "triangleCount": 301161
+        }
+      },
+      "prototypeID": "gn-prototype-234f12cdf0ad0fee",
+      "resourceIDs": [
+        "model-gn-source-full-v1-gn-prototype-234f12cdf0ad0fee-near-quality",
+        "model-gn-source-full-v1-gn-prototype-234f12cdf0ad0fee-near-performance"
+      ],
+      "runtimePrimvars": [
+        "st",
+        "st_UV_map_01"
+      ],
+      "schema": "Native29.source-uv-canonicalization.v1",
+      "sourceMeshbinPath": "artifacts/mobile_range/pass29/final/gn_lod_all_candidate_v1_fixed/gn-prototype-234f12cdf0ad0fee/near.meshbin",
+      "sourceMeshbinSHA256": "ff07adfe6e70e04dd268b08940d9de866cb96d1ebf1246437940900dd1f2d2e1",
+      "sourceUSDZPackagePath": "turf_lod_runtime_gn_source_full_v1/gn-prototype-234f12cdf0ad0fee/near_uvcanonical_v1.usdz",
+      "sourceUSDZPackageSHA256": "e7810a8705922efb192712396d8bad71a30b9345210e6a9835d7bfdcb15ecef2",
+      "sourceUVNames": [
+        "UVMap",
+        "UV_map_01"
+      ]
+    },
+    {
+      "materialSlots": {
+        "slot0": {
+          "materialID": "mat-tree-small-02-trunk-0192",
+          "runtimeUV": "st",
+          "sourceUV": "UVMap",
+          "triangleCount": 4525
+        },
+        "slot1": {
+          "materialID": "mat-tree-small-02-branches-0190",
+          "runtimeUV": "st_UV_map_01",
+          "sourceUV": "UV_map_01",
+          "triangleCount": 34133
+        },
+        "slot2": {
+          "materialID": "mat-tree-small-02-leaves-0191",
+          "runtimeUV": "st",
+          "sourceUV": "UVMap",
+          "triangleCount": 301161
+        }
+      },
+      "prototypeID": "gn-prototype-234f12cdf0ad0fee",
+      "resourceIDs": [
+        "model-gn-source-full-v1-gn-prototype-234f12cdf0ad0fee-near-quality",
+        "model-gn-source-full-v1-gn-prototype-234f12cdf0ad0fee-near-performance"
+      ],
+      "runtimePrimvars": [
+        "st",
+        "st_UV_map_01"
+      ],
+      "schema": "Native29.source-uv-canonicalization.v1",
+      "sourceMeshbinPath": "artifacts/mobile_range/pass29/final/gn_lod_all_candidate_v1_fixed/gn-prototype-234f12cdf0ad0fee/near.meshbin",
+      "sourceMeshbinSHA256": "ff07adfe6e70e04dd268b08940d9de866cb96d1ebf1246437940900dd1f2d2e1",
+      "sourceUSDZPackagePath": "turf_lod_runtime_gn_source_full_v1/gn-prototype-234f12cdf0ad0fee/near_uvcanonical_v1.usdz",
+      "sourceUSDZPackageSHA256": "e7810a8705922efb192712396d8bad71a30b9345210e6a9835d7bfdcb15ecef2",
+      "sourceUVNames": [
+        "UVMap",
+        "UV_map_01"
+      ]
+    },
+    {
+      "materialSlots": null,
+      "prototypeID": "gn-prototype-234f12cdf0ad0fee",
+      "resourceIDs": null,
+      "runtimePrimvars": [
+        "st",
+        "st_UV_map_01"
+      ],
+      "schema": "Native29.source-uv-canonicalization.v1",
+      "sourceMeshbinPath": "artifacts/mobile_range/pass29/final/gn_lod_all_candidate_v1_fixed/gn-prototype-234f12cdf0ad0fee/near.meshbin",
+      "sourceMeshbinSHA256": "ff07adfe6e70e04dd268b08940d9de866cb96d1ebf1246437940900dd1f2d2e1",
+      "sourceUSDZPackagePath": null,
+      "sourceUSDZPackageSHA256": null,
+      "sourceUVNames": null
+    }
+  ],
+  "textures": {
+    "tex-sha2560338a1400391893fdf6c6cbd1c22a573d6ab2300ad771d4916184bf206e1a671-png": {
+      "bytes": 5754879,
+      "declared": {
+        "channels": 4,
+        "colorSpace": "linear-non-color",
+        "estimatedDecodedBytes": 5592404,
+        "height": 1024,
+        "mipLevels": 11,
+        "semantic": "normal",
+        "width": 1024
+      },
+      "id": "tex-sha2560338a1400391893fdf6c6cbd1c22a573d6ab2300ad771d4916184bf206e1a671-png",
+      "measured": {
+        "bitDepth": 16,
+        "channels": 4,
+        "colorType": 6,
+        "format": "PNG",
+        "height": 1024,
+        "interlace": 0,
+        "width": 1024
+      },
+      "path": "artifacts/mobile_range/pass29/final/forest_mobile_runtime_checkpoint_v47_container_repair/textures/tex-sha2560338a1400391893fdf6c6cbd1c22a573d6ab2300ad771d4916184bf206e1a671-png.png",
+      "sha256": "0338a1400391893fdf6c6cbd1c22a573d6ab2300ad771d4916184bf206e1a671"
+    },
+    "tex-sha2561ed5ad24397c065beb2b2d3521470730f24e957cbd5fb323ad3f9b6d267b4585-exr": {
+      "bytes": 978557,
+      "declared": {
+        "channels": 4,
+        "colorSpace": "linear-non-color",
+        "estimatedDecodedBytes": 5592404,
+        "height": 1024,
+        "mipLevels": 11,
+        "semantic": "scalar",
+        "width": 1024
+      },
+      "id": "tex-sha2561ed5ad24397c065beb2b2d3521470730f24e957cbd5fb323ad3f9b6d267b4585-exr",
+      "measured": {
+        "channels": [
+          {
+            "name": "Y",
+            "pLinear": 0,
+            "pixelType": "HALF",
+            "xSampling": 1,
+            "ySampling": 1
+          }
+        ],
+        "dataWindow": [
+          0,
+          0,
+          1023,
+          1023
+        ],
+        "format": "EXR",
+        "headerAttributes": [
+          "capDate",
+          "channels",
+          "compression",
+          "dataWindow",
+          "displayWindow",
+          "lineOrder",
+          "pixelAspectRatio",
+          "screenWindowCenter",
+          "screenWindowWidth"
+        ],
+        "height": 1024,
+        "version": 2,
+        "width": 1024
+      },
+      "path": "artifacts/mobile_range/pass29/final/forest_mobile_runtime_checkpoint_v47_container_repair/textures/tex-sha2561ed5ad24397c065beb2b2d3521470730f24e957cbd5fb323ad3f9b6d267b4585-exr.exr",
+      "sha256": "1ed5ad24397c065beb2b2d3521470730f24e957cbd5fb323ad3f9b6d267b4585"
+    },
+    "tex-sha2561f6ac90adb54ae60cedc4061685f1a9687c9427b202520921de35dad1afc845a-png-opacity-linear16": {
+      "bytes": 446561,
+      "declared": {
+        "channels": 4,
+        "colorSpace": "linear-non-color",
+        "estimatedDecodedBytes": 4194304,
+        "height": 1024,
+        "mipLevels": 1,
+        "semantic": "opacity",
+        "width": 1024
+      },
+      "id": "tex-sha2561f6ac90adb54ae60cedc4061685f1a9687c9427b202520921de35dad1afc845a-png-opacity-linear16",
+      "measured": {
+        "bitDepth": 16,
+        "channels": 4,
+        "colorType": 6,
+        "format": "PNG",
+        "height": 1024,
+        "interlace": 0,
+        "width": 1024
+      },
+      "path": "artifacts/mobile_range/pass29/final/forest_mobile_runtime_checkpoint_v47_container_repair/textures/tex-sha2561f6ac90adb54ae60cedc4061685f1a9687c9427b202520921de35dad1afc845a-png-opacity-linear16.png",
+      "sha256": "1f6ac90adb54ae60cedc4061685f1a9687c9427b202520921de35dad1afc845a"
+    },
+    "tex-sha2564e0093f407b3a1120a36de49a48ebe5a465a9a9b77e361c7a3e66866e115e404-jpg-baseColor": {
+      "bytes": 863246,
+      "declared": {
+        "channels": 4,
+        "colorSpace": "sRGB",
+        "estimatedDecodedBytes": 5592404,
+        "height": 1024,
+        "mipLevels": 11,
+        "semantic": "baseColor",
+        "width": 1024
+      },
+      "id": "tex-sha2564e0093f407b3a1120a36de49a48ebe5a465a9a9b77e361c7a3e66866e115e404-jpg-baseColor",
+      "measured": {
+        "bitDepth": 8,
+        "channels": 3,
+        "format": "JPEG",
+        "height": 1024,
+        "sofMarker": 192,
+        "width": 1024
+      },
+      "path": "artifacts/mobile_range/pass29/final/forest_mobile_runtime_checkpoint_v47_container_repair/textures/tex-sha2564e0093f407b3a1120a36de49a48ebe5a465a9a9b77e361c7a3e66866e115e404-jpg.jpg",
+      "sha256": "4e0093f407b3a1120a36de49a48ebe5a465a9a9b77e361c7a3e66866e115e404"
+    },
+    "tex-sha256a93ce54213c4a98cd01cb5c5f7ab46b77defcd66e1dd082e6912f6e60632e630-png-baseColor": {
+      "bytes": 1277270,
+      "declared": {
+        "channels": 4,
+        "colorSpace": "sRGB",
+        "estimatedDecodedBytes": 5592404,
+        "height": 1024,
+        "mipLevels": 11,
+        "semantic": "baseColor",
+        "width": 1024
+      },
+      "id": "tex-sha256a93ce54213c4a98cd01cb5c5f7ab46b77defcd66e1dd082e6912f6e60632e630-png-baseColor",
+      "measured": {
+        "bitDepth": 8,
+        "channels": 4,
+        "colorType": 6,
+        "format": "PNG",
+        "height": 1024,
+        "interlace": 0,
+        "width": 1024
+      },
+      "path": "artifacts/mobile_range/pass29/final/forest_mobile_runtime_checkpoint_v47_container_repair/textures/tex-sha256a93ce54213c4a98cd01cb5c5f7ab46b77defcd66e1dd082e6912f6e60632e630-png.png",
+      "sha256": "a93ce54213c4a98cd01cb5c5f7ab46b77defcd66e1dd082e6912f6e60632e630"
+    },
+    "tex-sha256cf999e30663267b55b6fab43ca97c1e96176bdc67268e6c25854d53f15267d64-exr": {
+      "bytes": 2462999,
+      "declared": {
+        "channels": 4,
+        "colorSpace": "linear-non-color",
+        "estimatedDecodedBytes": 5592404,
+        "height": 1024,
+        "mipLevels": 11,
+        "semantic": "normal",
+        "width": 1024
+      },
+      "id": "tex-sha256cf999e30663267b55b6fab43ca97c1e96176bdc67268e6c25854d53f15267d64-exr",
+      "measured": {
+        "channels": [
+          {
+            "name": "B",
+            "pLinear": 0,
+            "pixelType": "HALF",
+            "xSampling": 1,
+            "ySampling": 1
+          },
+          {
+            "name": "G",
+            "pLinear": 0,
+            "pixelType": "HALF",
+            "xSampling": 1,
+            "ySampling": 1
+          },
+          {
+            "name": "R",
+            "pLinear": 0,
+            "pixelType": "HALF",
+            "xSampling": 1,
+            "ySampling": 1
+          }
+        ],
+        "dataWindow": [
+          0,
+          0,
+          1023,
+          1023
+        ],
+        "format": "EXR",
+        "headerAttributes": [
+          "ResolutionUnit",
+          "capDate",
+          "channels",
+          "compression",
+          "dataWindow",
+          "displayWindow",
+          "dwaCompressionLevel",
+          "lineOrder",
+          "pixelAspectRatio",
+          "screenWindowCenter",
+          "screenWindowWidth",
+          "xDensity"
+        ],
+        "height": 1024,
+        "version": 2,
+        "width": 1024
+      },
+      "path": "artifacts/mobile_range/pass29/final/forest_mobile_runtime_checkpoint_v47_container_repair/textures/tex-sha256cf999e30663267b55b6fab43ca97c1e96176bdc67268e6c25854d53f15267d64-exr.exr",
+      "sha256": "cf999e30663267b55b6fab43ca97c1e96176bdc67268e6c25854d53f15267d64"
+    },
+    "tex-sha256d3fc48522c76aa1f91076c6b86f302669822ebe4e2acabd67d42c4d57eaa5ba0-png-baseColor": {
+      "bytes": 2338424,
+      "declared": {
+        "channels": 4,
+        "colorSpace": "sRGB",
+        "estimatedDecodedBytes": 5592404,
+        "height": 1024,
+        "mipLevels": 11,
+        "semantic": "baseColor",
+        "width": 1024
+      },
+      "id": "tex-sha256d3fc48522c76aa1f91076c6b86f302669822ebe4e2acabd67d42c4d57eaa5ba0-png-baseColor",
+      "measured": {
+        "bitDepth": 16,
+        "channels": 4,
+        "colorType": 6,
+        "format": "PNG",
+        "height": 1024,
+        "interlace": 0,
+        "width": 1024
+      },
+      "path": "artifacts/mobile_range/pass29/final/forest_mobile_runtime_checkpoint_v47_container_repair/textures/tex-sha256d3fc48522c76aa1f91076c6b86f302669822ebe4e2acabd67d42c4d57eaa5ba0-png.png",
+      "sha256": "d3fc48522c76aa1f91076c6b86f302669822ebe4e2acabd67d42c4d57eaa5ba0"
+    },
+    "tex-sha256f005213467e38bcb355b00c9a6eb9896b8d810ee885d5c7fa308d9f3326ef602-png": {
+      "bytes": 1043665,
+      "declared": {
+        "channels": 4,
+        "colorSpace": "linear-non-color",
+        "estimatedDecodedBytes": 5592404,
+        "height": 1024,
+        "mipLevels": 11,
+        "semantic": "scalar",
+        "width": 1024
+      },
+      "id": "tex-sha256f005213467e38bcb355b00c9a6eb9896b8d810ee885d5c7fa308d9f3326ef602-png",
+      "measured": {
+        "bitDepth": 16,
+        "channels": 1,
+        "colorType": 0,
+        "format": "PNG",
+        "height": 1024,
+        "interlace": 0,
+        "width": 1024
+      },
+      "path": "artifacts/mobile_range/pass29/final/forest_mobile_runtime_checkpoint_v47_container_repair/textures/tex-sha256f005213467e38bcb355b00c9a6eb9896b8d810ee885d5c7fa308d9f3326ef602-png.png",
+      "sha256": "f005213467e38bcb355b00c9a6eb9896b8d810ee885d5c7fa308d9f3326ef602"
+    },
+    "tex-sha256f285a54d141f30e39c7741e84a813c5cbccd9e9ee397af687176213f77d3e9a5-png": {
+      "bytes": 421614,
+      "declared": {
+        "channels": 4,
+        "colorSpace": "linear-non-color",
+        "estimatedDecodedBytes": 5592404,
+        "height": 1024,
+        "mipLevels": 11,
+        "semantic": "scalar",
+        "width": 1024
+      },
+      "id": "tex-sha256f285a54d141f30e39c7741e84a813c5cbccd9e9ee397af687176213f77d3e9a5-png",
+      "measured": {
+        "bitDepth": 8,
+        "channels": 4,
+        "colorType": 6,
+        "format": "PNG",
+        "height": 1024,
+        "interlace": 0,
+        "width": 1024
+      },
+      "path": "artifacts/mobile_range/pass29/final/forest_mobile_runtime_checkpoint_v47_container_repair/textures/tex-sha256f285a54d141f30e39c7741e84a813c5cbccd9e9ee397af687176213f77d3e9a5-png.png",
+      "sha256": "f285a54d141f30e39c7741e84a813c5cbccd9e9ee397af687176213f77d3e9a5"
+    },
+    "tex-sha256fa4ad390f2e68b745db8f568cad64c3272696c5e01312ae564795e37724d79b8-png": {
+      "bytes": 4903387,
+      "declared": {
+        "channels": 4,
+        "colorSpace": "linear-non-color",
+        "estimatedDecodedBytes": 5592404,
+        "height": 1024,
+        "mipLevels": 11,
+        "semantic": "normal",
+        "width": 1024
+      },
+      "id": "tex-sha256fa4ad390f2e68b745db8f568cad64c3272696c5e01312ae564795e37724d79b8-png",
+      "measured": {
+        "bitDepth": 16,
+        "channels": 3,
+        "colorType": 2,
+        "format": "PNG",
+        "height": 1024,
+        "interlace": 0,
+        "width": 1024
+      },
+      "path": "artifacts/mobile_range/pass29/final/forest_mobile_runtime_checkpoint_v47_container_repair/textures/tex-sha256fa4ad390f2e68b745db8f568cad64c3272696c5e01312ae564795e37724d79b8-png.png",
+      "sha256": "fa4ad390f2e68b745db8f568cad64c3272696c5e01312ae564795e37724d79b8"
+    }
+  }
+}

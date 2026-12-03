@@ -1,0 +1,4 @@
+// OPSLaunch app version. Update with ./bump-version.sh patch for each
+// implementation task that changes the shipped app behavior.
+MARKETING_VERSION = 0.1.115
+CURRENT_PROJECT_VERSION = 117

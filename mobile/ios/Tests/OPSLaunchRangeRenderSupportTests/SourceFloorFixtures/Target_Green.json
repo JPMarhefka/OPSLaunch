@@ -1,0 +1,644 @@
+{
+  "schemaVersion": 1,
+  "program": "Target_Green",
+  "sourceGraphSHA256": "ac6e2b3709a480c162ed16cecdb621b49a9474b5ff49b7b9e9264dc02da26946",
+  "sourceObservationSHA256": "ed35819440200279ff56fb68161b5e5dbc2e51af11c11d6492fa557fed2f6e97",
+  "compilerBranchSHA256": "e105769601347ac475e646be242f340252c76119951bf8996bb032312825fbf9",
+  "operationBits": {
+    "objectLocation": [
+      0,
+      0,
+      0
+    ],
+    "objectRotation": [
+      0,
+      0,
+      3204068829
+    ],
+    "objectScale": [
+      1056964608,
+      1056964608,
+      1065353216
+    ],
+    "fineScan": [
+      1090519040
+    ],
+    "mowingLocation": [
+      0,
+      0,
+      0
+    ],
+    "mowingRotation": [
+      0,
+      0,
+      3204068829
+    ],
+    "mowingScale": [
+      1065353216,
+      1065353216,
+      1065353216
+    ],
+    "mowingWave": [
+      1029076816,
+      0,
+      1065353216,
+      1065353216,
+      1056964608,
+      0
+    ],
+    "broadNoise": [
+      1027101164,
+      1073741824,
+      1057803469,
+      1073741824,
+      0
+    ],
+    "palette": [
+      1037503037,
+      1046898278,
+      1032000111,
+      1065353216
+    ],
+    "multiplyFactors": [
+      1065353216,
+      1065353216,
+      1042536202,
+      1054280253
+    ],
+    "roughnessRange": [
+      0,
+      1065353216,
+      1057635697,
+      1060487823
+    ],
+    "scanRange": [
+      1038174126,
+      1050253722,
+      1055622431,
+      1068205343
+    ],
+    "heightRange": [
+      1036831949,
+      1055286886,
+      0,
+      1065353216
+    ],
+    "bump": [
+      1057803469,
+      991775058,
+      1036831949
+    ],
+    "sourceIORSpecular": [
+      1069547520,
+      1049582633
+    ],
+    "filmWeights": [
+      1046068752,
+      1060574547,
+      1033099722
+    ],
+    "mowingRamp0": [
+      1045220557,
+      1060991140,
+      1061997773,
+      1060655596,
+      1065353216
+    ],
+    "mowingRamp1": [
+      1061997773,
+      1067366482,
+      1066863165,
+      1067030938,
+      1065353216
+    ],
+    "broadRamp0": [
+      1045220557,
+      1063507722,
+      1064011039,
+      1063004406,
+      1065353216
+    ],
+    "broadRamp1": [
+      1061997773,
+      1066024305,
+      1065856532,
+      1066108191,
+      1065353216
+    ]
+  },
+  "policies": {
+    "coordinates": "identitySourceOwnerInverseQObjectAndWorldV1",
+    "normal": "savedSmoothPOINTNormalizeAfterInterpolationV1",
+    "permutation": "sourceSlotStableGatherV1",
+    "sampler": "objectXYFlipVRepeatLinearMipLinearAniso4CandidateV1",
+    "colour": "sampledP3InverseBSourceOperationsBV1",
+    "film": "controlledFilm1046068752_1060574547_1033099722V1",
+    "noise": "nativeNormalizedFBMDiagnosticV1",
+    "bump": "sourceWorldRasterBumpConditionalWorldV1",
+    "brdf": "nativeDefaultPBROpaqueV1"
+  },
+  "maps": [
+    {
+      "role": "baseColor",
+      "resourceID": "fixture-green-baseColor",
+      "payloadSHA256": "865fb01470c4a70acb8ff9e8eaabbc881f62903c481dd7ba7490c057d9b74feb",
+      "sourceDescriptorSHA256": "91129dd32c7015f68156865a85599af4b8b2dc23d7fa195db7863fc5c7454480",
+      "suppliedTextureMips": {
+        "schemaVersion": 1,
+        "storage": "rgba16FloatLE",
+        "rowOrder": "topDown",
+        "alphaMode": "one",
+        "interpretation": "linearDisplayP3D65",
+        "mipRule": "boxFloat32HalfV1",
+        "preparation": {
+          "sourceArraySHA256": "5e47ecfb8f782f5e7c4356bd1fae1a1236c57563d983bf31ae6401ae83d8eb37",
+          "sourceConfigSHA256": "df5714c85d5afb5e9762281503a0c48a9f65dadb22d32a3aee50c454a0821f62",
+          "transform": "linearRec709ToDisplayP3SourceConfigV1",
+          "rowConversion": "bottomUpToTopDownV1",
+          "quantization": "float32ToHalfRNTEV1",
+          "matrixBits": [
+            1062374622,
+            1043713162,
+            846934414,
+            1023932063,
+            1064796310,
+            3004016349,
+            1015804119,
+            1033127196,
+            1063851989
+          ]
+        },
+        "levels": [
+          {
+            "level": 0,
+            "width": 1024,
+            "height": 1024,
+            "offsetBytes": 0,
+            "bytesPerRow": 8192,
+            "byteCount": 8388608,
+            "sha256": "92d515345cda6d5765893951d67bc1e084a87ff87e78ee31bdb824d865428d53"
+          },
+          {
+            "level": 1,
+            "width": 512,
+            "height": 512,
+            "offsetBytes": 8388608,
+            "bytesPerRow": 4096,
+            "byteCount": 2097152,
+            "sha256": "81bde3ca269e6e7cbdb7d7a6759193eed16b513de19c98607d840ee0921a63f7"
+          },
+          {
+            "level": 2,
+            "width": 256,
+            "height": 256,
+            "offsetBytes": 10485760,
+            "bytesPerRow": 2048,
+            "byteCount": 524288,
+            "sha256": "ab39f71046143a1fa414a1bfa173609994eb7a61b913e5a06f7bf80136cef46a"
+          },
+          {
+            "level": 3,
+            "width": 128,
+            "height": 128,
+            "offsetBytes": 11010048,
+            "bytesPerRow": 1024,
+            "byteCount": 131072,
+            "sha256": "5bdb7cd81d84a317c8e0838b5be65e3e31d95b0d0262337b5473ca5f17b73870"
+          },
+          {
+            "level": 4,
+            "width": 64,
+            "height": 64,
+            "offsetBytes": 11141120,
+            "bytesPerRow": 512,
+            "byteCount": 32768,
+            "sha256": "4c0d054292b3c4fbe973d1867a67975915c64ad632217ccf2e3ee70b72e2e017"
+          },
+          {
+            "level": 5,
+            "width": 32,
+            "height": 32,
+            "offsetBytes": 11173888,
+            "bytesPerRow": 256,
+            "byteCount": 8192,
+            "sha256": "01a9922c8200d3f1052e32dfa62c96326295ccab35c85930911a6ec9d57b64e6"
+          },
+          {
+            "level": 6,
+            "width": 16,
+            "height": 16,
+            "offsetBytes": 11182080,
+            "bytesPerRow": 128,
+            "byteCount": 2048,
+            "sha256": "8fe0928c92bf095a1bf220cd44ce8d6ff66643f727234a426757c969cba4aaae"
+          },
+          {
+            "level": 7,
+            "width": 8,
+            "height": 8,
+            "offsetBytes": 11184128,
+            "bytesPerRow": 64,
+            "byteCount": 512,
+            "sha256": "930fbb72b58de58e35e8811c5823e0fd87cd20a374f8b4c3e4d68c3ead5d7575"
+          },
+          {
+            "level": 8,
+            "width": 4,
+            "height": 4,
+            "offsetBytes": 11184640,
+            "bytesPerRow": 32,
+            "byteCount": 128,
+            "sha256": "e03025287bb26101e48200fcab932eeae982115b664cc4d13f326306dac71f63"
+          },
+          {
+            "level": 9,
+            "width": 2,
+            "height": 2,
+            "offsetBytes": 11184768,
+            "bytesPerRow": 16,
+            "byteCount": 32,
+            "sha256": "ac73d2b1f85aa7aa444766ed32467e8b1b5f048dda4f871db186b233d7a1ed7d"
+          },
+          {
+            "level": 10,
+            "width": 1,
+            "height": 1,
+            "offsetBytes": 11184800,
+            "bytesPerRow": 8,
+            "byteCount": 8,
+            "sha256": "1b91a202b11420926d8935f7c19fb4e73c3aa0efd7676868353413e37e29cddd"
+          }
+        ]
+      }
+    },
+    {
+      "role": "roughness",
+      "resourceID": "fixture-green-roughness",
+      "payloadSHA256": "427421217dff480a6c7efc573d48ebb7062e7a2d52ca64fb52519ec03e2d6614",
+      "sourceDescriptorSHA256": "4162e94f06f333c397c06a3b6600e2663900fdc2c33cc92bd6d28363e83d8721",
+      "suppliedTextureMips": {
+        "schemaVersion": 1,
+        "storage": "rgba16FloatLE",
+        "rowOrder": "topDown",
+        "alphaMode": "one",
+        "interpretation": "sourceNonColorRGB",
+        "mipRule": "boxFloat32HalfV1",
+        "preparation": {
+          "sourceArraySHA256": "7d803028d52416d4e89c87eca869a6028afb3e6a0838fde95b61310cf81b545a",
+          "sourceConfigSHA256": "df5714c85d5afb5e9762281503a0c48a9f65dadb22d32a3aee50c454a0821f62",
+          "transform": "identityRGBV1",
+          "rowConversion": "bottomUpToTopDownV1",
+          "quantization": "float32ToHalfRNTEV1",
+          "matrixBits": []
+        },
+        "levels": [
+          {
+            "level": 0,
+            "width": 1024,
+            "height": 1024,
+            "offsetBytes": 0,
+            "bytesPerRow": 8192,
+            "byteCount": 8388608,
+            "sha256": "630f26c4b6b60f9d28f19ab0d4f3714c0c1cedbacb2590c4fcfd7608cc327832"
+          },
+          {
+            "level": 1,
+            "width": 512,
+            "height": 512,
+            "offsetBytes": 8388608,
+            "bytesPerRow": 4096,
+            "byteCount": 2097152,
+            "sha256": "ce685e0c49146c3a2ff2d94501165477c777b5d29fc6705420261c7bcfe89aa4"
+          },
+          {
+            "level": 2,
+            "width": 256,
+            "height": 256,
+            "offsetBytes": 10485760,
+            "bytesPerRow": 2048,
+            "byteCount": 524288,
+            "sha256": "119acc375bd6e72cd8355df44b62ce01ea0bf30195497b9ba7e63dfc9ed1539e"
+          },
+          {
+            "level": 3,
+            "width": 128,
+            "height": 128,
+            "offsetBytes": 11010048,
+            "bytesPerRow": 1024,
+            "byteCount": 131072,
+            "sha256": "872c9a42ee2a122518d0c949d62c083a998fae303e68ccc6eb114afc9fac4702"
+          },
+          {
+            "level": 4,
+            "width": 64,
+            "height": 64,
+            "offsetBytes": 11141120,
+            "bytesPerRow": 512,
+            "byteCount": 32768,
+            "sha256": "b4a9169dc6d1b9e71c4fe42c6ca1e95730b5eb3546db54e7fcf00704a541d964"
+          },
+          {
+            "level": 5,
+            "width": 32,
+            "height": 32,
+            "offsetBytes": 11173888,
+            "bytesPerRow": 256,
+            "byteCount": 8192,
+            "sha256": "9b3d70038c3d1a4f11d94a57c728c4a3d8f4e8ce39c3a6ab146710b14e20cf9a"
+          },
+          {
+            "level": 6,
+            "width": 16,
+            "height": 16,
+            "offsetBytes": 11182080,
+            "bytesPerRow": 128,
+            "byteCount": 2048,
+            "sha256": "613a17d0dbf1be996eeedb95a7f8c7c5f914e5e858bc490a9558f891ea2b0144"
+          },
+          {
+            "level": 7,
+            "width": 8,
+            "height": 8,
+            "offsetBytes": 11184128,
+            "bytesPerRow": 64,
+            "byteCount": 512,
+            "sha256": "84e3a6655e35bbb546c62acf6b8ecb584579b0c08eca4d5cbb8a29cb23b9934a"
+          },
+          {
+            "level": 8,
+            "width": 4,
+            "height": 4,
+            "offsetBytes": 11184640,
+            "bytesPerRow": 32,
+            "byteCount": 128,
+            "sha256": "9e2a6e01b7426cb494f287b850ff6535eae940d0b0f6b325789a334d86e62399"
+          },
+          {
+            "level": 9,
+            "width": 2,
+            "height": 2,
+            "offsetBytes": 11184768,
+            "bytesPerRow": 16,
+            "byteCount": 32,
+            "sha256": "44dc3b9af7265b1773ea907582dea824bdd50b6725def6984b3285bc97965189"
+          },
+          {
+            "level": 10,
+            "width": 1,
+            "height": 1,
+            "offsetBytes": 11184800,
+            "bytesPerRow": 8,
+            "byteCount": 8,
+            "sha256": "e092ffa3b251b7e5841b93f31463e5a4724fbccf1f6d257e31f7da6f82708c8c"
+          }
+        ]
+      }
+    },
+    {
+      "role": "height",
+      "resourceID": "fixture-green-height",
+      "payloadSHA256": "b70934b5e3375117aec3a9c597ac80d1bfad815ad0708f6fc7ddd1755f100369",
+      "sourceDescriptorSHA256": "ad7235d002b14691ed16e3888e848918e4452d690f8e456eea374f972e6f2a3f",
+      "suppliedTextureMips": {
+        "schemaVersion": 1,
+        "storage": "rgba16FloatLE",
+        "rowOrder": "topDown",
+        "alphaMode": "one",
+        "interpretation": "sourceNonColorRGB",
+        "mipRule": "boxFloat32HalfV1",
+        "preparation": {
+          "sourceArraySHA256": "189371533bbb902e9c5fd0a6bfa08f017c5b58ad9ea3d3f35f1bd1fd1e4883bf",
+          "sourceConfigSHA256": "df5714c85d5afb5e9762281503a0c48a9f65dadb22d32a3aee50c454a0821f62",
+          "transform": "identityRGBV1",
+          "rowConversion": "bottomUpToTopDownV1",
+          "quantization": "float32ToHalfRNTEV1",
+          "matrixBits": []
+        },
+        "levels": [
+          {
+            "level": 0,
+            "width": 1024,
+            "height": 1024,
+            "offsetBytes": 0,
+            "bytesPerRow": 8192,
+            "byteCount": 8388608,
+            "sha256": "355ae1337fbee652a6fa5a0bb32ba9b67123455c0095ffa768215b9d6d471962"
+          },
+          {
+            "level": 1,
+            "width": 512,
+            "height": 512,
+            "offsetBytes": 8388608,
+            "bytesPerRow": 4096,
+            "byteCount": 2097152,
+            "sha256": "49dc0f23796d9c3fbbf31a6c033e39f9ca53e2dfc7184d30ce5edd4a5d698ce6"
+          },
+          {
+            "level": 2,
+            "width": 256,
+            "height": 256,
+            "offsetBytes": 10485760,
+            "bytesPerRow": 2048,
+            "byteCount": 524288,
+            "sha256": "26dced1c541824811c59cb07d9777285ca3d5a76280ba7724b847494e39b80c5"
+          },
+          {
+            "level": 3,
+            "width": 128,
+            "height": 128,
+            "offsetBytes": 11010048,
+            "bytesPerRow": 1024,
+            "byteCount": 131072,
+            "sha256": "b6391169af3e35ae40eb4b9a6d9e8efe6839b6cddf97e8491dab9624c6b49827"
+          },
+          {
+            "level": 4,
+            "width": 64,
+            "height": 64,
+            "offsetBytes": 11141120,
+            "bytesPerRow": 512,
+            "byteCount": 32768,
+            "sha256": "b69b1f2cf4fa890d46e55bfb4ee094c9fb76bc277b759ef4b8162072ebe53d47"
+          },
+          {
+            "level": 5,
+            "width": 32,
+            "height": 32,
+            "offsetBytes": 11173888,
+            "bytesPerRow": 256,
+            "byteCount": 8192,
+            "sha256": "3aa473812ee2c26b07c5109dd09079143e028e3dbd91daa51a18996721eb1351"
+          },
+          {
+            "level": 6,
+            "width": 16,
+            "height": 16,
+            "offsetBytes": 11182080,
+            "bytesPerRow": 128,
+            "byteCount": 2048,
+            "sha256": "9cd8cf59e8940852443c6127f9a446bbed43e0ff5a7dd7ad1dccbf082d730ec9"
+          },
+          {
+            "level": 7,
+            "width": 8,
+            "height": 8,
+            "offsetBytes": 11184128,
+            "bytesPerRow": 64,
+            "byteCount": 512,
+            "sha256": "6300861d02a2071e85689813ca04d6beefaade8d29592ea21a203a064c2b27c6"
+          },
+          {
+            "level": 8,
+            "width": 4,
+            "height": 4,
+            "offsetBytes": 11184640,
+            "bytesPerRow": 32,
+            "byteCount": 128,
+            "sha256": "2c9a1bff9c3a89aeb4e6312e14dc2347079dee75684857fbacde347c55069dbf"
+          },
+          {
+            "level": 9,
+            "width": 2,
+            "height": 2,
+            "offsetBytes": 11184768,
+            "bytesPerRow": 16,
+            "byteCount": 32,
+            "sha256": "b6d476733b3e6bcf57084b0200a05bee113fa2ec3a54692cac3b958ba5baf005"
+          },
+          {
+            "level": 10,
+            "width": 1,
+            "height": 1,
+            "offsetBytes": 11184800,
+            "bytesPerRow": 8,
+            "byteCount": 8,
+            "sha256": "be9e584f444fdcf18c45b42cd509faecadcec3f95ee4890e23348056c6787bb7"
+          }
+        ]
+      }
+    },
+    {
+      "role": "ambientOcclusion",
+      "resourceID": "fixture-green-ambientOcclusion",
+      "payloadSHA256": "2023669821a84ab42d2408df4cae0806ee0f9faa763d8cfa9bb63499de52d13c",
+      "sourceDescriptorSHA256": "71253051992d3239bacb6c7376dd68f0c3c614f74ec383c7282ec435d6e93271",
+      "suppliedTextureMips": {
+        "schemaVersion": 1,
+        "storage": "rgba16FloatLE",
+        "rowOrder": "topDown",
+        "alphaMode": "one",
+        "interpretation": "sourceNonColorRGB",
+        "mipRule": "boxFloat32HalfV1",
+        "preparation": {
+          "sourceArraySHA256": "68a39cc64e448b3426b85f64119487e1093fc120b45ac57a2a34db978c21c69a",
+          "sourceConfigSHA256": "df5714c85d5afb5e9762281503a0c48a9f65dadb22d32a3aee50c454a0821f62",
+          "transform": "identityRGBV1",
+          "rowConversion": "bottomUpToTopDownV1",
+          "quantization": "float32ToHalfRNTEV1",
+          "matrixBits": []
+        },
+        "levels": [
+          {
+            "level": 0,
+            "width": 1024,
+            "height": 1024,
+            "offsetBytes": 0,
+            "bytesPerRow": 8192,
+            "byteCount": 8388608,
+            "sha256": "9989182a02562a8b1a4fb0763642803c5f8d7c2a2c35b24caf7398d801a7fd93"
+          },
+          {
+            "level": 1,
+            "width": 512,
+            "height": 512,
+            "offsetBytes": 8388608,
+            "bytesPerRow": 4096,
+            "byteCount": 2097152,
+            "sha256": "6c14c0c4e695afac935718e6afca83a8ba36308cf7ff06e2d037dd09b800d2cd"
+          },
+          {
+            "level": 2,
+            "width": 256,
+            "height": 256,
+            "offsetBytes": 10485760,
+            "bytesPerRow": 2048,
+            "byteCount": 524288,
+            "sha256": "2db5758d9d8d80456659374a280a753444d09d6076ce1dc8af506dbab812cb72"
+          },
+          {
+            "level": 3,
+            "width": 128,
+            "height": 128,
+            "offsetBytes": 11010048,
+            "bytesPerRow": 1024,
+            "byteCount": 131072,
+            "sha256": "b6253ffce3a68b4216c10d3f8ff859c79b6f1e2118194458a93c48487810dc8c"
+          },
+          {
+            "level": 4,
+            "width": 64,
+            "height": 64,
+            "offsetBytes": 11141120,
+            "bytesPerRow": 512,
+            "byteCount": 32768,
+            "sha256": "0a2efafefbe28a2db7fef7d261881a9a21a0dd187527ce58bb5d9ef54aaadb80"
+          },
+          {
+            "level": 5,
+            "width": 32,
+            "height": 32,
+            "offsetBytes": 11173888,
+            "bytesPerRow": 256,
+            "byteCount": 8192,
+            "sha256": "6e8d0bf17d65dec545519123c33c5ec0bf99fe6e6843bea253d030c764e9afff"
+          },
+          {
+            "level": 6,
+            "width": 16,
+            "height": 16,
+            "offsetBytes": 11182080,
+            "bytesPerRow": 128,
+            "byteCount": 2048,
+            "sha256": "3f46a5e0c66e14293b5bf1ed69dc1304b08823756263d2f2688918b929e3a4d7"
+          },
+          {
+            "level": 7,
+            "width": 8,
+            "height": 8,
+            "offsetBytes": 11184128,
+            "bytesPerRow": 64,
+            "byteCount": 512,
+            "sha256": "69270654155bbfcf23226cfabfc561a829432985f4dbbbabda32504b05a5c398"
+          },
+          {
+            "level": 8,
+            "width": 4,
+            "height": 4,
+            "offsetBytes": 11184640,
+            "bytesPerRow": 32,
+            "byteCount": 128,
+            "sha256": "01d6ab0f596b7db8a4ec89fd9de592166380adc67c87a428603a9b2f69ce12e6"
+          },
+          {
+            "level": 9,
+            "width": 2,
+            "height": 2,
+            "offsetBytes": 11184768,
+            "bytesPerRow": 16,
+            "byteCount": 32,
+            "sha256": "7ffea536708e32250d0c2d1373e69e6e578d019e05aa328c83b49bcf07f0ab95"
+          },
+          {
+            "level": 10,
+            "width": 1,
+            "height": 1,
+            "offsetBytes": 11184800,
+            "bytesPerRow": 8,
+            "byteCount": 8,
+            "sha256": "ad591d03a7fc8cd78860b0072496c3635fd606d14f8c3ef2acbd54b6563bfa5b"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,226 @@
+{
+  "appearanceConformanceAdmitted": false,
+  "blendMethod": "HASHED",
+  "generatedBoundsNativeByResourceID": {
+    "model-prototype-9017115430ef2351": [
+      -72,
+      -257.36651611328125,
+      -25,
+      430,
+      -130,
+      4.95436954498291
+    ],
+    "model-prototype-b52371a87a728534": [
+      -72,
+      130,
+      -25,
+      430,
+      317.8931579589844,
+      4.95436954498291
+    ]
+  },
+  "imageResourceIDs": {
+    "ambientOcclusion": "floor-live-shared-749a90d068367d54-ambientOcclusion",
+    "baseColor": "floor-live-shared-02c975ea6ffecaa4-baseColor",
+    "height": "floor-live-shared-ac0ba5042567ff8c-height",
+    "normal": "floor-live-shared-6a388280962e8fa8-normal",
+    "roughness": "floor-live-shared-eca4f98d12f968b8-roughness"
+  },
+  "imageRoles": {
+    "ambientOcclusion": {
+      "colorSpace": "Non-Color",
+      "extension": "REPEAT",
+      "interpolation": "Linear",
+      "node": "Bunker_Sand_PBR_AmbientOcclusion",
+      "size": [
+        1024,
+        1024
+      ],
+      "sourceImage": "Ground093A_1K-JPG_AmbientOcclusion.jpg",
+      "sourcePath": "fixtures/source_materials/Ground093A_1K-JPG/Ground093A_1K-JPG_AmbientOcclusion.jpg",
+      "sourceSHA256": "749a90d068367d54058b4ad88af3299940e0e81b05415cf2dc713b799aa97d59"
+    },
+    "baseColor": {
+      "colorSpace": "sRGB",
+      "extension": "REPEAT",
+      "interpolation": "Linear",
+      "node": "Bunker_Sand_PBR_Color",
+      "size": [
+        1024,
+        1024
+      ],
+      "sourceImage": "Ground093A_1K-JPG_Color.jpg",
+      "sourcePath": "fixtures/source_materials/Ground093A_1K-JPG/Ground093A_1K-JPG_Color.jpg",
+      "sourceSHA256": "02c975ea6ffecaa4cc1201a1a5a0455470137eaa01b64677700d7ac91ca41ab0"
+    },
+    "height": {
+      "colorSpace": "Non-Color",
+      "extension": "REPEAT",
+      "interpolation": "Linear",
+      "node": "Bunker_Sand_PBR_Displacement",
+      "size": [
+        1024,
+        1024
+      ],
+      "sourceImage": "Ground093A_1K-JPG_Displacement.jpg",
+      "sourcePath": "fixtures/source_materials/Ground093A_1K-JPG/Ground093A_1K-JPG_Displacement.jpg",
+      "sourceSHA256": "ac0ba5042567ff8c738efb26fddd45d863928b4dc8a6dcd1f318052bd0486fe6"
+    },
+    "normal": {
+      "colorSpace": "Non-Color",
+      "extension": "REPEAT",
+      "interpolation": "Linear",
+      "node": "Bunker_Sand_PBR_NormalGL",
+      "size": [
+        1024,
+        1024
+      ],
+      "sourceImage": "Ground093A_1K-JPG_NormalGL.jpg",
+      "sourcePath": "fixtures/source_materials/Ground093A_1K-JPG/Ground093A_1K-JPG_NormalGL.jpg",
+      "sourceSHA256": "6a388280962e8fa8fb412669fbf0a35a4903211ca750bd81407a99e76a3cc768"
+    },
+    "roughness": {
+      "colorSpace": "Non-Color",
+      "extension": "REPEAT",
+      "interpolation": "Linear",
+      "node": "Bunker_Sand_PBR_Roughness",
+      "size": [
+        1024,
+        1024
+      ],
+      "sourceImage": "Ground093A_1K-JPG_Roughness.jpg",
+      "sourcePath": "fixtures/source_materials/Ground093A_1K-JPG/Ground093A_1K-JPG_Roughness.jpg",
+      "sourceSHA256": "eca4f98d12f968b8221ad9756464be5c402e8e19423a1edb061625f7fd702908"
+    }
+  },
+  "ownerCount": 2,
+  "ownerNames": [
+    "CoastalBluff_CliffBand",
+    "CoastalSouthBluff_CoveBand"
+  ],
+  "parameters": {
+    "bump.distanceMeters": 0.004999999888241291,
+    "bump.filterWidth": 0.10000000149011612,
+    "bump.strength": 0.10000000149011612,
+    "depthRange.fromMaximum": 0.4399999976158142,
+    "depthRange.fromMinimum": -0.1599999964237213,
+    "depthRange.toMaximum": 1,
+    "depthRange.toMinimum": 0.6399999856948853,
+    "grainMixFactor": 0.30000001192092896,
+    "grainNoise.Detail": 4,
+    "grainNoise.Distortion": 0,
+    "grainNoise.Lacunarity": 2,
+    "grainNoise.Roughness": 0.6800000071525574,
+    "grainNoise.Scale": 24,
+    "heightMixFactor": 0.3799999952316284,
+    "mapping.location[0]": 0,
+    "mapping.location[1]": 0,
+    "mapping.rotationRadians": 0,
+    "mapping.scale[0]": 0.8199999928474426,
+    "mapping.scale[1]": 0.8199999928474426,
+    "rakeMixFactor": 0.10000000149011612,
+    "rakeWave.detail": 2,
+    "rakeWave.detailScale": 3,
+    "rakeWave.distortion": 7,
+    "rakeWave.scale": 3,
+    "slopeRange.fromMaximum": 0.9990000128746033,
+    "slopeRange.fromMinimum": 0.8999999761581421,
+    "slopeRange.toMaximum": 1,
+    "slopeRange.toMinimum": 0.6200000047683716,
+    "surfaceMixFactor": 0.2800000011920929
+  },
+  "pcConsumerWitness": {
+    "fullProceduralColorRMSE": {
+      "red": 0,
+      "white": 0,
+      "yellow": 0
+    },
+    "metalExecutionPending": true,
+    "normalRMSE": {
+      "red": 0.0013994764641099549,
+      "white": 0.0018851906125569036,
+      "yellow": 0.003133515945284923
+    },
+    "path": "diagnostics/bunker_source_consumer_witness_v1/bunker_source_consumer_witness_v1.json",
+    "sourceHash": "d81499809097b81f1a5435363219fb413defd136f0c68c619debbbc3f85800a4",
+    "status": "passed-bounded-bunker-source-consumer-image-procedural-normal-heightmix-witness"
+  },
+  "program": {
+    "coordinateSource": "native-world-xyz-from-world-position",
+    "familyKind": "pocketBeach",
+    "heightTransport": "standard-emissive-texture-slot-cleared-after-sampling-v1",
+    "normalSource": "active-Bunker_Bump-normalgl-heightmix-v1",
+    "textureSource": "source-object-point-mapping"
+  },
+  "ramps": {
+    "colorVariation": [
+      {
+        "colorLinear": {
+          "a": 1,
+          "b": 0.18000000715255737,
+          "g": 0.36000001430511475,
+          "r": 0.5400000214576721
+        },
+        "position": 0
+      },
+      {
+        "colorLinear": {
+          "a": 1,
+          "b": 0.3799999952316284,
+          "g": 0.6399999856948853,
+          "r": 0.8299999833106995
+        },
+        "position": 1
+      }
+    ],
+    "grainColor": [
+      {
+        "colorLinear": {
+          "a": 1,
+          "b": 0.27000001072883606,
+          "g": 0.46000000834465027,
+          "r": 0.6200000047683716
+        },
+        "position": 0
+      },
+      {
+        "colorLinear": {
+          "a": 1,
+          "b": 0.6399999856948853,
+          "g": 0.8600000143051147,
+          "r": 1
+        },
+        "position": 1
+      }
+    ]
+  },
+  "recipeID": "range.floor.source-live-3d-v1",
+  "renderMethod": "DITHERED",
+  "schemaVersion": "pass29.floor-live-family.v1",
+  "sourceBoundsNative": {
+    "maximum": [
+      430,
+      317.8931579589844,
+      4.95436954498291
+    ],
+    "minimum": [
+      -72,
+      -257.36651611328125,
+      -25
+    ]
+  },
+  "sourceCoordinateEncoding": "native-world-xyz-from-world-position-v1",
+  "sourceHash": "d81499809097b81f1a5435363219fb413defd136f0c68c619debbbc3f85800a4",
+  "sourceMaterialName": "Coast_PocketBeach_PBR",
+  "status": "source-qualified-pocketbeach-v1",
+  "useBackfaceCulling": false,
+  "uvContract": {
+    "activeUVPerOwner": "preserve-captured-owner-UV",
+    "generatedBoundsEncoding": "[minX,minY,minZ,maxX,maxY,maxZ] Native object data bounds; normalize Generated then mapping.scale",
+    "generatedFrameByResource": "captured-owner-native-bounds-v1",
+    "imageOrigin": "source-image-native",
+    "normalTransport": "active-NormalGL-through-imported-UV0-TBN-plus-Displacement-Rake-HeightMix-Bump-v1;emissive-texture-height-transport;mac-metal-pending",
+    "tangentUV": "active-source-tangent-frame",
+    "textureSpace": "source-object-point"
+  }
+}

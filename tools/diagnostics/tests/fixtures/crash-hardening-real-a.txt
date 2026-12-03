@@ -1,0 +1,8 @@
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+W (6342) opslaunch: capture[1] first-rx bytes=64 sample=64
+I (15572) opslaunch: capture[complete] state=0 failure=0 sequence=0 generation=2 parser_hw=0 uart_hw=0 parser_reason=0 parser_bytes=0
+E (20562) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+***ERROR*** A stack overflow in task main has been detected.
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+W (7392) opslaunch: capture[1] first-rx bytes=64 sample=64
+E BOD: Brownout dE...

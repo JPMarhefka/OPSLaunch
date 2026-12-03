@@ -1,0 +1,532 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 60;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		F31000000000000000000001 /* RangeSourceFloorMaterialRuntime.swift in Sources */ = {isa = PBXBuildFile; fileRef = F31000000000000000000003 /* RangeSourceFloorMaterialRuntime.swift */; };
+		F31000000000000000000002 /* RangeSourceFloorMaterial.metal in Resources */ = {isa = PBXBuildFile; fileRef = F31000000000000000000004 /* RangeSourceFloorMaterial.metal */; };
+		F31000000000000000000006 /* RangeWaterUV1MeshRuntime.swift in Sources */ = {isa = PBXBuildFile; fileRef = F31000000000000000000007 /* RangeWaterUV1MeshRuntime.swift */; };
+		A10000000000000000000001 /* OPSLaunchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000001 /* OPSLaunchApp.swift */; };
+		A10000000000000000000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000002 /* ContentView.swift */; };
+		A10000000000000000000003 /* BLEViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000003 /* BLEViewModel.swift */; };
+		A10000000000000000000004 /* MetricViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = E49315E2303C3A3B003805E8 /* MetricViews.swift */; };
+		A10000000000000000000005 /* LaunchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E49315E3303C3A3C003805E8 /* LaunchView.swift */; };
+		A10000000000000000000006 /* ShotsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E49315E4303C3A3C003805E8 /* ShotsView.swift */; };
+		A10000000000000000000007 /* DeviceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E49315E5303C3A3C003805E8 /* DeviceView.swift */; };
+		A10000000000000000000008 /* AppEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = E49315E6303C3A3C003805E8 /* AppEnvironment.swift */; };
+		A10000000000000000000009 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E49315E7303C3A3C003805E8 /* SettingsView.swift */; };
+		A10000000000000000000034 /* ValidationSessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4931615303C3A3C003805E8 /* ValidationSessionView.swift */; };
+		A10000000000000000000039 /* ValidationCameraViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4931618303C3A3C003805E8 /* ValidationCameraViewController.swift */; };
+		A1000000000000000000000A /* RangeOrientationCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = E49315E8303C3A3C003805E8 /* RangeOrientationCoordinator.swift */; };
+			A1000000000000000000000B /* OPSLaunchTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = E49315E9303C3A3C003805E8 /* OPSLaunchTheme.swift */; };
+			A1000000000000000000000E /* OPSLaunchIntro.swift in Sources */ = {isa = PBXBuildFile; fileRef = E49315EC303C3A3C003805E8 /* OPSLaunchIntro.swift */; };
+		A1000000000000000000000D /* RangeDebugSceneView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E49315EB303C3A3C003805E8 /* RangeDebugSceneView.swift */; };
+		A1000000000000000000000C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E49315EA303C3A3C003805E8 /* Assets.xcassets */; };
+		A1000000000000000000000F /* OPSLaunchHaptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = E49315EF303C3A3C003805E8 /* OPSLaunchHaptics.swift */; };
+		A10000000000000000000010 /* OPSLaunchSteppedSlider.swift in Sources */ = {isa = PBXBuildFile; fileRef = E49315F0303C3A3C003805E8 /* OPSLaunchSteppedSlider.swift */; };
+		A10000000000000000000011 /* OPSLaunchToggle.swift in Sources */ = {isa = PBXBuildFile; fileRef = E49315F1303C3A3C003805E8 /* OPSLaunchToggle.swift */; };
+		A10000000000000000000012 /* RangeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E49315F2303C3A3C003805E8 /* RangeView.swift */; };
+		A10000000000000000000036 /* RangeShotHUD.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4931617303C3A3C003805E8 /* RangeShotHUD.swift */; };
+		A10000000000000000000017 /* RangeCameraIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = E49315F7303C3A3C003805E8 /* RangeCameraIcon.swift */; };
+		A10000000000000000000013 /* SessionScopeControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = E49315F3303C3A3C003805E8 /* SessionScopeControls.swift */; };
+		A10000000000000000000014 /* ShotDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E49315F4303C3A3C003805E8 /* ShotDetailView.swift */; };
+		A10000000000000000000015 /* BagDistancesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E49315F5303C3A3C003805E8 /* BagDistancesView.swift */; };
+		A10000000000000000000016 /* CSVShareView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E49315F6303C3A3C003805E8 /* CSVShareView.swift */; };
+		A10000000000000000000018 /* BlenderTeeSceneLabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E49315F8303C3A3C003805E8 /* BlenderTeeSceneLabView.swift */; };
+		A10000000000000000000020 /* Native29SourceBaselineLabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4931602303C3A3C003805E8 /* Native29SourceBaselineLabView.swift */; };
+		A10000000000000000000019 /* BlenderTeeProbe.metal in Resources */ = {isa = PBXBuildFile; fileRef = E49315F9303C3A3C003805E8 /* BlenderTeeProbe.metal */; };
+		A1000000000000000000001A /* RangeAssets in Resources */ = {isa = PBXBuildFile; fileRef = E49315FA303C3A3C003805E8 /* RangeAssets */; };
+		A1000000000000000000001B /* RangeMobileSceneView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E49315FB303C3A3C003805E8 /* RangeMobileSceneView.swift */; };
+		A1000000000000000000001C /* RangeGrassMaterialRuntime.swift in Sources */ = {isa = PBXBuildFile; fileRef = E49315FC303C3A3C003805E8 /* RangeGrassMaterialRuntime.swift */; };
+		A1000000000000000000001D /* Native29RangeSurface.swift in Sources */ = {isa = PBXBuildFile; fileRef = E49315FD303C3A3C003805E8 /* Native29RangeSurface.swift */; };
+		A1000000000000000000001E /* RangeGrassMaterial.metal in Resources */ = {isa = PBXBuildFile; fileRef = E49315FE303C3A3C003805E8 /* RangeGrassMaterial.metal */; };
+		A1000000000000000000001F /* RangeGrassMaterialShared.h in Resources */ = {isa = PBXBuildFile; fileRef = E49315FF303C3A3C003805E8 /* RangeGrassMaterialShared.h */; };
+		A10000000000000000000038 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000006 /* PrivacyInfo.xcprivacy */; };
+		E49315E1303C3901003805E8 /* OPSLaunchCore in Frameworks */ = {isa = PBXBuildFile; productRef = A80000000000000000000001 /* OPSLaunchCore */; };
+		F10000000000000000000001 /* OPSLaunchRangeRenderSupport in Frameworks */ = {isa = PBXBuildFile; productRef = A80000000000000000000002 /* OPSLaunchRangeRenderSupport */; };
+		A10000000000000000000021 /* Native29RawGeometryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4931603303C3A3C003805E8 /* Native29RawGeometryView.swift */; };
+		A10000000000000000000022 /* RangeSourceImageGradeMaterialRuntime.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4931604303C3A3C003805E8 /* RangeSourceImageGradeMaterialRuntime.swift */; };
+		A10000000000000000000023 /* RangeSourceNormalMapMaterialRuntime.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4931605303C3A3C003805E8 /* RangeSourceNormalMapMaterialRuntime.swift */; };
+		A10000000000000000000025 /* RangeMulchLinearDiagnosticMaterialRuntime.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4931607303C3A3C003805E8 /* RangeMulchLinearDiagnosticMaterialRuntime.swift */; };
+		A10000000000000000000026 /* RangeMulchLinearDiagnostic.metal in Resources */ = {isa = PBXBuildFile; fileRef = E4931608303C3A3C003805E8 /* RangeMulchLinearDiagnostic.metal */; };
+		A10000000000000000000024 /* RangeSourceFourImageMaterialRuntime.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4931606303C3A3C003805E8 /* RangeSourceFourImageMaterialRuntime.swift */; };
+		A10000000000000000000027 /* RangeSourceBunkerMaterialRuntime.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4931609303C3A3C003805E8 /* RangeSourceBunkerMaterialRuntime.swift */; };
+		A10000000000000000000029 /* RangeSourceRampWeightMaterialRuntime.swift in Sources */ = {isa = PBXBuildFile; fileRef = E493160B303C3A3C003805E8 /* RangeSourceRampWeightMaterialRuntime.swift */; };
+		A10000000000000000000030 /* RangeSourceGeneratedConstantBumpMaterialRuntime.swift in Sources */ = {isa = PBXBuildFile; fileRef = E493160F303C3A3C003805E8 /* RangeSourceGeneratedConstantBumpMaterialRuntime.swift */; };
+		A10000000000000000000031 /* RangeSourceGeneratedConstantBumpMeshRuntime.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4931612303C3A3C003805E8 /* RangeSourceGeneratedConstantBumpMeshRuntime.swift */; };
+		A10000000000000000000032 /* Native29HDRBoundaryProbeLabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4931613303C3A3C003805E8 /* Native29HDRBoundaryProbeLabView.swift */; };
+		D8EB5382A67718A9E1B0CED8 /* RangePorchMaterialRuntime.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9808A08BB1FEF1487561BD3 /* RangePorchMaterialRuntime.swift */; };
+		A1000000000000000000002A /* RangeSourceRampWeightMaterial.metal in Resources */ = {isa = PBXBuildFile; fileRef = E493160C303C3A3C003805E8 /* RangeSourceRampWeightMaterial.metal */; };
+		A10000000000000000000028 /* RangeSourceBunkerMaterial.metal in Resources */ = {isa = PBXBuildFile; fileRef = E493160A303C3A3C003805E8 /* RangeSourceBunkerMaterial.metal */; };
+		A1000000000000000000002B /* RangeSourceColorProcessor.metal in Resources */ = {isa = PBXBuildFile; fileRef = E493160D303C3A3C003805E8 /* RangeSourceColorProcessor.metal */; };
+		A1000000000000000000002C /* RangeSourceColorLUT.rgb32f.bin in Resources */ = {isa = PBXBuildFile; fileRef = E493160E303C3A3C003805E8 /* RangeSourceColorLUT.rgb32f.bin */; };
+		A1000000000000000000002D /* RangeSourceGeneratedConstantBumpMaterial.metal in Resources */ = {isa = PBXBuildFile; fileRef = E4931610303C3A3C003805E8 /* RangeSourceGeneratedConstantBumpMaterial.metal */; };
+		A1000000000000000000002E /* Native29SourceNoiseShared_PC_R2.h in Resources */ = {isa = PBXBuildFile; fileRef = E4931611303C3A3C003805E8 /* Native29SourceNoiseShared_PC_R2.h */; };
+		A10000000000000000000033 /* Native29HDRBoundaryProbe.metal in Resources */ = {isa = PBXBuildFile; fileRef = E4931614303C3A3C003805E8 /* Native29HDRBoundaryProbe.metal */; };
+		A10000000000000000000035 /* Native29AppAssetLocation.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4931616303C3A3C003805E8 /* Native29AppAssetLocation.swift */; };
+		A10000000000000000000037 /* Northeast in Resources/RangeAssets */ = {isa = PBXBuildFile; fileRef = F31000000000000000000008 /* Northeast */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		F31000000000000000000003 /* RangeSourceFloorMaterialRuntime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RangeSourceFloorMaterialRuntime.swift; sourceTree = "<group>"; };
+		F31000000000000000000004 /* RangeSourceFloorMaterial.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = RangeSourceFloorMaterial.metal; sourceTree = "<group>"; };
+		F31000000000000000000005 /* RangeSourceFloorOperationsShared.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = RangeSourceFloorOperationsShared.h; sourceTree = "<group>"; };
+		F31000000000000000000007 /* RangeWaterUV1MeshRuntime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RangeWaterUV1MeshRuntime.swift; sourceTree = "<group>"; };
+		A20000000000000000000001 /* OPSLaunchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OPSLaunchApp.swift; sourceTree = "<group>"; };
+		A20000000000000000000002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		A20000000000000000000003 /* BLEViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BLEViewModel.swift; sourceTree = "<group>"; };
+		A20000000000000000000004 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A20000000000000000000006 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		A20000000000000000000005 /* OPSLaunch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OPSLaunch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E49315E2303C3A3B003805E8 /* MetricViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetricViews.swift; sourceTree = "<group>"; };
+		E49315E3303C3A3C003805E8 /* LaunchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchView.swift; sourceTree = "<group>"; };
+		E49315E4303C3A3C003805E8 /* ShotsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShotsView.swift; sourceTree = "<group>"; };
+		E49315E5303C3A3C003805E8 /* DeviceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceView.swift; sourceTree = "<group>"; };
+		E49315E6303C3A3C003805E8 /* AppEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppEnvironment.swift; sourceTree = "<group>"; };
+		E49315E7303C3A3C003805E8 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		E4931615303C3A3C003805E8 /* ValidationSessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ValidationSessionView.swift; sourceTree = "<group>"; };
+		E4931618303C3A3C003805E8 /* ValidationCameraViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ValidationCameraViewController.swift; sourceTree = "<group>"; };
+		E49315E8303C3A3C003805E8 /* RangeOrientationCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RangeOrientationCoordinator.swift; sourceTree = "<group>"; };
+		E49315E9303C3A3C003805E8 /* OPSLaunchTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OPSLaunchTheme.swift; sourceTree = "<group>"; };
+		E49315EA303C3A3C003805E8 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+			E49315EB303C3A3C003805E8 /* RangeDebugSceneView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RangeDebugSceneView.swift; sourceTree = "<group>"; };
+		E49315EC303C3A3C003805E8 /* OPSLaunchIntro.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OPSLaunchIntro.swift; sourceTree = "<group>"; };
+		E49315ED303C3A3C003805E8 /* Version.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Version.xcconfig; sourceTree = "<group>"; };
+		E4931600303C3A3C003805E8 /* Native29Assets.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Native29Assets.xcconfig; sourceTree = "<group>"; };
+		E4931601303C3A3C003805E8 /* Native29DiagnosticAssetStager.py */ = {isa = PBXFileReference; lastKnownFileType = text.script.python; path = Native29DiagnosticAssetStager.py; sourceTree = "<group>"; };
+		E49315EF303C3A3C003805E8 /* OPSLaunchHaptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OPSLaunchHaptics.swift; sourceTree = "<group>"; };
+		E49315F0303C3A3C003805E8 /* OPSLaunchSteppedSlider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OPSLaunchSteppedSlider.swift; sourceTree = "<group>"; };
+		E49315F1303C3A3C003805E8 /* OPSLaunchToggle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OPSLaunchToggle.swift; sourceTree = "<group>"; };
+		E49315F2303C3A3C003805E8 /* RangeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RangeView.swift; sourceTree = "<group>"; };
+		E4931617303C3A3C003805E8 /* RangeShotHUD.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RangeShotHUD.swift; sourceTree = "<group>"; };
+		E49315F7303C3A3C003805E8 /* RangeCameraIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RangeCameraIcon.swift; sourceTree = "<group>"; };
+		E49315F3303C3A3C003805E8 /* SessionScopeControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionScopeControls.swift; sourceTree = "<group>"; };
+		E49315F4303C3A3C003805E8 /* ShotDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShotDetailView.swift; sourceTree = "<group>"; };
+		E49315F5303C3A3C003805E8 /* BagDistancesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BagDistancesView.swift; sourceTree = "<group>"; };
+		E49315F6303C3A3C003805E8 /* CSVShareView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CSVShareView.swift; sourceTree = "<group>"; };
+		E49315F8303C3A3C003805E8 /* BlenderTeeSceneLabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlenderTeeSceneLabView.swift; sourceTree = "<group>"; };
+		E49315F9303C3A3C003805E8 /* BlenderTeeProbe.metal */ = {isa = PBXFileReference; lastKnownFileType = text; path = BlenderTeeProbe.metal; sourceTree = "<group>"; };
+		E4931602303C3A3C003805E8 /* Native29SourceBaselineLabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Native29SourceBaselineLabView.swift; sourceTree = "<group>"; };
+		E49315FA303C3A3C003805E8 /* RangeAssets */ = {isa = PBXFileReference; lastKnownFileType = folder; path = RangeAssets; sourceTree = "<group>"; };
+		F31000000000000000000008 /* Northeast */ = {isa = PBXFileReference; lastKnownFileType = folder; path = RangeAssets/Northeast; sourceTree = "<group>"; };
+		E49315FB303C3A3C003805E8 /* RangeMobileSceneView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RangeMobileSceneView.swift; sourceTree = "<group>"; };
+		E49315FC303C3A3C003805E8 /* RangeGrassMaterialRuntime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RangeGrassMaterialRuntime.swift; sourceTree = "<group>"; };
+		E49315FD303C3A3C003805E8 /* Native29RangeSurface.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Native29RangeSurface.swift; sourceTree = "<group>"; };
+		E49315FE303C3A3C003805E8 /* RangeGrassMaterial.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = RangeGrassMaterial.metal; sourceTree = "<group>"; };
+		E49315FF303C3A3C003805E8 /* RangeGrassMaterialShared.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = RangeGrassMaterialShared.h; sourceTree = "<group>"; };
+		E4931603303C3A3C003805E8 /* Native29RawGeometryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Native29RawGeometryView.swift; sourceTree = "<group>"; };
+		E4931604303C3A3C003805E8 /* RangeSourceImageGradeMaterialRuntime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RangeSourceImageGradeMaterialRuntime.swift; sourceTree = "<group>"; };
+		E4931605303C3A3C003805E8 /* RangeSourceNormalMapMaterialRuntime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RangeSourceNormalMapMaterialRuntime.swift; sourceTree = "<group>"; };
+		E4931607303C3A3C003805E8 /* RangeMulchLinearDiagnosticMaterialRuntime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RangeMulchLinearDiagnosticMaterialRuntime.swift; sourceTree = "<group>"; };
+		E4931608303C3A3C003805E8 /* RangeMulchLinearDiagnostic.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = RangeMulchLinearDiagnostic.metal; sourceTree = "<group>"; };
+		E4931606303C3A3C003805E8 /* RangeSourceFourImageMaterialRuntime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RangeSourceFourImageMaterialRuntime.swift; sourceTree = "<group>"; };
+		E4931609303C3A3C003805E8 /* RangeSourceBunkerMaterialRuntime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RangeSourceBunkerMaterialRuntime.swift; sourceTree = "<group>"; };
+		E493160B303C3A3C003805E8 /* RangeSourceRampWeightMaterialRuntime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RangeSourceRampWeightMaterialRuntime.swift; sourceTree = "<group>"; };
+		D9808A08BB1FEF1487561BD3 /* RangePorchMaterialRuntime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RangePorchMaterialRuntime.swift; sourceTree = "<group>"; };
+		E493160C303C3A3C003805E8 /* RangeSourceRampWeightMaterial.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = RangeSourceRampWeightMaterial.metal; sourceTree = "<group>"; };
+		E493160A303C3A3C003805E8 /* RangeSourceBunkerMaterial.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = RangeSourceBunkerMaterial.metal; sourceTree = "<group>"; };
+		E493160D303C3A3C003805E8 /* RangeSourceColorProcessor.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = RangeSourceColorProcessor.metal; sourceTree = "<group>"; };
+		E493160E303C3A3C003805E8 /* RangeSourceColorLUT.rgb32f.bin */ = {isa = PBXFileReference; lastKnownFileType = file; path = RangeSourceColorLUT.rgb32f.bin; sourceTree = "<group>"; };
+		E493160F303C3A3C003805E8 /* RangeSourceGeneratedConstantBumpMaterialRuntime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RangeSourceGeneratedConstantBumpMaterialRuntime.swift; sourceTree = "<group>"; };
+		E4931610303C3A3C003805E8 /* RangeSourceGeneratedConstantBumpMaterial.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = RangeSourceGeneratedConstantBumpMaterial.metal; sourceTree = "<group>"; };
+		E4931611303C3A3C003805E8 /* Native29SourceNoiseShared_PC_R2.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Native29SourceNoiseShared_PC_R2.h; sourceTree = "<group>"; };
+		E4931612303C3A3C003805E8 /* RangeSourceGeneratedConstantBumpMeshRuntime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RangeSourceGeneratedConstantBumpMeshRuntime.swift; sourceTree = "<group>"; };
+		E4931613303C3A3C003805E8 /* Native29HDRBoundaryProbeLabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Native29HDRBoundaryProbeLabView.swift; sourceTree = "<group>"; };
+		E4931616303C3A3C003805E8 /* Native29AppAssetLocation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Native29AppAssetLocation.swift; sourceTree = "<group>"; };
+		E4931614303C3A3C003805E8 /* Native29HDRBoundaryProbe.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = Native29HDRBoundaryProbe.metal; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A30000000000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E49315E1303C3901003805E8 /* OPSLaunchCore in Frameworks */,
+				F10000000000000000000001 /* OPSLaunchRangeRenderSupport in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A40000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				A40000000000000000000002 /* OPSLaunchApp */,
+				A40000000000000000000003 /* Products */,
+				A40000000000000000000004 /* . */,
+				E49315E2303C3A3B003805E8 /* MetricViews.swift */,
+				E49315E3303C3A3C003805E8 /* LaunchView.swift */,
+				E49315E4303C3A3C003805E8 /* ShotsView.swift */,
+				E49315E5303C3A3C003805E8 /* DeviceView.swift */,
+				E49315F2303C3A3C003805E8 /* RangeView.swift */,
+				E4931617303C3A3C003805E8 /* RangeShotHUD.swift */,
+				E49315F7303C3A3C003805E8 /* RangeCameraIcon.swift */,
+				E49315F3303C3A3C003805E8 /* SessionScopeControls.swift */,
+				E49315F4303C3A3C003805E8 /* ShotDetailView.swift */,
+				E49315F5303C3A3C003805E8 /* BagDistancesView.swift */,
+				E49315F6303C3A3C003805E8 /* CSVShareView.swift */,
+				E49315ED303C3A3C003805E8 /* Version.xcconfig */,
+			);
+			sourceTree = "<group>";
+		};
+		A40000000000000000000002 /* OPSLaunchApp */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000001 /* OPSLaunchApp.swift */,
+				A20000000000000000000002 /* ContentView.swift */,
+				A20000000000000000000003 /* BLEViewModel.swift */,
+				E49315E6303C3A3C003805E8 /* AppEnvironment.swift */,
+				E49315E7303C3A3C003805E8 /* SettingsView.swift */,
+				E4931615303C3A3C003805E8 /* ValidationSessionView.swift */,
+				E4931618303C3A3C003805E8 /* ValidationCameraViewController.swift */,
+				E49315E8303C3A3C003805E8 /* RangeOrientationCoordinator.swift */,
+				E49315E9303C3A3C003805E8 /* OPSLaunchTheme.swift */,
+				E49315EC303C3A3C003805E8 /* OPSLaunchIntro.swift */,
+				E49315EB303C3A3C003805E8 /* RangeDebugSceneView.swift */,
+				E49315EF303C3A3C003805E8 /* OPSLaunchHaptics.swift */,
+				E49315F0303C3A3C003805E8 /* OPSLaunchSteppedSlider.swift */,
+				E49315F1303C3A3C003805E8 /* OPSLaunchToggle.swift */,
+				E49315F8303C3A3C003805E8 /* BlenderTeeSceneLabView.swift */,
+				E4931602303C3A3C003805E8 /* Native29SourceBaselineLabView.swift */,
+				E4931603303C3A3C003805E8 /* Native29RawGeometryView.swift */,
+				E4931616303C3A3C003805E8 /* Native29AppAssetLocation.swift */,
+				E49315F9303C3A3C003805E8 /* BlenderTeeProbe.metal */,
+				E49315FA303C3A3C003805E8 /* RangeAssets */,
+				F31000000000000000000008 /* Northeast */,
+				E49315FB303C3A3C003805E8 /* RangeMobileSceneView.swift */,
+				E49315FC303C3A3C003805E8 /* RangeGrassMaterialRuntime.swift */,
+				E4931604303C3A3C003805E8 /* RangeSourceImageGradeMaterialRuntime.swift */,
+				E4931605303C3A3C003805E8 /* RangeSourceNormalMapMaterialRuntime.swift */,
+				E4931606303C3A3C003805E8 /* RangeSourceFourImageMaterialRuntime.swift */,
+				E4931607303C3A3C003805E8 /* RangeMulchLinearDiagnosticMaterialRuntime.swift */,
+				E4931608303C3A3C003805E8 /* RangeMulchLinearDiagnostic.metal */,
+				E4931609303C3A3C003805E8 /* RangeSourceBunkerMaterialRuntime.swift */,
+				F31000000000000000000003 /* RangeSourceFloorMaterialRuntime.swift */,
+				F31000000000000000000004 /* RangeSourceFloorMaterial.metal */,
+				F31000000000000000000005 /* RangeSourceFloorOperationsShared.h */,
+				F31000000000000000000007 /* RangeWaterUV1MeshRuntime.swift */,
+				E493160A303C3A3C003805E8 /* RangeSourceBunkerMaterial.metal */,
+				E493160B303C3A3C003805E8 /* RangeSourceRampWeightMaterialRuntime.swift */,
+				D9808A08BB1FEF1487561BD3 /* RangePorchMaterialRuntime.swift */,
+				E493160C303C3A3C003805E8 /* RangeSourceRampWeightMaterial.metal */,
+				E493160D303C3A3C003805E8 /* RangeSourceColorProcessor.metal */,
+				E493160E303C3A3C003805E8 /* RangeSourceColorLUT.rgb32f.bin */,
+				E493160F303C3A3C003805E8 /* RangeSourceGeneratedConstantBumpMaterialRuntime.swift */,
+				E4931612303C3A3C003805E8 /* RangeSourceGeneratedConstantBumpMeshRuntime.swift */,
+				E4931610303C3A3C003805E8 /* RangeSourceGeneratedConstantBumpMaterial.metal */,
+				E4931611303C3A3C003805E8 /* Native29SourceNoiseShared_PC_R2.h */,
+				E4931613303C3A3C003805E8 /* Native29HDRBoundaryProbeLabView.swift */,
+				E4931614303C3A3C003805E8 /* Native29HDRBoundaryProbe.metal */,
+				E49315FD303C3A3C003805E8 /* Native29RangeSurface.swift */,
+				E49315FE303C3A3C003805E8 /* RangeGrassMaterial.metal */,
+				E49315FF303C3A3C003805E8 /* RangeGrassMaterialShared.h */,
+				E49315EA303C3A3C003805E8 /* Assets.xcassets */,
+				A20000000000000000000004 /* Info.plist */,
+				A20000000000000000000006 /* PrivacyInfo.xcprivacy */,
+			);
+			path = OPSLaunchApp;
+			sourceTree = "<group>";
+		};
+		A40000000000000000000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000005 /* OPSLaunch.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A40000000000000000000004 /* . */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = .;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A50000000000000000000001 /* OPSLaunch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B70000000000000000000002 /* Build configuration list for PBXNativeTarget "OPSLaunch" */;
+			buildPhases = (
+				A30000000000000000000002 /* Sources */,
+				A30000000000000000000001 /* Frameworks */,
+				A30000000000000000000003 /* Resources */,
+				A30000000000000000000005 /* Stage Northeast range assets */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = OPSLaunch;
+			packageProductDependencies = (
+				A80000000000000000000001 /* OPSLaunchCore */,
+				A80000000000000000000002 /* OPSLaunchRangeRenderSupport */,
+			);
+			productName = OPSLaunch;
+			productReference = A20000000000000000000005 /* OPSLaunch.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A60000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2660;
+				ORGANIZATIONNAME = OPSLaunch;
+			};
+			buildConfigurationList = B70000000000000000000001 /* Build configuration list for PBXProject "OPSLaunchApp" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A40000000000000000000001;
+			packageReferences = (
+				A90000000000000000000001 /* XCLocalSwiftPackageReference "." */,
+			);
+			productRefGroup = A40000000000000000000003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A50000000000000000000001 /* OPSLaunch */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A30000000000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1000000000000000000000C /* Assets.xcassets in Resources */,
+				A10000000000000000000038 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		A30000000000000000000005 /* Stage Northeast range assets */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = RangeAssets;
+			dstSubfolderSpec = 7;
+			files = (
+				A10000000000000000000037 /* Northeast in Resources/RangeAssets */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A30000000000000000000002 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000001 /* OPSLaunchApp.swift in Sources */,
+				A10000000000000000000002 /* ContentView.swift in Sources */,
+				A10000000000000000000003 /* BLEViewModel.swift in Sources */,
+				A10000000000000000000004 /* MetricViews.swift in Sources */,
+				A10000000000000000000005 /* LaunchView.swift in Sources */,
+				A10000000000000000000006 /* ShotsView.swift in Sources */,
+				A10000000000000000000007 /* DeviceView.swift in Sources */,
+				A10000000000000000000008 /* AppEnvironment.swift in Sources */,
+				A10000000000000000000009 /* SettingsView.swift in Sources */,
+				A10000000000000000000034 /* ValidationSessionView.swift in Sources */,
+				A10000000000000000000039 /* ValidationCameraViewController.swift in Sources */,
+				A1000000000000000000000A /* RangeOrientationCoordinator.swift in Sources */,
+				A1000000000000000000000B /* OPSLaunchTheme.swift in Sources */,
+				A1000000000000000000000E /* OPSLaunchIntro.swift in Sources */,
+				A1000000000000000000000D /* RangeDebugSceneView.swift in Sources */,
+				A1000000000000000000000F /* OPSLaunchHaptics.swift in Sources */,
+				A10000000000000000000010 /* OPSLaunchSteppedSlider.swift in Sources */,
+				A10000000000000000000011 /* OPSLaunchToggle.swift in Sources */,
+				A10000000000000000000012 /* RangeView.swift in Sources */,
+				A10000000000000000000036 /* RangeShotHUD.swift in Sources */,
+				A10000000000000000000017 /* RangeCameraIcon.swift in Sources */,
+				A10000000000000000000013 /* SessionScopeControls.swift in Sources */,
+				A10000000000000000000014 /* ShotDetailView.swift in Sources */,
+				A10000000000000000000015 /* BagDistancesView.swift in Sources */,
+				A10000000000000000000016 /* CSVShareView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		A70000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = E49315ED303C3A3C003805E8 /* Version.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				DEAD_CODE_STRIPPING = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				ONLY_ACTIVE_ARCH = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		A70000000000000000000002 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = E49315ED303C3A3C003805E8 /* Version.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				INFOPLIST_FILE = OPSLaunchApp/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.omnipresense";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DEBUG";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		A70000000000000000000003 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = E49315ED303C3A3C003805E8 /* Version.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = TXAYNW46H8;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		A70000000000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = E49315ED303C3A3C003805E8 /* Version.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				INFOPLIST_FILE = OPSLaunchApp/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.omnipresense";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		B70000000000000000000001 /* Build configuration list for PBXProject "OPSLaunchApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A70000000000000000000001 /* Debug */,
+				A70000000000000000000003 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B70000000000000000000002 /* Build configuration list for PBXNativeTarget "OPSLaunch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A70000000000000000000002 /* Debug */,
+				A70000000000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		A90000000000000000000001 /* XCLocalSwiftPackageReference "." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = .;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		A80000000000000000000001 /* OPSLaunchCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A90000000000000000000001 /* XCLocalSwiftPackageReference "." */;
+			productName = OPSLaunchCore;
+		};
+		A80000000000000000000002 /* OPSLaunchRangeRenderSupport */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A90000000000000000000001 /* XCLocalSwiftPackageReference "." */;
+			productName = OPSLaunchRangeRenderSupport;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = A60000000000000000000001 /* Project object */;
+}

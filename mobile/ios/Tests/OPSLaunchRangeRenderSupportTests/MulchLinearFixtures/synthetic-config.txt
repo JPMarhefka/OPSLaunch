@@ -1,0 +1,1 @@
+SYNTHETIC TEST ONLY: fixed source-config identity, not a Blender observation.

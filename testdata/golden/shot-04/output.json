@@ -1,0 +1,117 @@
+{
+  "archive_sha256": "9aad963526607bebf4e10c85e0810d22aeabbaea98938860e30de5115f0fb09e",
+  "generator_version": "1.1.0",
+  "openflight_archive_sha256": "ba2b386242f5c7787ab09301969729c3e04c764bbc5a885e54ea1802b12f9360",
+  "provenance": {
+    "adapter": {
+      "adapter_sha256": "58822128dab8c685b408160726f64335a586dcac02406985bf38026a2d14ece4",
+      "derivation": "direct public OpenFlight RollingBufferProcessor instrumentation",
+      "license": "AGPL-3.0-or-later",
+      "name": "openflight_rolling_buffer_adapter.py",
+      "source_file_sha256": {
+        "src/openflight/rolling_buffer/processor.py": "69ccf713634c67f9207c34f737b00238a492465d01851d52d2dc7445a78065f0",
+        "src/openflight/rolling_buffer/types.py": "fff7fd728a400c83d788adbebf37fed5b1024319a963c5c640718fe66971b0fa"
+      },
+      "source_paths": [
+        "src/openflight/rolling_buffer/processor.py",
+        "src/openflight/rolling_buffer/types.py"
+      ],
+      "source_sha256": "4ac07da4542c9826573d5181f1fcb46a725dc5f5e5440ae1e8156ab095b9e829",
+      "version": "openflight-rolling-buffer-adapter-v1"
+    },
+    "archive": {
+      "authoritative": true,
+      "path": "docs/session-20260813T004127Z.zip",
+      "sha256": "9aad963526607bebf4e10c85e0810d22aeabbaea98938860e30de5115f0fb09e"
+    },
+    "generator": {
+      "mode": "development-only",
+      "name": "generate_golden.py",
+      "version": "1.1.0"
+    },
+    "openflight": {
+      "archive_sha256": "ba2b386242f5c7787ab09301969729c3e04c764bbc5a885e54ea1802b12f9360",
+      "bounded_source_file_sha256": {
+        "pyproject.toml": "a8978605a11b85c1e8383722bc408f071dd433f669e7492c1eceb2cc05dae8b6",
+        "scripts/analysis/reprocess_sigmf_session.py": "761e5cc06daeb5ab654308813e77cf4104492c688478ac2ee742e01fe58fabb9",
+        "src/openflight/ops243.py": "6a7fdfe5bbd53f938e1799433b933a61d944475ed0dd7ee876fe72d43070336b",
+        "src/openflight/rolling_buffer/processor.py": "69ccf713634c67f9207c34f737b00238a492465d01851d52d2dc7445a78065f0",
+        "src/openflight/rolling_buffer/types.py": "fff7fd728a400c83d788adbebf37fed5b1024319a963c5c640718fe66971b0fa",
+        "src/openflight/sigmf_capture.py": "d05de7b823fc76a6eb137b7bacaa1f3b02393109c3a7421800179cb2920e97ab",
+        "tests/test_ops243.py": "733bac0c3d22726b0ee41761f75c87cb32e4e86f23d5c6859637b60be5b7bfd5",
+        "tests/test_reprocess_sigmf_session.py": "9b2593d151114007e6918dc485c5335d7bdc2b8f9495202afdef5598a227ae16",
+        "uv.lock": "6f97f7800b743071d16514c77063f1bbf685a45f436965489295b38ad3c81b38"
+      },
+      "bounded_source_files": [
+        "src/openflight/rolling_buffer/processor.py",
+        "src/openflight/rolling_buffer/types.py",
+        "src/openflight/ops243.py",
+        "src/openflight/sigmf_capture.py",
+        "scripts/analysis/reprocess_sigmf_session.py",
+        "tests/test_reprocess_sigmf_session.py",
+        "tests/test_ops243.py",
+        "pyproject.toml",
+        "uv.lock"
+      ],
+      "canonical_script": "reference/openflight/scripts/analysis/reprocess_sigmf_session.py",
+      "content_manifest_sha256": "1bd9e07f3e66ad43a53bb74f4a3f38d56a5f783f3dc4ccf93bfe89c4c8b62519",
+      "embedded_commit": "a00b8e48cb977faf05be513f76454bce67bdf28f",
+      "environment": "uv run --project reference/openflight --locked --isolated --python 3.11 python",
+      "snapshot": "dirty-supplied-snapshot",
+      "source_root": "reference/openflight",
+      "status": "dirty",
+      "status_lines": [
+        " M README.md",
+        " M docs/kiosk-configuration-commands.md",
+        " M docs/ops243-uart-migration.md",
+        " M docs/rolling_buffer_spin_detection.md",
+        " M docs/sigmf/openflight.sigmf-ext.md",
+        " M src/openflight/ops243.py",
+        " M src/openflight/rolling_buffer/__init__.py",
+        " M src/openflight/rolling_buffer/monitor.py",
+        " M src/openflight/rolling_buffer/processor.py",
+        " M src/openflight/rolling_buffer/trigger.py",
+        " M src/openflight/rolling_buffer/types.py",
+        " M src/openflight/server.py",
+        " M src/openflight/session_logger.py",
+        " M src/openflight/shot_visualization.py",
+        " M src/openflight/sigmf_capture.py",
+        " M tests/test_ops243.py",
+        " M tests/test_ops243_uart.py",
+        " M tests/test_rolling_buffer.py",
+        " M tests/test_session_logger.py",
+        " M tests/test_sigmf_capture.py"
+      ]
+    }
+  },
+  "result": {
+    "ball_speed_mph": 95.91967044580079,
+    "ball_timestamp_ms": 34.13333333333333,
+    "club_speed_mph": 70.56510787573242,
+    "club_timestamp_ms": 19.2,
+    "impact_source": "ops_transition",
+    "impact_timestamp_ms": 29.866666666666667,
+    "reprocessing_status": "processed",
+    "shot_number": 4,
+    "smash_factor": 1.3593073593073595,
+    "spin_confidence": 0.11052640898212288,
+    "spin_modulation_depth": 0.907643218197639,
+    "spin_peak_freq_hz": 113.525390625,
+    "spin_quality": "experimental",
+    "spin_rejection_reason": "unreliable",
+    "spin_rpm": 6811.5234375,
+    "spin_seam_cycles": 3.7084960937499996,
+    "spin_snr": 0.6213023641075222
+  },
+  "schema_version": "ops243-reference-output-v1",
+  "shot_id": "shot-04",
+  "validity": {
+    "clipped": true,
+    "clipping": "partially_clipped",
+    "invalid_fields": [],
+    "missing_fields": [],
+    "preserved_without_repair": true,
+    "sample_count": 4096,
+    "status": "valid"
+  }
+}

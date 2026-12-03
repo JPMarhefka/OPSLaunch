@@ -1,0 +1,481 @@
+{
+  "baseManifestSHA256": "d509567db9eee609c9e786b9293c3ebed5986d1ad286a075124911d0bf55616e",
+  "newMaterial": {
+    "doubleSided": true,
+    "id": "mat-ball92-source-normal-r1",
+    "mapResourceIDs": {
+      "normalResourceID": "tex-ball92-normal-none-r1-c69dc2c1562179ff6"
+    },
+    "mode": "pbr",
+    "opacityMode": "opaque",
+    "scalarParameters": {
+      "Alpha": 1,
+      "Base Color.a": 1,
+      "Base Color.b": 0.949999988079071,
+      "Base Color.g": 0.9649999737739563,
+      "Base Color.r": 0.9599999785423279,
+      "Metallic": 0,
+      "Normal.x": 0,
+      "Normal.y": 0,
+      "Normal.z": 0,
+      "Roughness": 0.30000001192092896
+    },
+    "shaderContractID": "Native29SourceFilteredNormalMapContractV1",
+    "shaderProvenance": "Native29:GolfBall_User_Material;source-filtered-normal-r1;native-specular-default-gap",
+    "shaderRecipeID": "sourceFilteredNormalMapV1",
+    "slotBindings": {
+      "GolfBall_User_Material": "mat-golfball-user-material-0036"
+    },
+    "sourceNormalMap": {
+      "framePolicy": "nativeUV0TangentV1",
+      "samplerPolicy": "repeatLinearMipLinearAniso4V1",
+      "schemaVersion": 1,
+      "strengthBits": 1060655596,
+      "uvIndex": 0
+    },
+    "sourceRoleContract": {
+      "activeSockets": {
+        "Base Color": {
+          "images": [],
+          "nodeIndices": [],
+          "socket": {
+            "default": [
+              0.9599999785423279,
+              0.9649999737739563,
+              0.949999988079071,
+              1
+            ],
+            "identifier": "Base Color",
+            "index": 0,
+            "name": "Base Color"
+          },
+          "status": "constant"
+        },
+        "Normal": {
+          "images": [
+            {
+              "colorSpace": "Non-Color",
+              "imageName": "GolfBall_User_Normal_4K",
+              "nodeIndex": 2,
+              "nodeName": "GolfBall_User_NormalTexture",
+              "sha256": "c69dc2c1562179ff613fab8ccd6ee9e1eace347395870c84aa23708e8beb770e",
+              "size": [
+                1024,
+                1024
+              ]
+            }
+          ],
+          "nodeIndices": [
+            2,
+            3
+          ],
+          "socket": {
+            "default": [
+              0,
+              0,
+              0
+            ],
+            "identifier": "Normal",
+            "index": 6,
+            "name": "Normal"
+          },
+          "status": "linked"
+        },
+        "Roughness": {
+          "images": [],
+          "nodeIndices": [],
+          "socket": {
+            "default": 0.30000001192092896,
+            "identifier": "Roughness",
+            "index": 2,
+            "name": "Roughness"
+          },
+          "status": "constant"
+        }
+      },
+      "mapSelectionPolicy": "only-active-socket-reachable-image; linked-programs-retain-ordered-closure",
+      "runtimeStatus": "direct-constant-base-plus-normal-image",
+      "schemaVersion": "Native29SourceRoleContractV1",
+      "selectedRoles": {
+        "baseColor": {
+          "kind": "source-constant",
+          "value": [
+            0.9599999785423279,
+            0.9649999737739563,
+            0.949999988079071,
+            1
+          ]
+        },
+        "normal": {
+          "colorSpace": "Non-Color",
+          "kind": "image",
+          "resourceID": "tex-sha256c69dc2c1562179ff613fab8ccd6ee9e1eace347395870c84aa23708e8beb770e-png-normal",
+          "sha256": "c69dc2c1562179ff613fab8ccd6ee9e1eace347395870c84aa23708e8beb770e"
+        }
+      },
+      "sourceCaptureSHA256": "1e36259f1cd9274bdb4ea2816e9307803d73bd0edd8315107b32a5b228bcbdb7",
+      "sourceMaterialName": "GolfBall_User_Material"
+    }
+  },
+  "newModelResource": {
+    "channels": null,
+    "colorSpace": null,
+    "containerFormat": "USDZ",
+    "dependencies": [],
+    "estimatedDecodedBytes": 191520,
+    "height": null,
+    "id": "model-ball92-pb-r1-c46aff5b06fa3a35",
+    "kind": "model",
+    "metersPerUnit": 1,
+    "mipLevels": null,
+    "path": "models/usdz/non_gn/prototype-2b829c5856b58372.usdz",
+    "residencyGroup": "pass29-cell",
+    "semantic": null,
+    "sha256": "c46aff5b06fa3a35f3fa6b9dbe33801619d2546599190160ecf8849468255fd2",
+    "stageUpAxis": "Y",
+    "submissionCount": 1,
+    "triangleCount": 760,
+    "uvScale": null,
+    "width": null
+  },
+  "newNormalResource": {
+    "channels": 4,
+    "colorSpace": "Non-Color",
+    "decodedMemory": {
+      "bytesPerChannel": 1,
+      "contentKey": "c69dc2c1562179ff613fab8ccd6ee9e1eace347395870c84aa23708e8beb770e:texture:normal:Non-Color:1024:1024:4:11:RGBA8Unorm",
+      "format": "RGBA8Unorm",
+      "mipLevels": 11,
+      "model": "dimension-mip-chain",
+      "runtimeFormatPendingMac": true,
+      "texelChannels": 4
+    },
+    "dependencies": [],
+    "estimatedDecodedBytes": 5592404,
+    "format": "image/png",
+    "height": 1024,
+    "id": "tex-ball92-normal-none-r1-c69dc2c1562179ff6",
+    "kind": "texture",
+    "mipLevels": 11,
+    "path": "textures/tex-sha256c69dc2c1562179ff613fab8ccd6ee9e1eace347395870c84aa23708e8beb770e-png.png",
+    "residencyGroup": "shared-textures",
+    "semantic": "normal",
+    "sha256": "c69dc2c1562179ff613fab8ccd6ee9e1eace347395870c84aa23708e8beb770e",
+    "submissionCount": 1,
+    "textureDecode": {
+      "compression": "none",
+      "mipmaps": "allocateAndGenerateAll",
+      "schemaVersion": 1
+    },
+    "triangleCount": 0,
+    "uvScale": null,
+    "width": 1024
+  },
+  "newPBLOD": {
+    "id": "ball92-normal-pb-r1",
+    "maxProjectedPixels": null,
+    "minProjectedPixels": 0,
+    "profileIDs": [
+      "performance",
+      "balanced"
+    ],
+    "resourceID": "model-ball92-pb-r1-c46aff5b06fa3a35",
+    "textureTier": "mobile1k",
+    "triangleCount": 760
+  },
+  "newPBMaterialBindings": {
+    "slot0": "mat-ball92-source-normal-r1"
+  },
+  "originalMaterial": {
+    "id": "mat-golfball-user-material-0036",
+    "mapResourceIDs": {
+      "normalResourceID": "tex-sha256c69dc2c1562179ff613fab8ccd6ee9e1eace347395870c84aa23708e8beb770e-png-normal"
+    },
+    "mode": "pbr",
+    "opacityMode": "opaque",
+    "scalarParameters": {
+      "Alpha": 1,
+      "Base Color.a": 1,
+      "Base Color.b": 0.949999988079071,
+      "Base Color.g": 0.9649999737739563,
+      "Base Color.r": 0.9599999785423279,
+      "Metallic": 0,
+      "Normal.x": 0,
+      "Normal.y": 0,
+      "Normal.z": 0,
+      "Roughness": 0.30000001192092896
+    },
+    "shaderProvenance": "Native29:GolfBall_User_Material;sourceSocketCatalog;source-image-copied",
+    "slotBindings": {
+      "GolfBall_User_Material": "mat-golfball-user-material-0036"
+    },
+    "sourceRoleContract": {
+      "activeSockets": {
+        "Base Color": {
+          "images": [],
+          "nodeIndices": [],
+          "socket": {
+            "default": [
+              0.9599999785423279,
+              0.9649999737739563,
+              0.949999988079071,
+              1
+            ],
+            "identifier": "Base Color",
+            "index": 0,
+            "name": "Base Color"
+          },
+          "status": "constant"
+        },
+        "Normal": {
+          "images": [
+            {
+              "colorSpace": "Non-Color",
+              "imageName": "GolfBall_User_Normal_4K",
+              "nodeIndex": 2,
+              "nodeName": "GolfBall_User_NormalTexture",
+              "sha256": "c69dc2c1562179ff613fab8ccd6ee9e1eace347395870c84aa23708e8beb770e",
+              "size": [
+                1024,
+                1024
+              ]
+            }
+          ],
+          "nodeIndices": [
+            2,
+            3
+          ],
+          "socket": {
+            "default": [
+              0,
+              0,
+              0
+            ],
+            "identifier": "Normal",
+            "index": 6,
+            "name": "Normal"
+          },
+          "status": "linked"
+        },
+        "Roughness": {
+          "images": [],
+          "nodeIndices": [],
+          "socket": {
+            "default": 0.30000001192092896,
+            "identifier": "Roughness",
+            "index": 2,
+            "name": "Roughness"
+          },
+          "status": "constant"
+        }
+      },
+      "mapSelectionPolicy": "only-active-socket-reachable-image; linked-programs-retain-ordered-closure",
+      "runtimeStatus": "direct-constant-base-plus-normal-image",
+      "schemaVersion": "Native29SourceRoleContractV1",
+      "selectedRoles": {
+        "baseColor": {
+          "kind": "source-constant",
+          "value": [
+            0.9599999785423279,
+            0.9649999737739563,
+            0.949999988079071,
+            1
+          ]
+        },
+        "normal": {
+          "colorSpace": "Non-Color",
+          "kind": "image",
+          "resourceID": "tex-sha256c69dc2c1562179ff613fab8ccd6ee9e1eace347395870c84aa23708e8beb770e-png-normal",
+          "sha256": "c69dc2c1562179ff613fab8ccd6ee9e1eace347395870c84aa23708e8beb770e"
+        }
+      },
+      "sourceCaptureSHA256": "1e36259f1cd9274bdb4ea2816e9307803d73bd0edd8315107b32a5b228bcbdb7",
+      "sourceMaterialName": "GolfBall_User_Material"
+    }
+  },
+  "originalModelResource": {
+    "channels": null,
+    "colorSpace": null,
+    "containerFormat": "USDZ",
+    "dependencies": [],
+    "estimatedDecodedBytes": 60544,
+    "height": null,
+    "id": "model-prototype-2b829c5856b58372",
+    "kind": "model",
+    "metersPerUnit": 1,
+    "mipLevels": null,
+    "path": "models/usdz/non_gn/prototype-2b829c5856b58372.usdz",
+    "residencyGroup": "pass29-cell",
+    "semantic": null,
+    "sha256": "c46aff5b06fa3a35f3fa6b9dbe33801619d2546599190160ecf8849468255fd2",
+    "stageUpAxis": "Y",
+    "submissionCount": 1,
+    "triangleCount": 760,
+    "uvScale": null,
+    "width": null
+  },
+  "originalNormalResource": {
+    "channels": 4,
+    "colorSpace": "Non-Color",
+    "decodedMemory": {
+      "bytesPerChannel": 1,
+      "contentKey": "c69dc2c1562179ff613fab8ccd6ee9e1eace347395870c84aa23708e8beb770e:texture:normal:Non-Color:1024:1024:4:11:RGBA8Unorm",
+      "format": "RGBA8Unorm",
+      "mipLevels": 11,
+      "model": "dimension-mip-chain",
+      "runtimeFormatPendingMac": true,
+      "texelChannels": 4
+    },
+    "dependencies": [],
+    "estimatedDecodedBytes": 5592404,
+    "height": 1024,
+    "id": "tex-sha256c69dc2c1562179ff613fab8ccd6ee9e1eace347395870c84aa23708e8beb770e-png-normal",
+    "kind": "texture",
+    "mipLevels": 11,
+    "path": "textures/tex-sha256c69dc2c1562179ff613fab8ccd6ee9e1eace347395870c84aa23708e8beb770e-png.png",
+    "residencyGroup": "shared-textures",
+    "semantic": "normal",
+    "sha256": "c69dc2c1562179ff613fab8ccd6ee9e1eace347395870c84aa23708e8beb770e",
+    "submissionCount": 1,
+    "triangleCount": 0,
+    "uvScale": null,
+    "width": 1024
+  },
+  "originalPrototype": {
+    "boundsMaximum": {
+      "x": 0.02135000005364418,
+      "y": 0.021349994465708733,
+      "z": 0.02135000005364418
+    },
+    "boundsMinimum": {
+      "x": -0.02135000005364418,
+      "y": -0.021349994465708733,
+      "z": -0.02135000005364418
+    },
+    "category": "static",
+    "id": "prototype-2b829c5856b58372",
+    "lodMaterialBindings": {
+      "native": {
+        "slot0": "mat-golfball-user-material-0036"
+      }
+    },
+    "lods": [
+      {
+        "id": "native",
+        "maxProjectedPixels": null,
+        "minProjectedPixels": 0,
+        "resourceID": "model-prototype-2b829c5856b58372",
+        "textureTier": "hero4k",
+        "triangleCount": 760
+      }
+    ],
+    "materialBindings": {
+      "slot0": "mat-golfball-user-material-0036"
+    }
+  },
+  "ownerCount": 92,
+  "ownerIDs": [
+    "obj-pass24r03-practice-bagfillball-00-2573",
+    "obj-pass24r03-practice-bagfillball-01-2574",
+    "obj-pass24r03-practice-bagfillball-02-2575",
+    "obj-pass24r03-practice-bagfillball-03-2576",
+    "obj-pass24r03-practice-bagfillball-04-2577",
+    "obj-pass24r03-practice-bagfillball-05-2578",
+    "obj-pass24r03-practice-bagfillball-06-2579",
+    "obj-pass24r03-practice-scatteredball-00-2587",
+    "obj-pass24r03-practice-scatteredball-01-2588",
+    "obj-pass24r03-practice-scatteredball-02-2589",
+    "obj-pass24r03-practice-scatteredball-03-2590",
+    "obj-pass24r03-practice-scatteredball-04-2591",
+    "obj-pass25-practice-crateball-00-2716",
+    "obj-pass25-practice-crateball-01-2717",
+    "obj-pass25-practice-crateball-02-2718",
+    "obj-pass25-practice-crateball-03-2719",
+    "obj-pass25-practice-crateball-04-2720",
+    "obj-pass25-practice-crateball-05-2721",
+    "obj-pass25-practice-crateball-06-2722",
+    "obj-pass25-practice-crateball-07-2723",
+    "obj-pass25-practice-crateball-08-2724",
+    "obj-pass25-practice-crateball-09-2725",
+    "obj-pass25-practice-crateball-10-2726",
+    "obj-pass25-practice-crateball-11-2727",
+    "obj-pass25-practice-crateball-12-2728",
+    "obj-pass25-practice-crateball-13-2729",
+    "obj-pass25-practice-crateball-14-2730",
+    "obj-pass25-practice-crateball-15-2731",
+    "obj-pass25-practice-crateball-16-2732",
+    "obj-pass25-practice-crateball-17-2733",
+    "obj-pass25-practice-crateball-18-2734",
+    "obj-pass25-practice-crateball-19-2735",
+    "obj-pass25-practice-crateball-20-2736",
+    "obj-pass25-practice-crateball-21-2737",
+    "obj-pass25-practice-crateball-22-2738",
+    "obj-pass25-practice-crateball-23-2739",
+    "obj-pass25-practice-crateball-24-2740",
+    "obj-pass25-practice-crateball-25-2741",
+    "obj-pass25-practice-crateball-26-2742",
+    "obj-pass25-practice-crateball-27-2743",
+    "obj-pass25-practice-crateball-28-2744",
+    "obj-pass25-practice-crateball-29-2745",
+    "obj-pass25-practice-crateball-30-2746",
+    "obj-pass25-practice-crateball-31-2747",
+    "obj-pass25-practice-crateball-32-2748",
+    "obj-pass25-practice-crateball-33-2749",
+    "obj-pass25-practice-crateball-34-2750",
+    "obj-pass25-practice-crateball-35-2751",
+    "obj-pass25-practice-crateball-36-2752",
+    "obj-pass25-practice-crateball-37-2753",
+    "obj-pass25-practice-crateball-38-2754",
+    "obj-pass25-practice-crateball-39-2755",
+    "obj-pass25-practice-crateball-40-2756",
+    "obj-pass25-practice-crateball-41-2757",
+    "obj-pass25-practice-crateball-42-2758",
+    "obj-pass25-practice-crateball-43-2759",
+    "obj-pass25-practice-crateball-44-2760",
+    "obj-pass25-practice-crateball-45-2761",
+    "obj-pass25-practice-crateball-46-2762",
+    "obj-pass25-practice-crateball-47-2763",
+    "obj-pass25-practice-crateball-48-2764",
+    "obj-pass25-practice-crateball-49-2765",
+    "obj-pass25-practice-crateball-50-2766",
+    "obj-pass25-practice-crateball-51-2767",
+    "obj-pass25-practice-crateball-52-2768",
+    "obj-pass25-practice-crateball-53-2769",
+    "obj-pass25-practice-crateball-54-2770",
+    "obj-pass25-practice-crateball-55-2771",
+    "obj-pass25-practice-crateball-56-2772",
+    "obj-pass25-practice-crateball-57-2773",
+    "obj-pass25-practice-crateball-58-2774",
+    "obj-pass25-practice-crateball-59-2775",
+    "obj-pass25-practice-crateball-60-2776",
+    "obj-pass25-practice-crateball-61-2777",
+    "obj-pass25-practice-crateball-62-2778",
+    "obj-pass25-practice-crateball-63-2779",
+    "obj-pass25-practice-crateball-64-2780",
+    "obj-pass25-practice-crateball-65-2781",
+    "obj-pass25-practice-crateball-66-2782",
+    "obj-pass25-practice-crateball-67-2783",
+    "obj-pass25-practice-crateball-68-2784",
+    "obj-pass25-practice-crateball-69-2785",
+    "obj-pass25-practice-crateball-70-2786",
+    "obj-pass25-practice-crateball-71-2787",
+    "obj-pass25-practice-crateball-72-2788",
+    "obj-pass25-practice-crateball-73-2789",
+    "obj-pass25-practice-crateball-74-2790",
+    "obj-pass25-practice-crateball-75-2791",
+    "obj-pass25-practice-crateball-76-2792",
+    "obj-pass25-practice-crateball-77-2793",
+    "obj-pass25-practice-crateball-78-2794",
+    "obj-pass25-practice-crateball-79-2795"
+  ],
+  "prototypeID": "prototype-2b829c5856b58372",
+  "schema": "Native29.Ball92.ImplementedWireExample.v1",
+  "sourceJoinSHA256": "a1247536e647aba67af97b81087a0061ab5947998ea9731599a43006e058cc78",
+  "sourceNormalMap": {
+    "framePolicy": "nativeUV0TangentV1",
+    "samplerPolicy": "repeatLinearMipLinearAniso4V1",
+    "schemaVersion": 1,
+    "strengthBits": 1060655596,
+    "uvIndex": 0
+  }
+}

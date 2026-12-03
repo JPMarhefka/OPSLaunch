@@ -1,0 +1,302 @@
+[
+  {
+    "id": "mat-ceilingtimber1-rampweight-slot0-r1",
+    "mode": "pbr",
+    "mapResourceIDs": {
+      "rampWeightResourceID": "tex-ceilingtimber1-rampweight-slot0-2048-r1"
+    },
+    "scalarParameters": {
+      "Roughness": 0.6100000143051147,
+      "Metallic": 0,
+      "Alpha": 1
+    },
+    "opacityMode": "opaque",
+    "shaderRecipeID": "sourceRampWeightDiagnosticV1",
+    "shaderContractID": "Native29SourceRampWeightDiagnosticV1",
+    "slotBindings": {},
+    "sourceRampWeight": {
+      "schemaVersion": 1,
+      "sourceSlot": 0,
+      "weightResourceID": "tex-ceilingtimber1-rampweight-slot0-2048-r1",
+      "sourceGraphSHA256": "332a33c1a0dd312d4f8758ae7b361fd2c643517bd682434288628bd40c474a17",
+      "sourceGraphCanonicalSHA256": "0e3f02e6e747fa0b1f186bb614531e1fe02098bd7547686245c1188de1d225f1",
+      "sourceProgramSHA256": "d495bb794d341b621bd4cc9483150c909f18c433f126957a5e61b5f115ff4057",
+      "sourceContractSHA256": "b2fa6c561a9b5c1b999af8dc7ceb7c9f39c053628b979c39b8eac231ab17449a",
+      "descriptorSHA256": "98604c10abc61921e9e72c8b9fb6385a42dd5ee6493187604d75740e539d91c3",
+      "sourceBindingSHA256": "18306a0f21dbc0fae4dc6dd5251c7d792b445afe1320a2e8cefc7073a4c3f274",
+      "representationColorAuthority": "canonicalLinearRec709_afterLiteralRampReconstruction",
+      "representationColorAuthoritySHA256": "98604c10abc61921e9e72c8b9fb6385a42dd5ee6493187604d75740e539d91c3",
+      "receiverOutputPolicySHA256": "2d0900ea81a87513f976931656aff31efc5ea0c7b85d18783ea2825747fdaf7d",
+      "parentManifestSHA256": "217348e6cb10bb9245afe333437bdcdef851959245144372a683807f25bc04af",
+      "parentAppContractSHA256": "b933c58b8491949d5c5ef7407adce0f6815985c21af835066ada2d51916f998d",
+      "physicsSHA256": "585fbb1d09e0b82b93f84d85833909c79a481dfd5d053a4697dc2d98104132df",
+      "endpoint0Bits": [
+        1047214361,
+        1043982063,
+        1040252488
+      ],
+      "endpoint1Bits": [
+        1051254986,
+        1048934361,
+        1043937435
+      ],
+      "roughnessBits": 1058810102,
+      "metallicBits": 0,
+      "opacityBits": 1065353216,
+      "sourceIORBits": 1069547520,
+      "sourceSpecularIORLevelBits": 1056964608,
+      "outputMatrixBits": [
+        1062374622,
+        1043713162,
+        846934414,
+        1023932063,
+        1064796310,
+        3004016349,
+        1015804119,
+        1033127196,
+        1063851989
+      ],
+      "reconstructionPolicy": "literalFloat32RampThenReceiverMatrixNoFMAV1",
+      "uvPolicy": "uv0FlipVCandidateV1",
+      "samplerPolicy": "normalizedClampLinearMipLinearAniso4CandidateV1",
+      "models": [
+        {
+          "ownerID": "obj-pass23-veranda-ceilingboards-2362",
+          "prototypeID": "prototype-7715e034f91e28fe",
+          "sourceModelID": "model-prototype-7715e034f91e28fe",
+          "modelID": "model-ceilingtimber1-rampweight-r1-7715e034f91e28fe",
+          "sourceMaterialID": "mat-pass23-ceilingtimber-0-0080",
+          "materialID": "mat-ceilingtimber1-rampweight-slot0-r1",
+          "slot": 0,
+          "carrierSHA256": "8e4edbdc62dd000792952cc4971b471bdb3ae5059fd2c2e24a4b1bf682614df3",
+          "sectionAuthoritySHA256": "b2fa6c561a9b5c1b999af8dc7ceb7c9f39c053628b979c39b8eac231ab17449a",
+          "sourceCarrierSHA256": "5401ca8df040dc115e92350acdb8470659e0860a4cf9bd66fbcf6aa27ab2b729"
+        },
+        {
+          "ownerID": "obj-pass23-veranda-ceilingboards-2362",
+          "prototypeID": "prototype-7715e034f91e28fe",
+          "sourceModelID": "model-prototype-7715e034f91e28fe",
+          "modelID": "model-ceilingtimber1-rampweight-r1-7715e034f91e28fe",
+          "sourceMaterialID": "mat-pass23-ceilingtimber-1-0081",
+          "materialID": "mat-ceilingtimber1-rampweight-slot1-r1",
+          "slot": 1,
+          "carrierSHA256": "8e4edbdc62dd000792952cc4971b471bdb3ae5059fd2c2e24a4b1bf682614df3",
+          "sectionAuthoritySHA256": "b2fa6c561a9b5c1b999af8dc7ceb7c9f39c053628b979c39b8eac231ab17449a",
+          "sourceCarrierSHA256": "5401ca8df040dc115e92350acdb8470659e0860a4cf9bd66fbcf6aa27ab2b729"
+        },
+        {
+          "ownerID": "obj-pass23-veranda-ceilingboards-2362",
+          "prototypeID": "prototype-7715e034f91e28fe",
+          "sourceModelID": "model-prototype-7715e034f91e28fe",
+          "modelID": "model-ceilingtimber1-rampweight-r1-7715e034f91e28fe",
+          "sourceMaterialID": "mat-pass23-ceilingtimber-2-0082",
+          "materialID": "mat-ceilingtimber1-rampweight-slot2-r1",
+          "slot": 2,
+          "carrierSHA256": "8e4edbdc62dd000792952cc4971b471bdb3ae5059fd2c2e24a4b1bf682614df3",
+          "sectionAuthoritySHA256": "b2fa6c561a9b5c1b999af8dc7ceb7c9f39c053628b979c39b8eac231ab17449a",
+          "sourceCarrierSHA256": "5401ca8df040dc115e92350acdb8470659e0860a4cf9bd66fbcf6aa27ab2b729"
+        }
+      ]
+    }
+  },
+  {
+    "id": "mat-ceilingtimber1-rampweight-slot1-r1",
+    "mode": "pbr",
+    "mapResourceIDs": {
+      "rampWeightResourceID": "tex-ceilingtimber1-rampweight-slot1-2048-r1"
+    },
+    "scalarParameters": {
+      "Roughness": 0.6100000143051147,
+      "Metallic": 0,
+      "Alpha": 1
+    },
+    "opacityMode": "opaque",
+    "shaderRecipeID": "sourceRampWeightDiagnosticV1",
+    "shaderContractID": "Native29SourceRampWeightDiagnosticV1",
+    "slotBindings": {},
+    "sourceRampWeight": {
+      "schemaVersion": 1,
+      "sourceSlot": 1,
+      "weightResourceID": "tex-ceilingtimber1-rampweight-slot1-2048-r1",
+      "sourceGraphSHA256": "638cac11dff76c60f89fe21d82f37f3cbb0f8d69ebddf972907e08aebb592988",
+      "sourceGraphCanonicalSHA256": "0e2b265edea2c24e69213e60bcc8508ef6625105bee82f13873ad798ff51b859",
+      "sourceProgramSHA256": "8c8d4212d22d12ad568cfb327a942983ce5f71a543c6c1d057b4a71368b06751",
+      "sourceContractSHA256": "b2fa6c561a9b5c1b999af8dc7ceb7c9f39c053628b979c39b8eac231ab17449a",
+      "descriptorSHA256": "5f692174114da72bc02d23b64f48f4a282429e446f4db47222902eb7cbc0350c",
+      "sourceBindingSHA256": "7ac093c85e92bd2c44f398703ed5724903428aa520b4f99fe8d6734518dc297f",
+      "representationColorAuthority": "canonicalLinearRec709_afterLiteralRampReconstruction",
+      "representationColorAuthoritySHA256": "5f692174114da72bc02d23b64f48f4a282429e446f4db47222902eb7cbc0350c",
+      "receiverOutputPolicySHA256": "2d0900ea81a87513f976931656aff31efc5ea0c7b85d18783ea2825747fdaf7d",
+      "parentManifestSHA256": "217348e6cb10bb9245afe333437bdcdef851959245144372a683807f25bc04af",
+      "parentAppContractSHA256": "b933c58b8491949d5c5ef7407adce0f6815985c21af835066ada2d51916f998d",
+      "physicsSHA256": "585fbb1d09e0b82b93f84d85833909c79a481dfd5d053a4697dc2d98104132df",
+      "endpoint0Bits": [
+        1048025707,
+        1044623288,
+        1040697419
+      ],
+      "endpoint1Bits": [
+        1051837491,
+        1049394728,
+        1044576312
+      ],
+      "roughnessBits": 1058810102,
+      "metallicBits": 0,
+      "opacityBits": 1065353216,
+      "sourceIORBits": 1069547520,
+      "sourceSpecularIORLevelBits": 1056964608,
+      "outputMatrixBits": [
+        1062374622,
+        1043713162,
+        846934414,
+        1023932063,
+        1064796310,
+        3004016349,
+        1015804119,
+        1033127196,
+        1063851989
+      ],
+      "reconstructionPolicy": "literalFloat32RampThenReceiverMatrixNoFMAV1",
+      "uvPolicy": "uv0FlipVCandidateV1",
+      "samplerPolicy": "normalizedClampLinearMipLinearAniso4CandidateV1",
+      "models": [
+        {
+          "ownerID": "obj-pass23-veranda-ceilingboards-2362",
+          "prototypeID": "prototype-7715e034f91e28fe",
+          "sourceModelID": "model-prototype-7715e034f91e28fe",
+          "modelID": "model-ceilingtimber1-rampweight-r1-7715e034f91e28fe",
+          "sourceMaterialID": "mat-pass23-ceilingtimber-0-0080",
+          "materialID": "mat-ceilingtimber1-rampweight-slot0-r1",
+          "slot": 0,
+          "carrierSHA256": "8e4edbdc62dd000792952cc4971b471bdb3ae5059fd2c2e24a4b1bf682614df3",
+          "sectionAuthoritySHA256": "b2fa6c561a9b5c1b999af8dc7ceb7c9f39c053628b979c39b8eac231ab17449a",
+          "sourceCarrierSHA256": "5401ca8df040dc115e92350acdb8470659e0860a4cf9bd66fbcf6aa27ab2b729"
+        },
+        {
+          "ownerID": "obj-pass23-veranda-ceilingboards-2362",
+          "prototypeID": "prototype-7715e034f91e28fe",
+          "sourceModelID": "model-prototype-7715e034f91e28fe",
+          "modelID": "model-ceilingtimber1-rampweight-r1-7715e034f91e28fe",
+          "sourceMaterialID": "mat-pass23-ceilingtimber-1-0081",
+          "materialID": "mat-ceilingtimber1-rampweight-slot1-r1",
+          "slot": 1,
+          "carrierSHA256": "8e4edbdc62dd000792952cc4971b471bdb3ae5059fd2c2e24a4b1bf682614df3",
+          "sectionAuthoritySHA256": "b2fa6c561a9b5c1b999af8dc7ceb7c9f39c053628b979c39b8eac231ab17449a",
+          "sourceCarrierSHA256": "5401ca8df040dc115e92350acdb8470659e0860a4cf9bd66fbcf6aa27ab2b729"
+        },
+        {
+          "ownerID": "obj-pass23-veranda-ceilingboards-2362",
+          "prototypeID": "prototype-7715e034f91e28fe",
+          "sourceModelID": "model-prototype-7715e034f91e28fe",
+          "modelID": "model-ceilingtimber1-rampweight-r1-7715e034f91e28fe",
+          "sourceMaterialID": "mat-pass23-ceilingtimber-2-0082",
+          "materialID": "mat-ceilingtimber1-rampweight-slot2-r1",
+          "slot": 2,
+          "carrierSHA256": "8e4edbdc62dd000792952cc4971b471bdb3ae5059fd2c2e24a4b1bf682614df3",
+          "sectionAuthoritySHA256": "b2fa6c561a9b5c1b999af8dc7ceb7c9f39c053628b979c39b8eac231ab17449a",
+          "sourceCarrierSHA256": "5401ca8df040dc115e92350acdb8470659e0860a4cf9bd66fbcf6aa27ab2b729"
+        }
+      ]
+    }
+  },
+  {
+    "id": "mat-ceilingtimber1-rampweight-slot2-r1",
+    "mode": "pbr",
+    "mapResourceIDs": {
+      "rampWeightResourceID": "tex-ceilingtimber1-rampweight-slot2-2048-r1"
+    },
+    "scalarParameters": {
+      "Roughness": 0.6100000143051147,
+      "Metallic": 0,
+      "Alpha": 1
+    },
+    "opacityMode": "opaque",
+    "shaderRecipeID": "sourceRampWeightDiagnosticV1",
+    "shaderContractID": "Native29SourceRampWeightDiagnosticV1",
+    "slotBindings": {},
+    "sourceRampWeight": {
+      "schemaVersion": 1,
+      "sourceSlot": 2,
+      "weightResourceID": "tex-ceilingtimber1-rampweight-slot2-2048-r1",
+      "sourceGraphSHA256": "d29f71ff4703948fe79d23a07ca99746c134c6a1e7938ef8f6c0136f35763be2",
+      "sourceGraphCanonicalSHA256": "82990cae8f2f55463d7c8d816b3a0956ec983c843f5a0397b1e92ce7a3dff84b",
+      "sourceProgramSHA256": "06ff90639b38ec16f271fba610a1648be6ae47bec545d77828d854d29afb8c7a",
+      "sourceContractSHA256": "b2fa6c561a9b5c1b999af8dc7ceb7c9f39c053628b979c39b8eac231ab17449a",
+      "descriptorSHA256": "c3b2b1879c8412735728b9abda62dcb675b03653b389b4c64c574d4d4c65ab57",
+      "sourceBindingSHA256": "86f666114fe00912fb5d2da63ebc7eb08e03467ba3311a748b173bcd104533cf",
+      "representationColorAuthority": "canonicalLinearRec709_afterLiteralRampReconstruction",
+      "representationColorAuthoritySHA256": "c3b2b1879c8412735728b9abda62dcb675b03653b389b4c64c574d4d4c65ab57",
+      "receiverOutputPolicySHA256": "2d0900ea81a87513f976931656aff31efc5ea0c7b85d18783ea2825747fdaf7d",
+      "parentManifestSHA256": "217348e6cb10bb9245afe333437bdcdef851959245144372a683807f25bc04af",
+      "parentAppContractSHA256": "b933c58b8491949d5c5ef7407adce0f6815985c21af835066ada2d51916f998d",
+      "physicsSHA256": "585fbb1d09e0b82b93f84d85833909c79a481dfd5d053a4697dc2d98104132df",
+      "endpoint0Bits": [
+        1048625392,
+        1045136268,
+        1041053365
+      ],
+      "endpoint1Bits": [
+        1052303495,
+        1049763022,
+        1045087413
+      ],
+      "roughnessBits": 1058810102,
+      "metallicBits": 0,
+      "opacityBits": 1065353216,
+      "sourceIORBits": 1069547520,
+      "sourceSpecularIORLevelBits": 1056964608,
+      "outputMatrixBits": [
+        1062374622,
+        1043713162,
+        846934414,
+        1023932063,
+        1064796310,
+        3004016349,
+        1015804119,
+        1033127196,
+        1063851989
+      ],
+      "reconstructionPolicy": "literalFloat32RampThenReceiverMatrixNoFMAV1",
+      "uvPolicy": "uv0FlipVCandidateV1",
+      "samplerPolicy": "normalizedClampLinearMipLinearAniso4CandidateV1",
+      "models": [
+        {
+          "ownerID": "obj-pass23-veranda-ceilingboards-2362",
+          "prototypeID": "prototype-7715e034f91e28fe",
+          "sourceModelID": "model-prototype-7715e034f91e28fe",
+          "modelID": "model-ceilingtimber1-rampweight-r1-7715e034f91e28fe",
+          "sourceMaterialID": "mat-pass23-ceilingtimber-0-0080",
+          "materialID": "mat-ceilingtimber1-rampweight-slot0-r1",
+          "slot": 0,
+          "carrierSHA256": "8e4edbdc62dd000792952cc4971b471bdb3ae5059fd2c2e24a4b1bf682614df3",
+          "sectionAuthoritySHA256": "b2fa6c561a9b5c1b999af8dc7ceb7c9f39c053628b979c39b8eac231ab17449a",
+          "sourceCarrierSHA256": "5401ca8df040dc115e92350acdb8470659e0860a4cf9bd66fbcf6aa27ab2b729"
+        },
+        {
+          "ownerID": "obj-pass23-veranda-ceilingboards-2362",
+          "prototypeID": "prototype-7715e034f91e28fe",
+          "sourceModelID": "model-prototype-7715e034f91e28fe",
+          "modelID": "model-ceilingtimber1-rampweight-r1-7715e034f91e28fe",
+          "sourceMaterialID": "mat-pass23-ceilingtimber-1-0081",
+          "materialID": "mat-ceilingtimber1-rampweight-slot1-r1",
+          "slot": 1,
+          "carrierSHA256": "8e4edbdc62dd000792952cc4971b471bdb3ae5059fd2c2e24a4b1bf682614df3",
+          "sectionAuthoritySHA256": "b2fa6c561a9b5c1b999af8dc7ceb7c9f39c053628b979c39b8eac231ab17449a",
+          "sourceCarrierSHA256": "5401ca8df040dc115e92350acdb8470659e0860a4cf9bd66fbcf6aa27ab2b729"
+        },
+        {
+          "ownerID": "obj-pass23-veranda-ceilingboards-2362",
+          "prototypeID": "prototype-7715e034f91e28fe",
+          "sourceModelID": "model-prototype-7715e034f91e28fe",
+          "modelID": "model-ceilingtimber1-rampweight-r1-7715e034f91e28fe",
+          "sourceMaterialID": "mat-pass23-ceilingtimber-2-0082",
+          "materialID": "mat-ceilingtimber1-rampweight-slot2-r1",
+          "slot": 2,
+          "carrierSHA256": "8e4edbdc62dd000792952cc4971b471bdb3ae5059fd2c2e24a4b1bf682614df3",
+          "sectionAuthoritySHA256": "b2fa6c561a9b5c1b999af8dc7ceb7c9f39c053628b979c39b8eac231ab17449a",
+          "sourceCarrierSHA256": "5401ca8df040dc115e92350acdb8470659e0860a4cf9bd66fbcf6aa27ab2b729"
+        }
+      ]
+    }
+  }
+]

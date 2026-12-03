@@ -1,0 +1,47 @@
+{
+  "schema": {
+    "major": 1,
+    "minor": 0,
+    "max_message": 768,
+    "endianness": "little"
+  },
+  "packets": [
+    {
+      "name": "status-ready",
+      "type": 2,
+      "sequence": 42,
+      "hex": "4f50010002002a000000190001010100020203040007000000030408008877665544332211"
+    },
+    {
+      "name": "command-ack",
+      "type": 7,
+      "sequence": 4294967295,
+      "hex": "4f5001000700ffffffff0a0001010100000201010000"
+    },
+    {
+      "name": "ota-status",
+      "type": 12,
+      "sequence": 9,
+      "hex": "4f5001000c00090000000a0001010100010201010001"
+    },
+    {
+      "name": "shot-result-five-metrics-absent",
+      "type": 8,
+      "sequence": 17,
+      "hex": "4f50010008001100000050000104080000000000000000000203040000000000200d08000100000000030600200d08000200000000030600200d08000300000000030600200d08000400000000030600200d08000500000000030600"
+    },
+    {
+      "name": "shot-result-spin-reason-above-metric-domain",
+      "type": 8,
+      "sequence": 17,
+      "hex": "4f50010008001100000058000104080000000000000000000203040000000000200d08000100000000000000200d08000200000000000000200d08000300000000000000200d08000400000000000000200d1000050001040200001600000000000ca240"
+    }
+  ],
+  "fragment": {
+    "header_hex": "a5 flags transfer_id_le total_length_le offset_le",
+    "start_flags": 1,
+    "end_flags": 2,
+    "max_storage": 768,
+    "timeout_us": 5000000
+  }
+}

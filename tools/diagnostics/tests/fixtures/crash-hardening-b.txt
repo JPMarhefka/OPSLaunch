@@ -1,0 +1,6 @@
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+I (1000) opslaunch: capture[first-rx] sequence=1
+E (1100) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+I (1200) opslaunch: capture[complete] sequence=1
+I (1300) opslaunch: capture[rearm-success] sequence=1
+I (1400) brownout detector was triggered; brownout reset disabled

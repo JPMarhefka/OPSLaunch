@@ -1,0 +1,89 @@
+{
+  "prototypeID": "prototype-db3821f536eec9c0",
+  "ownerID": "obj-bunker-yellow-250-b-4933",
+  "sourceModelID": "model-prototype-db3821f536eec9c0",
+  "identity": {
+    "sourceJoinSHA256": "498e67ae0af1594ad127b6a1b7b6da94563bd436734abfab0ce1867498613feb",
+    "sourceFrameSHA256": "ce8080f3af247c00dc3a4cf34c008a3da72a0e3c014e85c02e518f78bfbc5132",
+    "generatedSHA256": "0f09acbf9a60ea8a64c7ef5010a9bf8a2688b68d2db3902cf5264529bab6354a"
+  },
+  "corners": 2394,
+  "triangles": 798,
+  "logicalBytes": 277704,
+  "payload": {
+    "path": "zero-t.bunkerframe",
+    "bytes": 277864,
+    "sha256": "58b6f9eb1fb58d9947ddf275a8a1d1b24c3a245cbd0818ef24ba3bdc0370c75a"
+  },
+  "sourcePositions": {
+    "bytes": 5664,
+    "components": 3,
+    "count": 472,
+    "encoding": "Float32LE",
+    "name": "positions",
+    "path": "fixtures/source_bunker12/positions.bin",
+    "sha256": "1a4f72721da354f54cc1a0072096e840a78c7eea9dad5dd746afb15f0e51a76d"
+  },
+  "triangleVertices": {
+    "bytes": 9576,
+    "components": 3,
+    "count": 798,
+    "encoding": "UInt32LE",
+    "name": "triangleVertices",
+    "path": "fixtures/source_bunker12/triangleVertices.bin",
+    "sha256": "23c969459ec568a417fdfe45aef25dae66ecc1d491b0ba4390692e7ab9e2e2a7"
+  },
+  "triangleLoops": {
+    "bytes": 9576,
+    "components": 3,
+    "count": 798,
+    "encoding": "UInt32LE",
+    "name": "triangleLoops",
+    "path": "fixtures/source_bunker12/triangleLoops.bin",
+    "sha256": "8bc8c1e81e0c604861f9d4747d5e507fe48dc56212a444f52332fb95b25f0d8a"
+  },
+  "minimumNative": [
+    -15.899913787841797,
+    -0.7752884030342102,
+    -233.17283630371094
+  ],
+  "maximumNative": [
+    -10.146862983703613,
+    -0.12586939334869385,
+    -222.68515014648438
+  ],
+  "zeroT": [
+    1511
+  ],
+  "selectedCorner": 1511,
+  "selectedWords": [
+    3245380392,
+    3189971741,
+    3277769770,
+    0,
+    3166635222,
+    1065348512,
+    3146182591,
+    0,
+    1065348654,
+    1019151680,
+    0,
+    0,
+    952721223,
+    3146180186,
+    3212836722,
+    0,
+    0,
+    1065353216,
+    1062833632,
+    1064490000,
+    998640365,
+    1019144977,
+    1065348520,
+    3212836864,
+    0,
+    0,
+    0,
+    1009750016
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "schema": "Native29.SourceImageGradeCanonicalResults.v1",
+  "vectors": [
+    {
+      "name": "wood-generated-four-models",
+      "bytes": 2454,
+      "sha256": "6694619808bd834b35ff6b24d6135d8af9d0b04e5f37fcff265f93968ba4bd2d",
+      "modelDigests": [
+        {
+          "modelResourceID": "model-prototype-1be18f19e35a502a",
+          "bytes": 320,
+          "sha256": "2a302ed0f8e56b9824e5c7495d1dcbe4c36f4313ccb2f894c0825330334144a9"
+        },
+        {
+          "modelResourceID": "model-prototype-2c03616788bee3b5",
+          "bytes": 333,
+          "sha256": "115bac92253eb8e6fc16297d106aa31cd168778ce4b312d1a91eda65b5a87b5f"
+        },
+        {
+          "modelResourceID": "model-prototype-89f907e122ac3a8d",
+          "bytes": 334,
+          "sha256": "cb34d88dff49634e2a2146185b2aa831554f7b4ab3f124e9ef4d3d435769a8de"
+        },
+        {
+          "modelResourceID": "model-prototype-eaf9ba0f2528ee20",
+          "bytes": 334,
+          "sha256": "93947e974e559f393e94b967f2527123d73328f50f2adbe24672917263f59f52"
+        }
+      ]
+    },
+    {
+      "name": "opening-uv",
+      "bytes": 1530,
+      "sha256": "2a4875264b2dd1c7933ac5a6e79bdd2e5c4e3c03103013f8b342a8c43647d8bf",
+      "modelDigests": [
+        {
+          "modelResourceID": "model-prototype-1db7c8469546362b",
+          "bytes": 256,
+          "sha256": "ae7d956df540bcc81cd2137aa921f434a28584c393415f0e434d98407588886e"
+        }
+      ]
+    },
+    {
+      "name": "legacy-nil",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "modelDigests": []
+    },
+    {
+      "name": "wood-order-permuted",
+      "bytes": 2454,
+      "sha256": "6694619808bd834b35ff6b24d6135d8af9d0b04e5f37fcff265f93968ba4bd2d",
+      "modelDigests": [
+        {
+          "modelResourceID": "model-prototype-1be18f19e35a502a",
+          "bytes": 320,
+          "sha256": "2a302ed0f8e56b9824e5c7495d1dcbe4c36f4313ccb2f894c0825330334144a9"
+        },
+        {
+          "modelResourceID": "model-prototype-2c03616788bee3b5",
+          "bytes": 333,
+          "sha256": "115bac92253eb8e6fc16297d106aa31cd168778ce4b312d1a91eda65b5a87b5f"
+        },
+        {
+          "modelResourceID": "model-prototype-89f907e122ac3a8d",
+          "bytes": 334,
+          "sha256": "cb34d88dff49634e2a2146185b2aa831554f7b4ab3f124e9ef4d3d435769a8de"
+        },
+        {
+          "modelResourceID": "model-prototype-eaf9ba0f2528ee20",
+          "bytes": 334,
+          "sha256": "93947e974e559f393e94b967f2527123d73328f50f2adbe24672917263f59f52"
+        }
+      ]
+    }
+  ],
+  "coordinates": [
+    {
+      "name": "prototype-1be18f19e35a502a",
+      "sourceLocalBits": [
+        3169216103,
+        1008310682,
+        1035489792
+      ],
+      "scaleBits": [
+        1096111445,
+        1096111445,
+        1077004041
+      ],
+      "locBits": [
+        3204448256,
+        3204448256,
+        3204448256
+      ],
+      "generatedFromEvaluatedPositionBits": [
+        1040187392,
+        1059061760,
+        1061158912
+      ]
+    },
+    {
+      "name": "prototype-2c03616788bee3b5",
+      "sourceLocalBits": [
+        3253722313,
+        1102778533,
+        1037335425
+      ],
+      "scaleBits": [
+        1078256086,
+        1079681061,
+        1088614940
+      ],
+      "locBits": [
+        3266885795,
+        1117684018,
+        3160965376
+      ],
+      "generatedFromEvaluatedPositionBits": [
+        1040187392,
+        1059061760,
+        1061158912
+      ]
+    },
+    {
+      "name": "prototype-89f907e122ac3a8d",
+      "sourceLocalBits": [
+        3253946525,
+        1102821892,
+        1061213458
+      ],
+      "scaleBits": [
+        1077462975,
+        1076162467,
+        1065236545
+      ],
+      "locBits": [
+        3266304516,
+        1114596809,
+        3137484928
+      ],
+      "generatedFromEvaluatedPositionBits": [
+        1040187392,
+        1059061824,
+        1061158912
+      ]
+    },
+    {
+      "name": "prototype-eaf9ba0f2528ee20",
+      "sourceLocalBits": [
+        3253894620,
+        1102789948,
+        1064918718
+      ],
+      "scaleBits": [
+        1099538824,
+        1083891193,
+        1105939258
+      ],
+      "locBits": [
+        3288491613,
+        1122060896,
+        1105146688
+      ],
+      "generatedFromEvaluatedPositionBits": [
+        1040187392,
+        1059061760,
+        1061158912
+      ]
+    },
+    {
+      "name": "signed-zero-axis-codec",
+      "sourceLocalBits": [
+        2147483648,
+        2147483648,
+        2147483648
+      ],
+      "scaleBits": [
+        1056964608,
+        1056964608,
+        1056964608
+      ],
+      "locBits": [
+        3204448256,
+        3204448256,
+        3204448256
+      ],
+      "generatedFromEvaluatedPositionBits": [
+        1056964608,
+        1056964608,
+        1056964608
+      ]
+    }
+  ]
+}

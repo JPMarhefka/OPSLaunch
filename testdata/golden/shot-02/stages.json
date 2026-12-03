@@ -1,0 +1,1981 @@
+{
+  "adapter": {
+    "adapter_sha256": "58822128dab8c685b408160726f64335a586dcac02406985bf38026a2d14ece4",
+    "derivation": "direct public OpenFlight RollingBufferProcessor instrumentation",
+    "license": "AGPL-3.0-or-later",
+    "name": "openflight_rolling_buffer_adapter.py",
+    "source_file_sha256": {
+      "src/openflight/rolling_buffer/processor.py": "69ccf713634c67f9207c34f737b00238a492465d01851d52d2dc7445a78065f0",
+      "src/openflight/rolling_buffer/types.py": "fff7fd728a400c83d788adbebf37fed5b1024319a963c5c640718fe66971b0fa"
+    },
+    "source_paths": [
+      "src/openflight/rolling_buffer/processor.py",
+      "src/openflight/rolling_buffer/types.py"
+    ],
+    "source_sha256": "4ac07da4542c9826573d5181f1fcb46a725dc5f5e5440ae1e8156ab095b9e829",
+    "version": "openflight-rolling-buffer-adapter-v1"
+  },
+  "algorithm": {
+    "boundary": "external canonical script subprocess",
+    "runner": "reference/openflight/scripts/analysis/reprocess_sigmf_session.py",
+    "stages": [
+      "archive_input",
+      "normalized_iq",
+      "normalized_sz",
+      "canonical_reprocess_output"
+    ]
+  },
+  "archive_sha256": "9aad963526607bebf4e10c85e0810d22aeabbaea98938860e30de5115f0fb09e",
+  "generator_version": "1.1.0",
+  "input": {
+    "iq_quality": {
+      "centered_complex_rms": 2133.1383867312475,
+      "i_max": 4095,
+      "i_min": 3,
+      "i_std": 1520.1636855412428,
+      "max_consecutive_rail_samples": 69,
+      "near_lower_rail_pct": 21.05712890625,
+      "near_rail_pct": 42.3828125,
+      "near_upper_rail_pct": 21.32568359375,
+      "peak_complex_amplitude": 2929.1159018651806,
+      "q_max": 4086,
+      "q_min": 3,
+      "q_std": 1496.4563963270214,
+      "sample_count": 4096,
+      "status": "severely_clipped"
+    },
+    "sample_count": 4096,
+    "validity": {
+      "clipped": true,
+      "clipping": "severely_clipped",
+      "invalid_fields": [],
+      "missing_fields": [],
+      "preserved_without_repair": true,
+      "sample_count": 4096,
+      "status": "valid"
+    }
+  },
+  "intermediate": {
+    "capture": {
+      "sample_count": 4096,
+      "sample_time": 318.482,
+      "trigger_time": 318.508
+    },
+    "overlapping_fft": {
+      "directions": [
+        "outbound",
+        "inbound",
+        "inbound",
+        "outbound",
+        "inbound",
+        "inbound",
+        "inbound",
+        "inbound",
+        "inbound",
+        "outbound",
+        "inbound",
+        "outbound",
+        "inbound",
+        "inbound",
+        "outbound",
+        "inbound",
+        "inbound",
+        "outbound",
+        "outbound",
+        "inbound",
+        "inbound",
+        "outbound",
+        "outbound",
+        "inbound",
+        "inbound",
+        "outbound",
+        "outbound",
+        "inbound",
+        "inbound",
+        "inbound",
+        "outbound",
+        "outbound",
+        "inbound",
+        "inbound",
+        "inbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "inbound",
+        "inbound",
+        "inbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "inbound",
+        "inbound",
+        "inbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "inbound",
+        "inbound",
+        "inbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "inbound",
+        "inbound",
+        "inbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "inbound",
+        "inbound",
+        "inbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "inbound",
+        "inbound",
+        "inbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "inbound",
+        "inbound",
+        "inbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "inbound",
+        "inbound",
+        "inbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "inbound",
+        "inbound",
+        "outbound",
+        "outbound",
+        "inbound",
+        "inbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "inbound",
+        "inbound",
+        "outbound",
+        "outbound",
+        "inbound",
+        "inbound",
+        "outbound",
+        "outbound",
+        "inbound",
+        "inbound",
+        "outbound",
+        "outbound",
+        "inbound",
+        "inbound",
+        "outbound",
+        "outbound",
+        "inbound",
+        "inbound",
+        "outbound",
+        "outbound",
+        "inbound",
+        "outbound",
+        "outbound",
+        "inbound",
+        "outbound",
+        "outbound",
+        "inbound",
+        "outbound",
+        "inbound",
+        "outbound",
+        "inbound",
+        "outbound",
+        "inbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "inbound",
+        "outbound",
+        "outbound"
+      ],
+      "magnitudes": [
+        9.057280733058748,
+        18.421074984994007,
+        4.004132204737768,
+        4.41335767451251,
+        11.59179855387282,
+        4.080800341033066,
+        3.2958688986914613,
+        6.80155007935146,
+        10.641619812098236,
+        5.677351434953151,
+        15.346023762108535,
+        9.349962927580538,
+        18.917953136266043,
+        4.0233061325918555,
+        11.234749402085386,
+        20.60889370802138,
+        5.877993391155585,
+        12.561919943154464,
+        3.7379091678013547,
+        21.73760542401884,
+        7.239412794590848,
+        13.970842025651887,
+        5.192584846177251,
+        22.87136629154522,
+        8.71626131262271,
+        14.814064291801657,
+        6.186366838772191,
+        23.44162338406645,
+        9.599814301373874,
+        3.809734094227273,
+        15.41991202135256,
+        6.9565363924146775,
+        23.93590557191172,
+        10.339988910935821,
+        4.550827266486629,
+        15.758556843364103,
+        7.356507683110194,
+        3.1891983574026086,
+        24.174483554028477,
+        10.694619784392666,
+        4.982604320051463,
+        16.07267175110745,
+        7.749814317417787,
+        3.5605442724487517,
+        24.41957995529898,
+        11.046131733159761,
+        5.369763300007075,
+        16.19434483976419,
+        7.880232497081204,
+        3.7373484835724535,
+        24.508770193568022,
+        11.130232639783559,
+        5.513020479289629,
+        16.108064466058543,
+        7.8064684949894065,
+        3.6546381233167478,
+        24.471147067365933,
+        11.089322759076481,
+        5.422656541205451,
+        16.026886639527042,
+        7.637086035715428,
+        3.4650614891435136,
+        24.4547978487396,
+        10.92135261580985,
+        5.224550955542129,
+        16.20287432601588,
+        7.865677613038578,
+        3.6571080622009986,
+        24.67456458860923,
+        11.143348805945323,
+        5.425705274145949,
+        16.282808765334796,
+        7.996717914251767,
+        3.806313616227442,
+        24.861121678014527,
+        11.278841047517018,
+        5.560769787241701,
+        16.218510670631414,
+        7.928327896188759,
+        3.712398731464381,
+        24.929805157473826,
+        11.27502492737581,
+        5.497041684161074,
+        15.800212437360736,
+        7.384423864401769,
+        3.163963140778706,
+        10.853991132485964,
+        4.96767790560732,
+        15.652681504952012,
+        7.196926629463832,
+        10.715318706477758,
+        4.776673168898588,
+        15.698071827230603,
+        7.240017463897542,
+        3.0089580080991305,
+        10.715681544049497,
+        4.806679049966279,
+        15.645232879298456,
+        7.058196592081971,
+        10.48389326085283,
+        4.601735291777115,
+        14.89488977999068,
+        6.115065090483892,
+        9.527973587757392,
+        3.704093747829764,
+        14.226959709364792,
+        5.52576002742569,
+        8.927757222596224,
+        3.099402439839057,
+        14.0397926072601,
+        5.455183980168602,
+        8.895279491011319,
+        3.0920064503386144,
+        13.52579766362412,
+        5.034680996418176,
+        8.494704322311742,
+        12.699739157797652,
+        3.9932986924263814,
+        7.4916294294762835,
+        12.36923319387692,
+        3.513386766546003,
+        7.0106706320272005,
+        12.108084845221773,
+        6.449199190751966,
+        11.47470508395524,
+        5.892561887318136,
+        10.367740785262365,
+        4.5083342444362335,
+        8.242469650475208,
+        7.185752356879879,
+        6.56153608069581,
+        5.654808653843728,
+        3.110549816786281,
+        3.289779825884594,
+        3.164221230806539
+      ],
+      "reading_count": 135,
+      "readings": [
+        {
+          "direction": "outbound",
+          "magnitude": 9.057280733058748,
+          "speed_mph": 23.62352817773438,
+          "timestamp_ms": 0.0
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 18.421074984994007,
+          "speed_mph": 17.00486726586914,
+          "timestamp_ms": 0.0
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 4.004132204737768,
+          "speed_mph": 30.038537984619143,
+          "timestamp_ms": 0.0
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 4.41335767451251,
+          "speed_mph": 22.299795995361333,
+          "timestamp_ms": 1.0666666666666667
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 11.59179855387282,
+          "speed_mph": 17.41216947583008,
+          "timestamp_ms": 1.0666666666666667
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 4.080800341033066,
+          "speed_mph": 22.5034471003418,
+          "timestamp_ms": 2.1333333333333333
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 3.2958688986914613,
+          "speed_mph": 21.07788936547852,
+          "timestamp_ms": 6.4
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 6.80155007935146,
+          "speed_mph": 16.190262845947267,
+          "timestamp_ms": 7.466666666666667
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 10.641619812098236,
+          "speed_mph": 17.41216947583008,
+          "timestamp_ms": 8.533333333333333
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 5.677351434953151,
+          "speed_mph": 24.030830387695314,
+          "timestamp_ms": 9.6
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 15.346023762108535,
+          "speed_mph": 17.20851837084961,
+          "timestamp_ms": 9.6
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 9.349962927580538,
+          "speed_mph": 23.114400415283207,
+          "timestamp_ms": 10.666666666666666
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 18.917953136266043,
+          "speed_mph": 16.49573950341797,
+          "timestamp_ms": 10.666666666666666
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 4.0233061325918555,
+          "speed_mph": 29.42758466967774,
+          "timestamp_ms": 10.666666666666666
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 11.234749402085386,
+          "speed_mph": 23.62352817773438,
+          "timestamp_ms": 11.733333333333334
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 20.60889370802138,
+          "speed_mph": 16.903041713378908,
+          "timestamp_ms": 11.733333333333334
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 5.877993391155585,
+          "speed_mph": 30.547665747070315,
+          "timestamp_ms": 11.733333333333334
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 12.561919943154464,
+          "speed_mph": 23.521702625244142,
+          "timestamp_ms": 12.8
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 3.7379091678013547,
+          "speed_mph": 36.86085000146484,
+          "timestamp_ms": 12.8
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 21.73760542401884,
+          "speed_mph": 16.80121616088867,
+          "timestamp_ms": 12.8
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 7.239412794590848,
+          "speed_mph": 30.344014642089846,
+          "timestamp_ms": 12.8
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 13.970842025651887,
+          "speed_mph": 23.21622596777344,
+          "timestamp_ms": 13.866666666666665
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 5.192584846177251,
+          "speed_mph": 36.55537334399415,
+          "timestamp_ms": 13.866666666666665
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 22.87136629154522,
+          "speed_mph": 16.597565055908202,
+          "timestamp_ms": 13.866666666666665
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 8.71626131262271,
+          "speed_mph": 29.93671243212891,
+          "timestamp_ms": 13.866666666666665
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 14.814064291801657,
+          "speed_mph": 22.5034471003418,
+          "timestamp_ms": 14.933333333333334
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 6.186366838772191,
+          "speed_mph": 35.435292266601564,
+          "timestamp_ms": 14.933333333333334
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 23.44162338406645,
+          "speed_mph": 16.190262845947267,
+          "timestamp_ms": 14.933333333333334
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 9.599814301373874,
+          "speed_mph": 29.0202824597168,
+          "timestamp_ms": 14.933333333333334
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 3.809734094227273,
+          "speed_mph": 41.64665096850587,
+          "timestamp_ms": 14.933333333333334
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 15.41991202135256,
+          "speed_mph": 22.808923757812504,
+          "timestamp_ms": 16.0
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 6.9565363924146775,
+          "speed_mph": 35.94442002905274,
+          "timestamp_ms": 16.0
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 23.93590557191172,
+          "speed_mph": 16.393913950927736,
+          "timestamp_ms": 16.0
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 10.339988910935821,
+          "speed_mph": 29.42758466967774,
+          "timestamp_ms": 16.0
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 4.550827266486629,
+          "speed_mph": 42.46125538842774,
+          "timestamp_ms": 16.0
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 15.758556843364103,
+          "speed_mph": 22.5034471003418,
+          "timestamp_ms": 17.066666666666666
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 7.356507683110194,
+          "speed_mph": 35.5371178190918,
+          "timestamp_ms": 17.066666666666666
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 3.1891983574026086,
+          "speed_mph": 48.367137432861334,
+          "timestamp_ms": 17.066666666666666
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 24.174483554028477,
+          "speed_mph": 16.190262845947267,
+          "timestamp_ms": 17.066666666666666
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 10.694619784392666,
+          "speed_mph": 29.122108012207033,
+          "timestamp_ms": 17.066666666666666
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 4.982604320051463,
+          "speed_mph": 41.85030207348633,
+          "timestamp_ms": 17.066666666666666
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 16.07267175110745,
+          "speed_mph": 22.5034471003418,
+          "timestamp_ms": 18.133333333333333
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 7.749814317417787,
+          "speed_mph": 35.435292266601564,
+          "timestamp_ms": 18.133333333333333
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 3.5605442724487517,
+          "speed_mph": 48.2653118803711,
+          "timestamp_ms": 18.133333333333333
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 24.41957995529898,
+          "speed_mph": 16.08843729345703,
+          "timestamp_ms": 18.133333333333333
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 11.046131733159761,
+          "speed_mph": 29.0202824597168,
+          "timestamp_ms": 18.133333333333333
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 5.369763300007075,
+          "speed_mph": 41.85030207348633,
+          "timestamp_ms": 18.133333333333333
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 16.19434483976419,
+          "speed_mph": 22.197970442871096,
+          "timestamp_ms": 19.2
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 7.880232497081204,
+          "speed_mph": 34.82433895166016,
+          "timestamp_ms": 19.2
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 3.7373484835724535,
+          "speed_mph": 47.45070746044922,
+          "timestamp_ms": 19.2
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 24.508770193568022,
+          "speed_mph": 15.884786188476564,
+          "timestamp_ms": 19.2
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 11.130232639783559,
+          "speed_mph": 28.61298024975586,
+          "timestamp_ms": 19.2
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 5.513020479289629,
+          "speed_mph": 41.137523206054695,
+          "timestamp_ms": 19.2
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 16.108064466058543,
+          "speed_mph": 22.5034471003418,
+          "timestamp_ms": 20.266666666666666
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 7.8064684949894065,
+          "speed_mph": 35.435292266601564,
+          "timestamp_ms": 20.266666666666666
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 3.6546381233167478,
+          "speed_mph": 48.2653118803711,
+          "timestamp_ms": 20.266666666666666
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 24.471147067365933,
+          "speed_mph": 16.08843729345703,
+          "timestamp_ms": 20.266666666666666
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 11.089322759076481,
+          "speed_mph": 29.0202824597168,
+          "timestamp_ms": 20.266666666666666
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 5.422656541205451,
+          "speed_mph": 41.85030207348633,
+          "timestamp_ms": 20.266666666666666
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 16.026886639527042,
+          "speed_mph": 22.096144890380863,
+          "timestamp_ms": 21.333333333333332
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 7.637086035715428,
+          "speed_mph": 34.82433895166016,
+          "timestamp_ms": 21.333333333333332
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 3.4650614891435136,
+          "speed_mph": 47.45070746044922,
+          "timestamp_ms": 21.333333333333332
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 24.4547978487396,
+          "speed_mph": 15.78296063598633,
+          "timestamp_ms": 21.333333333333332
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 10.92135261580985,
+          "speed_mph": 28.511154697265628,
+          "timestamp_ms": 21.333333333333332
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 5.224550955542129,
+          "speed_mph": 41.137523206054695,
+          "timestamp_ms": 21.333333333333332
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 16.20287432601588,
+          "speed_mph": 21.994319337890627,
+          "timestamp_ms": 22.4
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 7.865677613038578,
+          "speed_mph": 34.72251339916992,
+          "timestamp_ms": 22.4
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 3.6571080622009986,
+          "speed_mph": 47.24705635546876,
+          "timestamp_ms": 22.4
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 24.67456458860923,
+          "speed_mph": 15.681135083496095,
+          "timestamp_ms": 22.4
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 11.143348805945323,
+          "speed_mph": 28.409329144775395,
+          "timestamp_ms": 22.4
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 5.425705274145949,
+          "speed_mph": 41.03569765356446,
+          "timestamp_ms": 22.4
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 16.282808765334796,
+          "speed_mph": 21.79066823291016,
+          "timestamp_ms": 23.46666666666667
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 7.996717914251767,
+          "speed_mph": 34.41703674169922,
+          "timestamp_ms": 23.46666666666667
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 3.806313616227442,
+          "speed_mph": 46.83975414550782,
+          "timestamp_ms": 23.46666666666667
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 24.861121678014527,
+          "speed_mph": 15.477483978515627,
+          "timestamp_ms": 23.46666666666667
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 11.278841047517018,
+          "speed_mph": 28.10385248730469,
+          "timestamp_ms": 23.46666666666667
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 5.560769787241701,
+          "speed_mph": 40.62839544360352,
+          "timestamp_ms": 23.46666666666667
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 16.218510670631414,
+          "speed_mph": 21.79066823291016,
+          "timestamp_ms": 24.533333333333335
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 7.928327896188759,
+          "speed_mph": 34.31521118920899,
+          "timestamp_ms": 24.533333333333335
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 3.712398731464381,
+          "speed_mph": 46.737928593017585,
+          "timestamp_ms": 24.533333333333335
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 24.929805157473826,
+          "speed_mph": 15.477483978515627,
+          "timestamp_ms": 24.533333333333335
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 11.27502492737581,
+          "speed_mph": 28.002026934814456,
+          "timestamp_ms": 24.533333333333335
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 5.497041684161074,
+          "speed_mph": 40.52656989111329,
+          "timestamp_ms": 24.533333333333335
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 15.800212437360736,
+          "speed_mph": 21.38336602294922,
+          "timestamp_ms": 25.6
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 7.384423864401769,
+          "speed_mph": 33.704257874267576,
+          "timestamp_ms": 25.6
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 3.163963140778706,
+          "speed_mph": 46.12697527807618,
+          "timestamp_ms": 25.6
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 10.853991132485964,
+          "speed_mph": 27.594724724853517,
+          "timestamp_ms": 25.6
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 4.96767790560732,
+          "speed_mph": 39.91561657617187,
+          "timestamp_ms": 25.6
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 15.652681504952012,
+          "speed_mph": 21.28154047045899,
+          "timestamp_ms": 26.666666666666668
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 7.196926629463832,
+          "speed_mph": 33.60243232177734,
+          "timestamp_ms": 26.666666666666668
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 10.715318706477758,
+          "speed_mph": 27.492899172363284,
+          "timestamp_ms": 26.666666666666668
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 4.776673168898588,
+          "speed_mph": 39.813791023681645,
+          "timestamp_ms": 26.666666666666668
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 15.698071827230603,
+          "speed_mph": 21.38336602294922,
+          "timestamp_ms": 27.73333333333333
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 7.240017463897542,
+          "speed_mph": 33.704257874267576,
+          "timestamp_ms": 27.73333333333333
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 3.0089580080991305,
+          "speed_mph": 45.92332417309571,
+          "timestamp_ms": 27.73333333333333
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 10.715681544049497,
+          "speed_mph": 27.492899172363284,
+          "timestamp_ms": 27.73333333333333
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 4.806679049966279,
+          "speed_mph": 39.813791023681645,
+          "timestamp_ms": 27.73333333333333
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 15.645232879298456,
+          "speed_mph": 21.07788936547852,
+          "timestamp_ms": 28.8
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 7.058196592081971,
+          "speed_mph": 33.09330455932617,
+          "timestamp_ms": 28.8
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 10.48389326085283,
+          "speed_mph": 27.085596962402345,
+          "timestamp_ms": 28.8
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 4.601735291777115,
+          "speed_mph": 39.10101215625001,
+          "timestamp_ms": 28.8
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 14.89488977999068,
+          "speed_mph": 20.976063812988283,
+          "timestamp_ms": 29.866666666666667
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 6.115065090483892,
+          "speed_mph": 32.889653454345705,
+          "timestamp_ms": 29.866666666666667
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 9.527973587757392,
+          "speed_mph": 26.88194585742188,
+          "timestamp_ms": 29.866666666666667
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 3.704093747829764,
+          "speed_mph": 38.795535498779294,
+          "timestamp_ms": 29.866666666666667
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 14.226959709364792,
+          "speed_mph": 20.67058715551758,
+          "timestamp_ms": 30.933333333333334
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 5.52576002742569,
+          "speed_mph": 32.2787001394043,
+          "timestamp_ms": 30.933333333333334
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 8.927757222596224,
+          "speed_mph": 26.47464364746094,
+          "timestamp_ms": 30.933333333333334
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 3.099402439839057,
+          "speed_mph": 38.28640773632812,
+          "timestamp_ms": 30.933333333333334
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 14.0397926072601,
+          "speed_mph": 21.38336602294922,
+          "timestamp_ms": 32.0
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 5.455183980168602,
+          "speed_mph": 33.50060676928711,
+          "timestamp_ms": 32.0
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 8.895279491011319,
+          "speed_mph": 27.39107361987305,
+          "timestamp_ms": 32.0
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 3.0920064503386144,
+          "speed_mph": 39.71196547119141,
+          "timestamp_ms": 32.0
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 13.52579766362412,
+          "speed_mph": 20.466936050537107,
+          "timestamp_ms": 33.06666666666667
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 5.034680996418176,
+          "speed_mph": 32.2787001394043,
+          "timestamp_ms": 33.06666666666667
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 8.494704322311742,
+          "speed_mph": 26.47464364746094,
+          "timestamp_ms": 33.06666666666667
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 12.699739157797652,
+          "speed_mph": 20.365110498046878,
+          "timestamp_ms": 34.13333333333333
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 3.9932986924263814,
+          "speed_mph": 32.07504903442383,
+          "timestamp_ms": 34.13333333333333
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 7.4916294294762835,
+          "speed_mph": 26.27099254248047,
+          "timestamp_ms": 34.13333333333333
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 12.36923319387692,
+          "speed_mph": 20.059633840576176,
+          "timestamp_ms": 35.2
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 3.513386766546003,
+          "speed_mph": 31.260444614501957,
+          "timestamp_ms": 35.2
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 7.0106706320272005,
+          "speed_mph": 25.55821367504883,
+          "timestamp_ms": 35.2
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 12.108084845221773,
+          "speed_mph": 20.67058715551758,
+          "timestamp_ms": 36.266666666666666
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 6.449199190751966,
+          "speed_mph": 26.47464364746094,
+          "timestamp_ms": 36.266666666666666
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 11.47470508395524,
+          "speed_mph": 20.059633840576176,
+          "timestamp_ms": 37.333333333333336
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 5.892561887318136,
+          "speed_mph": 25.96551588500977,
+          "timestamp_ms": 37.333333333333336
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 10.367740785262365,
+          "speed_mph": 19.346854973144534,
+          "timestamp_ms": 38.4
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 4.5083342444362335,
+          "speed_mph": 25.049085912597658,
+          "timestamp_ms": 38.4
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 8.242469650475208,
+          "speed_mph": 19.957808288085936,
+          "timestamp_ms": 39.46666666666666
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 7.185752356879879,
+          "speed_mph": 20.568761603027347,
+          "timestamp_ms": 40.53333333333333
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 6.56153608069581,
+          "speed_mph": 20.67058715551758,
+          "timestamp_ms": 41.6
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 5.654808653843728,
+          "speed_mph": 16.903041713378908,
+          "timestamp_ms": 42.666666666666664
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 3.110549816786281,
+          "speed_mph": 21.688842680419924,
+          "timestamp_ms": 60.8
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 3.289779825884594,
+          "speed_mph": 16.80121616088867,
+          "timestamp_ms": 67.2
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 3.164221230806539,
+          "speed_mph": 16.49573950341797,
+          "timestamp_ms": 68.26666666666667
+        }
+      ],
+      "sample_rate_hz": 937.5,
+      "speeds_mph": [
+        23.62352817773438,
+        17.00486726586914,
+        30.038537984619143,
+        22.299795995361333,
+        17.41216947583008,
+        22.5034471003418,
+        21.07788936547852,
+        16.190262845947267,
+        17.41216947583008,
+        24.030830387695314,
+        17.20851837084961,
+        23.114400415283207,
+        16.49573950341797,
+        29.42758466967774,
+        23.62352817773438,
+        16.903041713378908,
+        30.547665747070315,
+        23.521702625244142,
+        36.86085000146484,
+        16.80121616088867,
+        30.344014642089846,
+        23.21622596777344,
+        36.55537334399415,
+        16.597565055908202,
+        29.93671243212891,
+        22.5034471003418,
+        35.435292266601564,
+        16.190262845947267,
+        29.0202824597168,
+        41.64665096850587,
+        22.808923757812504,
+        35.94442002905274,
+        16.393913950927736,
+        29.42758466967774,
+        42.46125538842774,
+        22.5034471003418,
+        35.5371178190918,
+        48.367137432861334,
+        16.190262845947267,
+        29.122108012207033,
+        41.85030207348633,
+        22.5034471003418,
+        35.435292266601564,
+        48.2653118803711,
+        16.08843729345703,
+        29.0202824597168,
+        41.85030207348633,
+        22.197970442871096,
+        34.82433895166016,
+        47.45070746044922,
+        15.884786188476564,
+        28.61298024975586,
+        41.137523206054695,
+        22.5034471003418,
+        35.435292266601564,
+        48.2653118803711,
+        16.08843729345703,
+        29.0202824597168,
+        41.85030207348633,
+        22.096144890380863,
+        34.82433895166016,
+        47.45070746044922,
+        15.78296063598633,
+        28.511154697265628,
+        41.137523206054695,
+        21.994319337890627,
+        34.72251339916992,
+        47.24705635546876,
+        15.681135083496095,
+        28.409329144775395,
+        41.03569765356446,
+        21.79066823291016,
+        34.41703674169922,
+        46.83975414550782,
+        15.477483978515627,
+        28.10385248730469,
+        40.62839544360352,
+        21.79066823291016,
+        34.31521118920899,
+        46.737928593017585,
+        15.477483978515627,
+        28.002026934814456,
+        40.52656989111329,
+        21.38336602294922,
+        33.704257874267576,
+        46.12697527807618,
+        27.594724724853517,
+        39.91561657617187,
+        21.28154047045899,
+        33.60243232177734,
+        27.492899172363284,
+        39.813791023681645,
+        21.38336602294922,
+        33.704257874267576,
+        45.92332417309571,
+        27.492899172363284,
+        39.813791023681645,
+        21.07788936547852,
+        33.09330455932617,
+        27.085596962402345,
+        39.10101215625001,
+        20.976063812988283,
+        32.889653454345705,
+        26.88194585742188,
+        38.795535498779294,
+        20.67058715551758,
+        32.2787001394043,
+        26.47464364746094,
+        38.28640773632812,
+        21.38336602294922,
+        33.50060676928711,
+        27.39107361987305,
+        39.71196547119141,
+        20.466936050537107,
+        32.2787001394043,
+        26.47464364746094,
+        20.365110498046878,
+        32.07504903442383,
+        26.27099254248047,
+        20.059633840576176,
+        31.260444614501957,
+        25.55821367504883,
+        20.67058715551758,
+        26.47464364746094,
+        20.059633840576176,
+        25.96551588500977,
+        19.346854973144534,
+        25.049085912597658,
+        19.957808288085936,
+        20.568761603027347,
+        20.67058715551758,
+        16.903041713378908,
+        21.688842680419924,
+        16.80121616088867,
+        16.49573950341797
+      ],
+      "timestamps_ms": [
+        0.0,
+        0.0,
+        0.0,
+        1.0666666666666667,
+        1.0666666666666667,
+        2.1333333333333333,
+        6.4,
+        7.466666666666667,
+        8.533333333333333,
+        9.6,
+        9.6,
+        10.666666666666666,
+        10.666666666666666,
+        10.666666666666666,
+        11.733333333333334,
+        11.733333333333334,
+        11.733333333333334,
+        12.8,
+        12.8,
+        12.8,
+        12.8,
+        13.866666666666665,
+        13.866666666666665,
+        13.866666666666665,
+        13.866666666666665,
+        14.933333333333334,
+        14.933333333333334,
+        14.933333333333334,
+        14.933333333333334,
+        14.933333333333334,
+        16.0,
+        16.0,
+        16.0,
+        16.0,
+        16.0,
+        17.066666666666666,
+        17.066666666666666,
+        17.066666666666666,
+        17.066666666666666,
+        17.066666666666666,
+        17.066666666666666,
+        18.133333333333333,
+        18.133333333333333,
+        18.133333333333333,
+        18.133333333333333,
+        18.133333333333333,
+        18.133333333333333,
+        19.2,
+        19.2,
+        19.2,
+        19.2,
+        19.2,
+        19.2,
+        20.266666666666666,
+        20.266666666666666,
+        20.266666666666666,
+        20.266666666666666,
+        20.266666666666666,
+        20.266666666666666,
+        21.333333333333332,
+        21.333333333333332,
+        21.333333333333332,
+        21.333333333333332,
+        21.333333333333332,
+        21.333333333333332,
+        22.4,
+        22.4,
+        22.4,
+        22.4,
+        22.4,
+        22.4,
+        23.46666666666667,
+        23.46666666666667,
+        23.46666666666667,
+        23.46666666666667,
+        23.46666666666667,
+        23.46666666666667,
+        24.533333333333335,
+        24.533333333333335,
+        24.533333333333335,
+        24.533333333333335,
+        24.533333333333335,
+        24.533333333333335,
+        25.6,
+        25.6,
+        25.6,
+        25.6,
+        25.6,
+        26.666666666666668,
+        26.666666666666668,
+        26.666666666666668,
+        26.666666666666668,
+        27.73333333333333,
+        27.73333333333333,
+        27.73333333333333,
+        27.73333333333333,
+        27.73333333333333,
+        28.8,
+        28.8,
+        28.8,
+        28.8,
+        29.866666666666667,
+        29.866666666666667,
+        29.866666666666667,
+        29.866666666666667,
+        30.933333333333334,
+        30.933333333333334,
+        30.933333333333334,
+        30.933333333333334,
+        32.0,
+        32.0,
+        32.0,
+        32.0,
+        33.06666666666667,
+        33.06666666666667,
+        33.06666666666667,
+        34.13333333333333,
+        34.13333333333333,
+        34.13333333333333,
+        35.2,
+        35.2,
+        35.2,
+        36.266666666666666,
+        36.266666666666666,
+        37.333333333333336,
+        37.333333333333336,
+        38.4,
+        38.4,
+        39.46666666666666,
+        40.53333333333333,
+        41.6,
+        42.666666666666664,
+        60.8,
+        67.2,
+        68.26666666666667
+      ]
+    },
+    "processed_capture": {
+      "ball_speed_mph": 23.62352817773438,
+      "ball_timestamp_ms": 23.46666666666667,
+      "club_speed_mph": null,
+      "club_timestamp_ms": null,
+      "impact": {
+        "first_ball_center_ms": 2.1333333333333333,
+        "first_ball_speed_mph": 23.62352817773438,
+        "first_ball_timestamp_ms": 0.0,
+        "last_club_center_ms": null,
+        "last_club_speed_mph": null,
+        "last_club_timestamp_ms": null,
+        "reason": "no_club_transition_candidate",
+        "source": "sound_trigger",
+        "speed_delta_mph": null,
+        "timestamp_ms": 25.999999999953616,
+        "transition_gap_ms": null
+      },
+      "overlapping_reading_count": 135,
+      "smash_factor": null,
+      "spin": {
+        "at_lower_rail": 0.0,
+        "at_upper_rail": 1.0,
+        "candidates": [
+          {
+            "at_lower_rail": false,
+            "at_upper_rail": true,
+            "expected_spin_error_pct": null,
+            "freq_hz": 183.105,
+            "rank": 1,
+            "relative_magnitude": 1.0,
+            "rpm": 10986,
+            "selected": true,
+            "snr": 1.63
+          }
+        ],
+        "confidence": 0.24621678979387251,
+        "method": "multitaper_ungated",
+        "modulation_depth": 1.9753155335934576,
+        "multipath_fade_hz": 89.890625,
+        "peak_freq_hz": 183.10546875,
+        "phase_agreement_pct": null,
+        "phase_confirmed": 0.0,
+        "phase_method": null,
+        "phase_rpm": null,
+        "phase_snr": null,
+        "quality": "experimental",
+        "rejection_reason": null,
+        "seam_cycles": 3.16162109375,
+        "snr": 1.6332069118821495,
+        "spin_rpm": 10986.328125
+      },
+      "standard_reading_count": 36,
+      "status": "processed"
+    },
+    "standard_fft": {
+      "directions": [
+        "outbound",
+        "inbound",
+        "inbound",
+        "inbound",
+        "outbound",
+        "outbound",
+        "inbound",
+        "inbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "inbound",
+        "inbound",
+        "inbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "inbound",
+        "inbound",
+        "inbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "inbound",
+        "inbound",
+        "outbound",
+        "outbound",
+        "inbound",
+        "inbound",
+        "outbound",
+        "outbound",
+        "inbound",
+        "outbound",
+        "inbound",
+        "outbound",
+        "outbound"
+      ],
+      "magnitudes": [
+        9.057280733058748,
+        18.421074984994007,
+        4.004132204737768,
+        10.641619812098236,
+        12.561919943154464,
+        3.7379091678013547,
+        21.73760542401884,
+        7.239412794590848,
+        15.758556843364103,
+        7.356507683110194,
+        3.1891983574026086,
+        24.174483554028477,
+        10.694619784392666,
+        4.982604320051463,
+        16.026886639527042,
+        7.637086035715428,
+        3.4650614891435136,
+        24.4547978487396,
+        10.92135261580985,
+        5.224550955542129,
+        15.800212437360736,
+        7.384423864401769,
+        3.163963140778706,
+        10.853991132485964,
+        4.96767790560732,
+        14.89488977999068,
+        6.115065090483892,
+        9.527973587757392,
+        3.704093747829764,
+        12.699739157797652,
+        3.9932986924263814,
+        7.4916294294762835,
+        10.367740785262365,
+        4.5083342444362335,
+        5.654808653843728,
+        3.164221230806539
+      ],
+      "reading_count": 36,
+      "readings": [
+        {
+          "direction": "outbound",
+          "magnitude": 9.057280733058748,
+          "speed_mph": 23.62352817773438,
+          "timestamp_ms": 0.0
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 18.421074984994007,
+          "speed_mph": 17.00486726586914,
+          "timestamp_ms": 0.0
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 4.004132204737768,
+          "speed_mph": 30.038537984619143,
+          "timestamp_ms": 0.0
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 10.641619812098236,
+          "speed_mph": 17.41216947583008,
+          "timestamp_ms": 8.533333333333333
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 12.561919943154464,
+          "speed_mph": 23.521702625244142,
+          "timestamp_ms": 12.8
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 3.7379091678013547,
+          "speed_mph": 36.86085000146484,
+          "timestamp_ms": 12.8
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 21.73760542401884,
+          "speed_mph": 16.80121616088867,
+          "timestamp_ms": 12.8
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 7.239412794590848,
+          "speed_mph": 30.344014642089846,
+          "timestamp_ms": 12.8
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 15.758556843364103,
+          "speed_mph": 22.5034471003418,
+          "timestamp_ms": 17.066666666666666
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 7.356507683110194,
+          "speed_mph": 35.5371178190918,
+          "timestamp_ms": 17.066666666666666
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 3.1891983574026086,
+          "speed_mph": 48.367137432861334,
+          "timestamp_ms": 17.066666666666666
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 24.174483554028477,
+          "speed_mph": 16.190262845947267,
+          "timestamp_ms": 17.066666666666666
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 10.694619784392666,
+          "speed_mph": 29.122108012207033,
+          "timestamp_ms": 17.066666666666666
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 4.982604320051463,
+          "speed_mph": 41.85030207348633,
+          "timestamp_ms": 17.066666666666666
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 16.026886639527042,
+          "speed_mph": 22.096144890380863,
+          "timestamp_ms": 21.333333333333332
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 7.637086035715428,
+          "speed_mph": 34.82433895166016,
+          "timestamp_ms": 21.333333333333332
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 3.4650614891435136,
+          "speed_mph": 47.45070746044922,
+          "timestamp_ms": 21.333333333333332
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 24.4547978487396,
+          "speed_mph": 15.78296063598633,
+          "timestamp_ms": 21.333333333333332
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 10.92135261580985,
+          "speed_mph": 28.511154697265628,
+          "timestamp_ms": 21.333333333333332
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 5.224550955542129,
+          "speed_mph": 41.137523206054695,
+          "timestamp_ms": 21.333333333333332
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 15.800212437360736,
+          "speed_mph": 21.38336602294922,
+          "timestamp_ms": 25.6
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 7.384423864401769,
+          "speed_mph": 33.704257874267576,
+          "timestamp_ms": 25.6
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 3.163963140778706,
+          "speed_mph": 46.12697527807618,
+          "timestamp_ms": 25.6
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 10.853991132485964,
+          "speed_mph": 27.594724724853517,
+          "timestamp_ms": 25.6
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 4.96767790560732,
+          "speed_mph": 39.91561657617187,
+          "timestamp_ms": 25.6
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 14.89488977999068,
+          "speed_mph": 20.976063812988283,
+          "timestamp_ms": 29.866666666666667
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 6.115065090483892,
+          "speed_mph": 32.889653454345705,
+          "timestamp_ms": 29.866666666666667
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 9.527973587757392,
+          "speed_mph": 26.88194585742188,
+          "timestamp_ms": 29.866666666666667
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 3.704093747829764,
+          "speed_mph": 38.795535498779294,
+          "timestamp_ms": 29.866666666666667
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 12.699739157797652,
+          "speed_mph": 20.365110498046878,
+          "timestamp_ms": 34.13333333333333
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 3.9932986924263814,
+          "speed_mph": 32.07504903442383,
+          "timestamp_ms": 34.13333333333333
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 7.4916294294762835,
+          "speed_mph": 26.27099254248047,
+          "timestamp_ms": 34.13333333333333
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 10.367740785262365,
+          "speed_mph": 19.346854973144534,
+          "timestamp_ms": 38.4
+        },
+        {
+          "direction": "inbound",
+          "magnitude": 4.5083342444362335,
+          "speed_mph": 25.049085912597658,
+          "timestamp_ms": 38.4
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 5.654808653843728,
+          "speed_mph": 16.903041713378908,
+          "timestamp_ms": 42.666666666666664
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 3.164221230806539,
+          "speed_mph": 16.49573950341797,
+          "timestamp_ms": 68.26666666666667
+        }
+      ],
+      "sample_rate_hz": 234.375,
+      "speeds_mph": [
+        23.62352817773438,
+        17.00486726586914,
+        30.038537984619143,
+        17.41216947583008,
+        23.521702625244142,
+        36.86085000146484,
+        16.80121616088867,
+        30.344014642089846,
+        22.5034471003418,
+        35.5371178190918,
+        48.367137432861334,
+        16.190262845947267,
+        29.122108012207033,
+        41.85030207348633,
+        22.096144890380863,
+        34.82433895166016,
+        47.45070746044922,
+        15.78296063598633,
+        28.511154697265628,
+        41.137523206054695,
+        21.38336602294922,
+        33.704257874267576,
+        46.12697527807618,
+        27.594724724853517,
+        39.91561657617187,
+        20.976063812988283,
+        32.889653454345705,
+        26.88194585742188,
+        38.795535498779294,
+        20.365110498046878,
+        32.07504903442383,
+        26.27099254248047,
+        19.346854973144534,
+        25.049085912597658,
+        16.903041713378908,
+        16.49573950341797
+      ],
+      "timestamps_ms": [
+        0.0,
+        0.0,
+        0.0,
+        8.533333333333333,
+        12.8,
+        12.8,
+        12.8,
+        12.8,
+        17.066666666666666,
+        17.066666666666666,
+        17.066666666666666,
+        17.066666666666666,
+        17.066666666666666,
+        17.066666666666666,
+        21.333333333333332,
+        21.333333333333332,
+        21.333333333333332,
+        21.333333333333332,
+        21.333333333333332,
+        21.333333333333332,
+        25.6,
+        25.6,
+        25.6,
+        25.6,
+        25.6,
+        29.866666666666667,
+        29.866666666666667,
+        29.866666666666667,
+        29.866666666666667,
+        34.13333333333333,
+        34.13333333333333,
+        34.13333333333333,
+        38.4,
+        38.4,
+        42.666666666666664,
+        68.26666666666667
+      ]
+    }
+  },
+  "openflight_archive_sha256": "ba2b386242f5c7787ab09301969729c3e04c764bbc5a885e54ea1802b12f9360",
+  "provenance": {
+    "adapter": {
+      "adapter_sha256": "58822128dab8c685b408160726f64335a586dcac02406985bf38026a2d14ece4",
+      "derivation": "direct public OpenFlight RollingBufferProcessor instrumentation",
+      "license": "AGPL-3.0-or-later",
+      "name": "openflight_rolling_buffer_adapter.py",
+      "source_file_sha256": {
+        "src/openflight/rolling_buffer/processor.py": "69ccf713634c67f9207c34f737b00238a492465d01851d52d2dc7445a78065f0",
+        "src/openflight/rolling_buffer/types.py": "fff7fd728a400c83d788adbebf37fed5b1024319a963c5c640718fe66971b0fa"
+      },
+      "source_paths": [
+        "src/openflight/rolling_buffer/processor.py",
+        "src/openflight/rolling_buffer/types.py"
+      ],
+      "source_sha256": "4ac07da4542c9826573d5181f1fcb46a725dc5f5e5440ae1e8156ab095b9e829",
+      "version": "openflight-rolling-buffer-adapter-v1"
+    },
+    "archive": {
+      "authoritative": true,
+      "path": "docs/session-20260813T004127Z.zip",
+      "sha256": "9aad963526607bebf4e10c85e0810d22aeabbaea98938860e30de5115f0fb09e"
+    },
+    "generator": {
+      "mode": "development-only",
+      "name": "generate_golden.py",
+      "version": "1.1.0"
+    },
+    "openflight": {
+      "archive_sha256": "ba2b386242f5c7787ab09301969729c3e04c764bbc5a885e54ea1802b12f9360",
+      "bounded_source_file_sha256": {
+        "pyproject.toml": "a8978605a11b85c1e8383722bc408f071dd433f669e7492c1eceb2cc05dae8b6",
+        "scripts/analysis/reprocess_sigmf_session.py": "761e5cc06daeb5ab654308813e77cf4104492c688478ac2ee742e01fe58fabb9",
+        "src/openflight/ops243.py": "6a7fdfe5bbd53f938e1799433b933a61d944475ed0dd7ee876fe72d43070336b",
+        "src/openflight/rolling_buffer/processor.py": "69ccf713634c67f9207c34f737b00238a492465d01851d52d2dc7445a78065f0",
+        "src/openflight/rolling_buffer/types.py": "fff7fd728a400c83d788adbebf37fed5b1024319a963c5c640718fe66971b0fa",
+        "src/openflight/sigmf_capture.py": "d05de7b823fc76a6eb137b7bacaa1f3b02393109c3a7421800179cb2920e97ab",
+        "tests/test_ops243.py": "733bac0c3d22726b0ee41761f75c87cb32e4e86f23d5c6859637b60be5b7bfd5",
+        "tests/test_reprocess_sigmf_session.py": "9b2593d151114007e6918dc485c5335d7bdc2b8f9495202afdef5598a227ae16",
+        "uv.lock": "6f97f7800b743071d16514c77063f1bbf685a45f436965489295b38ad3c81b38"
+      },
+      "bounded_source_files": [
+        "src/openflight/rolling_buffer/processor.py",
+        "src/openflight/rolling_buffer/types.py",
+        "src/openflight/ops243.py",
+        "src/openflight/sigmf_capture.py",
+        "scripts/analysis/reprocess_sigmf_session.py",
+        "tests/test_reprocess_sigmf_session.py",
+        "tests/test_ops243.py",
+        "pyproject.toml",
+        "uv.lock"
+      ],
+      "canonical_script": "reference/openflight/scripts/analysis/reprocess_sigmf_session.py",
+      "content_manifest_sha256": "1bd9e07f3e66ad43a53bb74f4a3f38d56a5f783f3dc4ccf93bfe89c4c8b62519",
+      "embedded_commit": "a00b8e48cb977faf05be513f76454bce67bdf28f",
+      "environment": "uv run --project reference/openflight --locked --isolated --python 3.11 python",
+      "snapshot": "dirty-supplied-snapshot",
+      "source_root": "reference/openflight",
+      "status": "dirty",
+      "status_lines": [
+        " M README.md",
+        " M docs/kiosk-configuration-commands.md",
+        " M docs/ops243-uart-migration.md",
+        " M docs/rolling_buffer_spin_detection.md",
+        " M docs/sigmf/openflight.sigmf-ext.md",
+        " M src/openflight/ops243.py",
+        " M src/openflight/rolling_buffer/__init__.py",
+        " M src/openflight/rolling_buffer/monitor.py",
+        " M src/openflight/rolling_buffer/processor.py",
+        " M src/openflight/rolling_buffer/trigger.py",
+        " M src/openflight/rolling_buffer/types.py",
+        " M src/openflight/server.py",
+        " M src/openflight/session_logger.py",
+        " M src/openflight/shot_visualization.py",
+        " M src/openflight/sigmf_capture.py",
+        " M tests/test_ops243.py",
+        " M tests/test_ops243_uart.py",
+        " M tests/test_rolling_buffer.py",
+        " M tests/test_session_logger.py",
+        " M tests/test_sigmf_capture.py"
+      ]
+    }
+  },
+  "reference": {
+    "canonical_output": {
+      "ball_speed_mph": 23.62352817773438,
+      "ball_timestamp_ms": 23.46666666666667,
+      "club_speed_mph": null,
+      "club_timestamp_ms": null,
+      "impact_source": "sound_trigger",
+      "impact_timestamp_ms": 25.999999999953616,
+      "reprocessing_status": "processed",
+      "shot_number": 2,
+      "smash_factor": null,
+      "spin_confidence": 0.24621678979387251,
+      "spin_modulation_depth": 1.9753155335934576,
+      "spin_peak_freq_hz": 183.10546875,
+      "spin_quality": "experimental",
+      "spin_rejection_reason": "unreliable",
+      "spin_rpm": 10986.328125,
+      "spin_seam_cycles": 3.16162109375,
+      "spin_snr": 1.6332069118821495
+    },
+    "status": "processed"
+  },
+  "schema_version": "ops243-reference-stages-v1",
+  "shot_id": "shot-02",
+  "sz": {
+    "header_type": "ops243_board_speed_magnitude",
+    "point_count": 166,
+    "processing_enabled": true,
+    "record_count": 109,
+    "unit": "mph"
+  },
+  "validity": {
+    "clipped": true,
+    "clipping": "severely_clipped",
+    "invalid_fields": [],
+    "missing_fields": [],
+    "preserved_without_repair": true,
+    "sample_count": 4096,
+    "status": "valid"
+  }
+}

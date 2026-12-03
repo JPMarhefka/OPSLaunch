@@ -1,0 +1,629 @@
+{
+  "schema": "Native29.SourceImageGradeCanonicalVectors.v1",
+  "purpose": "Coding vectors only. Partial owner/model examples and synthetic base/rough resource pins are deliberately NOT a producer candidate or admission fixture.",
+  "vectors": [
+    {
+      "name": "wood-generated-four-models",
+      "input": {
+        "sourceImageGrade": {
+          "schemaVersion": 1,
+          "sourceMaterialName": "Wood_BayStand",
+          "sourceBlendSHA256": "d81499809097b81f1a5435363219fb413defd136f0c68c619debbbc3f85800a4",
+          "sourceNodes": {
+            "documentSHA256": "dcc2032e76d758d69589df182e617d59f7db315c4e1fbb2ae3033180aa60f823",
+            "jsonPointer": ""
+          },
+          "colourOracleSHA256": "48b2cd268d1301f9e37b7954af3db5e5f44206346fbaaa3ebbd916939bd86e32",
+          "grade": {
+            "aoFactorBits": 1034147594,
+            "finalFactorBits": 1056293519,
+            "finalTintBits": [
+              1042536202,
+              1029785518,
+              1014350479
+            ],
+            "hsvFactorBits": 1065353216,
+            "hueBits": 1056964608,
+            "saturationBits": 1057300152,
+            "valueBits": 1061997773,
+            "warmFactorBits": 1050253722,
+            "warmTintBits": [
+              1056964608,
+              1050589266,
+              1042536202
+            ]
+          },
+          "imageCoordinates": {
+            "route": "generated",
+            "mappingType": "POINT",
+            "locationBits": [
+              0,
+              0,
+              0
+            ],
+            "rotationEulerBits": [
+              0,
+              0,
+              0
+            ],
+            "scaleBits": [
+              1078774989,
+              1067450368,
+              1065353216
+            ],
+            "projection": "FLAT",
+            "extensionMode": "REPEAT",
+            "interpolation": "Linear"
+          },
+          "normalMap": {
+            "strengthBits": 1049582633,
+            "space": "TANGENT",
+            "base": "DISPLACED",
+            "convention": "OPENGL",
+            "requestedUVMap": ""
+          },
+          "coordinateContext": {
+            "fromInstancer": false,
+            "coordinateObjectName": null,
+            "coordinateNodeMuted": false,
+            "mappingNodeMuted": false,
+            "sourceEvidence": {
+              "documentSHA256": "70b368c3f2835bd39da412bbde3324d37c5da313b385caef8ca14187c080dba4",
+              "jsonPointer": ""
+            }
+          },
+          "models": [
+            {
+              "modelResourceID": "model-prototype-1be18f19e35a502a",
+              "modelSHA256": "1b0fa2578699f0d3fe24d0e46b39d44b78e9aff15992d8fa92c66c17696357ef",
+              "normalUVName": "UVMap",
+              "normalUVIndex": 0,
+              "sourceEvidence": {
+                "documentSHA256": "7297098559e4e00662bd28330390c735451ffb4c92fbfaec37f13e52e5e93f37",
+                "jsonPointer": "/groups/0"
+              },
+              "positionAttribute": "evaluatedModelPosition",
+              "modelPositionToSourceLocal": "native29LocalQInverseV1",
+              "texspaceCenterBits": [
+                0,
+                0,
+                0
+              ],
+              "texspaceSizeBits": [
+                1025087898,
+                1025087898,
+                1043878400
+              ]
+            },
+            {
+              "modelResourceID": "model-prototype-2c03616788bee3b5",
+              "modelSHA256": "27f8344642ad263e00bf6f868b7a2c19cbdf27da6d4a55d3338d6b3d63a72644",
+              "normalUVName": "PracticeWoodMetres",
+              "normalUVIndex": 0,
+              "sourceEvidence": {
+                "documentSHA256": "7297098559e4e00662bd28330390c735451ffb4c92fbfaec37f13e52e5e93f37",
+                "jsonPointer": "/groups/4"
+              },
+              "positionAttribute": "evaluatedModelPosition",
+              "modelPositionToSourceLocal": "native29LocalQInverseV1",
+              "texspaceCenterBits": [
+                3253658402,
+                1102759348,
+                1032604154
+              ],
+              "texspaceSizeBits": [
+                1042706240,
+                1041621440,
+                1032872718
+              ]
+            },
+            {
+              "modelResourceID": "model-prototype-89f907e122ac3a8d",
+              "modelSHA256": "0844139fcbde0b2ba9bf677c7f73a12ccb6ed99ef084989e11234f698442de46",
+              "normalUVName": "PracticeWoodMetres",
+              "normalUVIndex": 0,
+              "sourceEvidence": {
+                "documentSHA256": "7297098559e4e00662bd28330390c735451ffb4c92fbfaec37f13e52e5e93f37",
+                "jsonPointer": "/groups/15"
+              },
+              "positionAttribute": "evaluatedModelPosition",
+              "modelPositionToSourceLocal": "native29LocalQInverseV1",
+              "texspaceCenterBits": [
+                3253878428,
+                1102796462,
+                1056989782
+              ],
+              "texspaceSizeBits": [
+                1043420608,
+                1044818880,
+                1057023352
+              ]
+            },
+            {
+              "modelResourceID": "model-prototype-eaf9ba0f2528ee20",
+              "modelSHA256": "53c941a0308a6ea4b675afe235e9606d44f5aa7b9af417ee3d90b4a9a8294bb4",
+              "normalUVName": "PracticeWoodMetres",
+              "normalUVIndex": 0,
+              "sourceEvidence": {
+                "documentSHA256": "7297098559e4e00662bd28330390c735451ffb4c92fbfaec37f13e52e5e93f37",
+                "jsonPointer": "/groups/27"
+              },
+              "positionAttribute": "evaluatedModelPosition",
+              "modelPositionToSourceLocal": "native29LocalQInverseV1",
+              "texspaceCenterBits": [
+                3253883192,
+                1102776406,
+                1064776112
+              ],
+              "texspaceSizeBits": [
+                1022236160,
+                1037276800,
+                1015759776
+              ]
+            }
+          ]
+        },
+        "mapResourceIDs": {
+          "baseColorResourceID": "vector-baseColorResourceID",
+          "roughnessResourceID": "vector-roughnessResourceID",
+          "normalResourceID": "vector-normalResourceID",
+          "aoColorResourceID": "vector-aoColorResourceID"
+        },
+        "resolvedResources": [
+          {
+            "id": "vector-baseColorResourceID",
+            "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "semantic": "baseColor",
+            "colorSpace": "sRGB",
+            "format": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "mipLevels": 11,
+            "channels": 4,
+            "containerExtension": "png",
+            "textureDecode": null
+          },
+          {
+            "id": "vector-roughnessResourceID",
+            "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+            "semantic": "roughness",
+            "colorSpace": "Non-Color",
+            "format": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "mipLevels": 11,
+            "channels": 4,
+            "containerExtension": "png",
+            "textureDecode": null
+          },
+          {
+            "id": "vector-normalResourceID",
+            "sha256": "2fa427b9196099c0ff72d1a1ab472e2a79ca2a76906a5c46d134f8a86e086d23",
+            "semantic": "normal",
+            "colorSpace": "Non-Color",
+            "format": "image/jpeg",
+            "width": 1024,
+            "height": 1024,
+            "mipLevels": 11,
+            "channels": 4,
+            "containerExtension": "jpg",
+            "textureDecode": {
+              "schemaVersion": 1,
+              "compression": "none",
+              "mipmaps": "allocateAndGenerateAll"
+            }
+          },
+          {
+            "id": "vector-aoColorResourceID",
+            "sha256": "cda4ae1766f4a6c32188a0494556146c6793ffe2cb984c7f4558a9d1a400f67e",
+            "semantic": "raw",
+            "colorSpace": "Non-Color",
+            "format": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "mipLevels": 11,
+            "channels": 4,
+            "containerExtension": "png",
+            "textureDecode": {
+              "schemaVersion": 1,
+              "compression": "none",
+              "mipmaps": "allocateAndGenerateAll"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "opening-uv",
+      "input": {
+        "sourceImageGrade": {
+          "schemaVersion": 1,
+          "sourceMaterialName": "Pass22_Opening_Trim",
+          "sourceBlendSHA256": "d81499809097b81f1a5435363219fb413defd136f0c68c619debbbc3f85800a4",
+          "sourceNodes": {
+            "documentSHA256": "c163290fc842330bcba9399703a39a043e2dd5e7944d883abf3daec395ba0cf1",
+            "jsonPointer": ""
+          },
+          "colourOracleSHA256": "48b2cd268d1301f9e37b7954af3db5e5f44206346fbaaa3ebbd916939bd86e32",
+          "grade": {
+            "aoFactorBits": 1034147594,
+            "finalFactorBits": 1050924810,
+            "finalTintBits": [
+              1048911544,
+              1046227190,
+              1042200658
+            ],
+            "hsvFactorBits": 1065353216,
+            "hueBits": 1056964608,
+            "saturationBits": 1052938076,
+            "valueBits": 1065520988,
+            "warmFactorBits": 1043878380,
+            "warmTintBits": [
+              1060487823,
+              1059648963,
+              1057971241
+            ]
+          },
+          "imageCoordinates": {
+            "route": "uv",
+            "mappingType": "POINT",
+            "locationBits": [
+              0,
+              0,
+              0
+            ],
+            "rotationEulerBits": [
+              0,
+              0,
+              0
+            ],
+            "scaleBits": [
+              1065353216,
+              1065353216,
+              1065353216
+            ],
+            "projection": "FLAT",
+            "extensionMode": "REPEAT",
+            "interpolation": "Linear"
+          },
+          "normalMap": {
+            "strengthBits": 1049582633,
+            "space": "TANGENT",
+            "base": "DISPLACED",
+            "convention": "OPENGL",
+            "requestedUVMap": ""
+          },
+          "coordinateContext": {
+            "fromInstancer": false,
+            "coordinateObjectName": null,
+            "coordinateNodeMuted": false,
+            "mappingNodeMuted": false,
+            "sourceEvidence": {
+              "documentSHA256": "70b368c3f2835bd39da412bbde3324d37c5da313b385caef8ca14187c080dba4",
+              "jsonPointer": ""
+            }
+          },
+          "models": [
+            {
+              "modelResourceID": "model-prototype-1db7c8469546362b",
+              "modelSHA256": "ed2a4738303c554450293a3a1e65f6406f78cd90131444c7c1db868c763a13e2",
+              "normalUVName": "UVMap",
+              "normalUVIndex": 0,
+              "sourceEvidence": {
+                "documentSHA256": "7297098559e4e00662bd28330390c735451ffb4c92fbfaec37f13e52e5e93f37",
+                "jsonPointer": "/groups/1"
+              },
+              "imageUVName": "UVMap",
+              "imageUVIndex": 0
+            }
+          ]
+        },
+        "mapResourceIDs": {
+          "baseColorResourceID": "vector-baseColorResourceID",
+          "roughnessResourceID": "vector-roughnessResourceID",
+          "normalResourceID": "vector-normalResourceID",
+          "aoColorResourceID": "vector-aoColorResourceID"
+        },
+        "resolvedResources": [
+          {
+            "id": "vector-baseColorResourceID",
+            "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "semantic": "baseColor",
+            "colorSpace": "sRGB",
+            "format": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "mipLevels": 11,
+            "channels": 4,
+            "containerExtension": "png",
+            "textureDecode": null
+          },
+          {
+            "id": "vector-roughnessResourceID",
+            "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+            "semantic": "roughness",
+            "colorSpace": "Non-Color",
+            "format": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "mipLevels": 11,
+            "channels": 4,
+            "containerExtension": "png",
+            "textureDecode": null
+          },
+          {
+            "id": "vector-normalResourceID",
+            "sha256": "2fa427b9196099c0ff72d1a1ab472e2a79ca2a76906a5c46d134f8a86e086d23",
+            "semantic": "normal",
+            "colorSpace": "Non-Color",
+            "format": "image/jpeg",
+            "width": 1024,
+            "height": 1024,
+            "mipLevels": 11,
+            "channels": 4,
+            "containerExtension": "jpg",
+            "textureDecode": {
+              "schemaVersion": 1,
+              "compression": "none",
+              "mipmaps": "allocateAndGenerateAll"
+            }
+          },
+          {
+            "id": "vector-aoColorResourceID",
+            "sha256": "cda4ae1766f4a6c32188a0494556146c6793ffe2cb984c7f4558a9d1a400f67e",
+            "semantic": "raw",
+            "colorSpace": "Non-Color",
+            "format": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "mipLevels": 11,
+            "channels": 4,
+            "containerExtension": "png",
+            "textureDecode": {
+              "schemaVersion": 1,
+              "compression": "none",
+              "mipmaps": "allocateAndGenerateAll"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "legacy-nil",
+      "input": {
+        "sourceImageGrade": null
+      }
+    },
+    {
+      "name": "wood-order-permuted",
+      "input": {
+        "sourceImageGrade": {
+          "schemaVersion": 1,
+          "sourceMaterialName": "Wood_BayStand",
+          "sourceBlendSHA256": "d81499809097b81f1a5435363219fb413defd136f0c68c619debbbc3f85800a4",
+          "sourceNodes": {
+            "documentSHA256": "dcc2032e76d758d69589df182e617d59f7db315c4e1fbb2ae3033180aa60f823",
+            "jsonPointer": ""
+          },
+          "colourOracleSHA256": "48b2cd268d1301f9e37b7954af3db5e5f44206346fbaaa3ebbd916939bd86e32",
+          "grade": {
+            "aoFactorBits": 1034147594,
+            "finalFactorBits": 1056293519,
+            "finalTintBits": [
+              1042536202,
+              1029785518,
+              1014350479
+            ],
+            "hsvFactorBits": 1065353216,
+            "hueBits": 1056964608,
+            "saturationBits": 1057300152,
+            "valueBits": 1061997773,
+            "warmFactorBits": 1050253722,
+            "warmTintBits": [
+              1056964608,
+              1050589266,
+              1042536202
+            ]
+          },
+          "imageCoordinates": {
+            "route": "generated",
+            "mappingType": "POINT",
+            "locationBits": [
+              0,
+              0,
+              0
+            ],
+            "rotationEulerBits": [
+              0,
+              0,
+              0
+            ],
+            "scaleBits": [
+              1078774989,
+              1067450368,
+              1065353216
+            ],
+            "projection": "FLAT",
+            "extensionMode": "REPEAT",
+            "interpolation": "Linear"
+          },
+          "normalMap": {
+            "strengthBits": 1049582633,
+            "space": "TANGENT",
+            "base": "DISPLACED",
+            "convention": "OPENGL",
+            "requestedUVMap": ""
+          },
+          "coordinateContext": {
+            "fromInstancer": false,
+            "coordinateObjectName": null,
+            "coordinateNodeMuted": false,
+            "mappingNodeMuted": false,
+            "sourceEvidence": {
+              "documentSHA256": "70b368c3f2835bd39da412bbde3324d37c5da313b385caef8ca14187c080dba4",
+              "jsonPointer": ""
+            }
+          },
+          "models": [
+            {
+              "modelResourceID": "model-prototype-eaf9ba0f2528ee20",
+              "modelSHA256": "53c941a0308a6ea4b675afe235e9606d44f5aa7b9af417ee3d90b4a9a8294bb4",
+              "normalUVName": "PracticeWoodMetres",
+              "normalUVIndex": 0,
+              "sourceEvidence": {
+                "documentSHA256": "7297098559e4e00662bd28330390c735451ffb4c92fbfaec37f13e52e5e93f37",
+                "jsonPointer": "/groups/27"
+              },
+              "positionAttribute": "evaluatedModelPosition",
+              "modelPositionToSourceLocal": "native29LocalQInverseV1",
+              "texspaceCenterBits": [
+                3253883192,
+                1102776406,
+                1064776112
+              ],
+              "texspaceSizeBits": [
+                1022236160,
+                1037276800,
+                1015759776
+              ]
+            },
+            {
+              "modelResourceID": "model-prototype-89f907e122ac3a8d",
+              "modelSHA256": "0844139fcbde0b2ba9bf677c7f73a12ccb6ed99ef084989e11234f698442de46",
+              "normalUVName": "PracticeWoodMetres",
+              "normalUVIndex": 0,
+              "sourceEvidence": {
+                "documentSHA256": "7297098559e4e00662bd28330390c735451ffb4c92fbfaec37f13e52e5e93f37",
+                "jsonPointer": "/groups/15"
+              },
+              "positionAttribute": "evaluatedModelPosition",
+              "modelPositionToSourceLocal": "native29LocalQInverseV1",
+              "texspaceCenterBits": [
+                3253878428,
+                1102796462,
+                1056989782
+              ],
+              "texspaceSizeBits": [
+                1043420608,
+                1044818880,
+                1057023352
+              ]
+            },
+            {
+              "modelResourceID": "model-prototype-2c03616788bee3b5",
+              "modelSHA256": "27f8344642ad263e00bf6f868b7a2c19cbdf27da6d4a55d3338d6b3d63a72644",
+              "normalUVName": "PracticeWoodMetres",
+              "normalUVIndex": 0,
+              "sourceEvidence": {
+                "documentSHA256": "7297098559e4e00662bd28330390c735451ffb4c92fbfaec37f13e52e5e93f37",
+                "jsonPointer": "/groups/4"
+              },
+              "positionAttribute": "evaluatedModelPosition",
+              "modelPositionToSourceLocal": "native29LocalQInverseV1",
+              "texspaceCenterBits": [
+                3253658402,
+                1102759348,
+                1032604154
+              ],
+              "texspaceSizeBits": [
+                1042706240,
+                1041621440,
+                1032872718
+              ]
+            },
+            {
+              "modelResourceID": "model-prototype-1be18f19e35a502a",
+              "modelSHA256": "1b0fa2578699f0d3fe24d0e46b39d44b78e9aff15992d8fa92c66c17696357ef",
+              "normalUVName": "UVMap",
+              "normalUVIndex": 0,
+              "sourceEvidence": {
+                "documentSHA256": "7297098559e4e00662bd28330390c735451ffb4c92fbfaec37f13e52e5e93f37",
+                "jsonPointer": "/groups/0"
+              },
+              "positionAttribute": "evaluatedModelPosition",
+              "modelPositionToSourceLocal": "native29LocalQInverseV1",
+              "texspaceCenterBits": [
+                0,
+                0,
+                0
+              ],
+              "texspaceSizeBits": [
+                1025087898,
+                1025087898,
+                1043878400
+              ]
+            }
+          ]
+        },
+        "mapResourceIDs": {
+          "baseColorResourceID": "vector-baseColorResourceID",
+          "roughnessResourceID": "vector-roughnessResourceID",
+          "normalResourceID": "vector-normalResourceID",
+          "aoColorResourceID": "vector-aoColorResourceID"
+        },
+        "resolvedResources": [
+          {
+            "id": "vector-aoColorResourceID",
+            "sha256": "cda4ae1766f4a6c32188a0494556146c6793ffe2cb984c7f4558a9d1a400f67e",
+            "semantic": "raw",
+            "colorSpace": "Non-Color",
+            "format": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "mipLevels": 11,
+            "channels": 4,
+            "containerExtension": "png",
+            "textureDecode": {
+              "schemaVersion": 1,
+              "compression": "none",
+              "mipmaps": "allocateAndGenerateAll"
+            }
+          },
+          {
+            "id": "vector-normalResourceID",
+            "sha256": "2fa427b9196099c0ff72d1a1ab472e2a79ca2a76906a5c46d134f8a86e086d23",
+            "semantic": "normal",
+            "colorSpace": "Non-Color",
+            "format": "image/jpeg",
+            "width": 1024,
+            "height": 1024,
+            "mipLevels": 11,
+            "channels": 4,
+            "containerExtension": "jpg",
+            "textureDecode": {
+              "schemaVersion": 1,
+              "compression": "none",
+              "mipmaps": "allocateAndGenerateAll"
+            }
+          },
+          {
+            "id": "vector-roughnessResourceID",
+            "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+            "semantic": "roughness",
+            "colorSpace": "Non-Color",
+            "format": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "mipLevels": 11,
+            "channels": 4,
+            "containerExtension": "png",
+            "textureDecode": null
+          },
+          {
+            "id": "vector-baseColorResourceID",
+            "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "semantic": "baseColor",
+            "colorSpace": "sRGB",
+            "format": "image/png",
+            "width": 1024,
+            "height": 1024,
+            "mipLevels": 11,
+            "channels": 4,
+            "containerExtension": "png",
+            "textureDecode": null
+          }
+        ]
+      }
+    }
+  ]
+}

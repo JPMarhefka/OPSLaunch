@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+menu "OPSLaunch bench diagnostics"
+
+config OPS_BENCH_RADAR_READBACK
+    bool "Enable guarded startup radar readback bench profile"
+    default n
+    help
+        Run the startup-only guarded radar profile that drains the bounded
+        configuration tail and issues the documented read-only queries. The
+        same bounded query is used at the safe configuration resume boundary
+        to read back the module response before committing a staged setting.
+        This profile is disabled by default and is intended for controlled
+        bench captures without hits.
+
+endmenu

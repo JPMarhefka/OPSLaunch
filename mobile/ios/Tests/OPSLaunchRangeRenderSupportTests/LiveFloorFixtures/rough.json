@@ -1,0 +1,206 @@
+{
+  "blendMethod": "HASHED",
+  "imageResourceIDs": {
+    "ambientOcclusion": "floor-live-shared-d63940666ef3117a-ambientOcclusion",
+    "baseColor": "floor-live-shared-98e09cd022a0c78f-baseColor",
+    "height": "floor-live-shared-dccbba3299a9b450-height",
+    "normal": "floor-live-shared-29651c402551333d-normal",
+    "roughness": "floor-live-shared-0b62cac2a0f003dc-roughness"
+  },
+  "imageRoles": {
+    "ambientOcclusion": {
+      "colorSpace": "Non-Color",
+      "extension": "REPEAT",
+      "interpolation": "Linear",
+      "node": "Grass_Rough_PBR_AmbientOcclusion",
+      "size": [
+        1024,
+        1024
+      ],
+      "sourceImage": "Grass008_1K-JPG_AmbientOcclusion.jpg",
+      "sourcePath": "fixtures/source_materials/Grass008_1K-JPG/Grass008_1K-JPG_AmbientOcclusion.jpg",
+      "sourceSHA256": "d63940666ef3117ae5f2e04fcfbefd3aff420b4546062a7d94bad8137a9c4771"
+    },
+    "baseColor": {
+      "colorSpace": "sRGB",
+      "extension": "REPEAT",
+      "interpolation": "Linear",
+      "node": "Grass_Rough_PBR_Color",
+      "size": [
+        1024,
+        1024
+      ],
+      "sourceImage": "Grass008_1K-JPG_Color.jpg",
+      "sourcePath": "fixtures/source_materials/Grass008_1K-JPG/Grass008_1K-JPG_Color.jpg",
+      "sourceSHA256": "98e09cd022a0c78f0fdd876519f92fa57ad20bffabbaadbe455fe482a8fffb50"
+    },
+    "height": {
+      "colorSpace": "Non-Color",
+      "extension": "REPEAT",
+      "interpolation": "Linear",
+      "node": "Grass_Rough_PBR_Displacement",
+      "size": [
+        1024,
+        1024
+      ],
+      "sourceImage": "Grass008_1K-JPG_Displacement.jpg",
+      "sourcePath": "fixtures/source_materials/Grass008_1K-JPG/Grass008_1K-JPG_Displacement.jpg",
+      "sourceSHA256": "dccbba3299a9b450b4e031a019734bca4ad8ac86b3b7cf33b7a312c195e69a91"
+    },
+    "normal": {
+      "colorSpace": "Non-Color",
+      "extension": "REPEAT",
+      "interpolation": "Linear",
+      "node": "Grass_Rough_PBR_NormalGL",
+      "size": [
+        1024,
+        1024
+      ],
+      "sourceImage": "Grass008_1K-JPG_NormalGL.jpg",
+      "sourcePath": "fixtures/source_materials/Grass008_1K-JPG/Grass008_1K-JPG_NormalGL.jpg",
+      "sourceSHA256": "29651c402551333d44cb4a394c690a4b017765a057102d2eb22209c9808edfa8"
+    },
+    "roughness": {
+      "colorSpace": "Non-Color",
+      "extension": "REPEAT",
+      "interpolation": "Linear",
+      "node": "Grass_Rough_PBR_Roughness",
+      "size": [
+        1024,
+        1024
+      ],
+      "sourceImage": "Grass008_1K-JPG_Roughness.jpg",
+      "sourcePath": "fixtures/source_materials/Grass008_1K-JPG/Grass008_1K-JPG_Roughness.jpg",
+      "sourceSHA256": "0b62cac2a0f003dc351b502b1762182428af39518c436018c80178a6d12396c1"
+    }
+  },
+  "ownerCount": 9,
+  "ownerNames": [
+    "Clubhouse_Turnaround_Island",
+    "CoastalBluff_CliffBand",
+    "CoastalBluff_InlandGrassJoin",
+    "CoastalFarHeadlands",
+    "CoastalSouthBluff_CoveBand",
+    "CoastalSouthBluff_InlandGrassJoin",
+    "PHYSICS_FLOOR",
+    "Pass16_RearPathShoulder",
+    "RangeLandform_VISUAL"
+  ],
+  "parameters": {
+    "ambientOcclusionMixFactor": 0.41999998688697815,
+    "broadNoise.Detail": 2,
+    "broadNoise.Distortion": 0,
+    "broadNoise.Lacunarity": 2,
+    "broadNoise.Roughness": 0.550000011920929,
+    "broadNoise.Scale": 0.04500000178813934,
+    "bump.distanceMeters": 0.007499999832361937,
+    "bump.filterWidth": 0.10000000149011612,
+    "bump.strength": 0.550000011920929,
+    "fineScanScale": 4,
+    "heightRange.fromMaximum": 0.44999998807907104,
+    "heightRange.fromMinimum": 0.10000000149011612,
+    "heightRange.toMaximum": 1,
+    "heightRange.toMinimum": 0,
+    "mapping.location[0]": 0,
+    "mapping.location[1]": 0,
+    "mapping.rotationRadians": 0.13962633907794952,
+    "mapping.scale[0]": 0.46000000834465027,
+    "mapping.scale[1]": 0.4399999976158142,
+    "mowingMixFactor": 0,
+    "mowingWave.Detail": 1,
+    "mowingWave.DetailScale": 1,
+    "mowingWave.Distortion": 0,
+    "mowingWave.Scale": 0.02617993950843811,
+    "roughnessRange.fromMaximum": 1,
+    "roughnessRange.fromMinimum": 0,
+    "roughnessRange.toMaximum": 0.8500000238418579,
+    "roughnessRange.toMinimum": 0.6800000071525574,
+    "scanRange.fromMaximum": 0.30000001192092896,
+    "scanRange.fromMinimum": 0.10999999940395355,
+    "scanRange.toMaximum": 1.340000033378601,
+    "scanRange.toMinimum": 0.46000000834465027,
+    "worldMapping.location[0]": 0,
+    "worldMapping.location[1]": 0,
+    "worldMapping.rotationRadians": 0.13962633907794952,
+    "worldMapping.scale[0]": 1,
+    "worldMapping.scale[1]": 1,
+    "worldPaletteColor1[0]": 0.05700000002980232,
+    "worldPaletteColor1[1]": 0.12800000607967377,
+    "worldPaletteColor1[2]": 0.029999999329447746,
+    "worldPaletteColor1[3]": 1
+  },
+  "program": {
+    "coordinateSource": "native-world-xyz-from-world-position",
+    "familyKind": "turf",
+    "normalSource": "active-FineRelief-height-bump",
+    "textureSource": "source-object-point-mapping"
+  },
+  "ramps": {
+    "broadTone": [
+      {
+        "colorLinear": {
+          "a": 1,
+          "b": 0.8600000143051147,
+          "g": 0.9200000166893005,
+          "r": 0.8899999856948853
+        },
+        "position": 0.20000000298023224
+      },
+      {
+        "colorLinear": {
+          "a": 1,
+          "b": 1.090000033378601,
+          "g": 1.059999942779541,
+          "r": 1.0800000429153442
+        },
+        "position": 0.800000011920929
+      }
+    ],
+    "mowingTone": [
+      {
+        "colorLinear": {
+          "a": 1,
+          "b": 0.7200000286102295,
+          "g": 0.800000011920929,
+          "r": 0.7400000095367432
+        },
+        "position": 0.20000000298023224
+      },
+      {
+        "colorLinear": {
+          "a": 1,
+          "b": 1.2000000476837158,
+          "g": 1.1799999475479126,
+          "r": 1.2400000095367432
+        },
+        "position": 0.800000011920929
+      }
+    ]
+  },
+  "recipeID": "range.floor.source-live-3d-v1",
+  "renderMethod": "DITHERED",
+  "schemaVersion": "pass29.floor-live-family.v1",
+  "sourceBoundsNative": {
+    "maximum": [
+      320,
+      130,
+      0.05000000447034836
+    ],
+    "minimum": [
+      -73.1520004272461,
+      -183.52903747558594,
+      -16.200000762939453
+    ]
+  },
+  "sourceCoordinateEncoding": "native-world-xyz-from-world-position-v1",
+  "sourceHash": "d81499809097b81f1a5435363219fb413defd136f0c68c619debbbc3f85800a4",
+  "sourceMaterialName": "Grass_Rough",
+  "status": "source-qualified-live-3d-runtime-consumer-staged",
+  "useBackfaceCulling": false,
+  "uvContract": {
+    "activeUVPerOwner": "preserve-captured-owner-UV",
+    "imageOrigin": "source-image-native",
+    "tangentUV": "active-source-tangent-frame",
+    "textureSpace": "source-object-point"
+  }
+}

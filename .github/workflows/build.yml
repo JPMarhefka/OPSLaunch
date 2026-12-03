@@ -1,0 +1,58 @@
+name: build
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches:
+      - '**'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      ESP_IDF_VERSION: '5.5.4'
+      IDF_COMPONENT_MANAGER: '0'
+    steps:
+      - name: 'Checkout repo'
+        uses: actions/checkout@v6
+
+      - name: 'Get Ref Description'
+        run: echo "DESCRIBE=$(git describe --tags --always)" >> $GITHUB_ENV
+
+      - name: 'Host CTest, UBSan, and OTA adapter tests'
+        shell: bash
+        run: |
+          cmake -S host_tests -B build-host-tests -G Ninja
+          cmake --build build-host-tests --parallel
+          ctest --test-dir build-host-tests --output-on-failure
+
+      - name: 'Dry-run hardware runner tests'
+        shell: bash
+        run: |
+          python3 -m pip install --disable-pip-version-check pytest
+          python3 -m pytest -q tools/hardware/tests
+
+      - name: 'Espressif IoT Development Framework (ESP-IDF) v${{ env.ESP_IDF_VERSION }}'
+        uses: espressif/esp-idf-ci-action@v1
+        with:
+          esp_idf_version: v${{ env.ESP_IDF_VERSION }}
+          command: 'idf.py -DOPS_DEVICE_IQ_PROCESSOR=ON set-target esp32 build size size-components size-files'
+
+      - name: 'OPSLaunch source and final-image boundary'
+        shell: bash
+        run: |
+          ./tools/verify-source-boundary.sh build/opslaunch.bin build/opslaunch.elf build/opslaunch.map
+
+      - name: 'Save artifacts'
+        uses: actions/upload-artifact@v7
+        with:
+          name: 'OPS ESP32 Flash Artifacts ${{ env.DESCRIBE }}'
+          path: |
+            build/*_args
+            build/bootloader/*.bin
+            build/bootloader/*.elf
+            build/partition_table/*.bin
+            build/*.bin
+            build/*.elf
+            build/*.map
+          compression-level: 0

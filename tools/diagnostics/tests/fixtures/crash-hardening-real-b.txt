@@ -1,0 +1,20 @@
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+W (7402) opslaunch: capture[1] first-rx bytes=64 sample=64
+I (21052) opslaunch: capture[complete] state=0 failure=0 sequence=0 generation=2 parser_hw=0 uart_hw=0 parser_reason=0 parser_bytes=0
+E (26052) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+I (27652) opslaunch: capture[rearm-start] state=0 failure=0 sequence=1 generation=4 parser_hw=37 uart_hw=70 parser_reason=0 parser_bytes=67668
+I (27862) opslaunch: capture[rearm-success] state=0 failure=0 sequence=1 generation=4 parser_hw=37 uart_hw=70 parser_reason=0 parser_bytes=67668
+W (28072) opslaunch: capture[2] first-rx bytes=64 sample=64
+I (38792) opslaunch: capture[complete] state=0 failure=0 sequence=1 generation=4 parser_hw=37 uart_hw=70 parser_reason=0 parser_bytes=67668
+I (42922) opslaunch: capture[rearm-start] state=0 failure=0 sequence=2 generation=6 parser_hw=37 uart_hw=76 parser_reason=0 parser_bytes=62975
+I (43132) opslaunch: capture[rearm-success] state=0 failure=0 sequence=2 generation=6 parser_hw=37 uart_hw=76 parser_reason=0 parser_bytes=62975
+W (43282) opslaunch: capture[3] first-rx bytes=64 sample=64
+I (57152) opslaunch: capture[complete] state=0 failure=0 sequence=2 generation=6 parser_hw=37 uart_hw=76 parser_reason=0 parser_bytes=62975
+I (60662) opslaunch: capture[rearm-start] state=0 failure=0 sequence=3 generation=8 parser_hw=37 uart_hw=76 parser_reason=0 parser_bytes=63709
+I (60872) opslaunch: capture[rearm-success] state=0 failure=0 sequence=3 generation=8 parser_hw=37 uart_hw=76 parser_reason=0 parser_bytes=63709
+W (61032) opslaunch: capture[4] first-rx bytes=64 sample=64
+I (70092) opslaunch: capture[complete] state=0 failure=0 sequence=3 generation=8 parser_hw=37 uart_hw=76 parser_reason=0 parser_bytes=63709
+E (75092) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+I (75242) opslaunch: capture[rearm-start] state=0 failure=0 sequence=4 generation=10 parser_hw=37 uart_hw=76 parser_reason=0 parser_bytes=44745
+I (75452) opslaunch: capture[rearm-success] state=0 failure=0 sequence=4 generation=10 parser_hw=37 uart_hw=76 parser_reason=0 parser_bytes=44745
+W (75602) opslaunch: capture[5] first-rx bytes=64 sample=64

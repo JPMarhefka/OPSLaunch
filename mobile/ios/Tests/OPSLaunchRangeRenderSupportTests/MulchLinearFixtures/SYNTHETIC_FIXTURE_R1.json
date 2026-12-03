@@ -1,0 +1,295 @@
+{
+  "binding": {
+    "brdfApproximation": "nativeDefaultPBRV1",
+    "colorToFloatWeightBits": [
+      1046068752,
+      1060574547,
+      1033099722
+    ],
+    "framePolicy": "nativeUV0TangentDiagnosticV1",
+    "luminanceApproximation": "priorSameBuildRGBToYCalibrationV1",
+    "multiplyFactorBits": 1061662228,
+    "multiplyTintBits": [
+      1047233823,
+      1036160860,
+      1021665346
+    ],
+    "nativeImageRoute": "sourceObjectXYAffineNamedUV0SixV1",
+    "nativeImageUVIndex": 0,
+    "nativeNormalUVIndex": 0,
+    "normalBase": "DISPLACED",
+    "normalConvention": "OPENGL",
+    "normalSpace": "TANGENT",
+    "normalStrengthBits": 1051595899,
+    "objectXYScaleBits": 1059061760,
+    "samplerPolicy": "repeatLinearMipLinearAniso4V1",
+    "samplingApproximation": "linearDecodedSuppliedMipV1",
+    "schemaVersion": 1,
+    "sourceImageRoute": "OBJECT_XY",
+    "sourceNormalUVIndex": 0
+  },
+  "material": {
+    "doubleSided": true,
+    "id": "synthetic-mulch-material",
+    "mapResourceIDs": {
+      "baseColorResourceID": "synthetic-mulch-0",
+      "normalResourceID": "synthetic-mulch-1",
+      "roughnessResourceID": "synthetic-mulch-2"
+    },
+    "mode": "pbr",
+    "mulchLinearDiagnostic": {
+      "brdfApproximation": "nativeDefaultPBRV1",
+      "colorToFloatWeightBits": [
+        1046068752,
+        1060574547,
+        1033099722
+      ],
+      "framePolicy": "nativeUV0TangentDiagnosticV1",
+      "luminanceApproximation": "priorSameBuildRGBToYCalibrationV1",
+      "multiplyFactorBits": 1061662228,
+      "multiplyTintBits": [
+        1047233823,
+        1036160860,
+        1021665346
+      ],
+      "nativeImageRoute": "sourceObjectXYAffineNamedUV0SixV1",
+      "nativeImageUVIndex": 0,
+      "nativeNormalUVIndex": 0,
+      "normalBase": "DISPLACED",
+      "normalConvention": "OPENGL",
+      "normalSpace": "TANGENT",
+      "normalStrengthBits": 1051595899,
+      "objectXYScaleBits": 1059061760,
+      "samplerPolicy": "repeatLinearMipLinearAniso4V1",
+      "samplingApproximation": "linearDecodedSuppliedMipV1",
+      "schemaVersion": 1,
+      "sourceImageRoute": "OBJECT_XY",
+      "sourceNormalUVIndex": 0
+    },
+    "opacityMode": "opaque",
+    "scalarParameters": {
+      "Alpha": 1,
+      "Base Color.a": 1,
+      "Base Color.b": 0.8,
+      "Base Color.g": 0.8,
+      "Base Color.r": 0.8,
+      "Metallic": 0,
+      "Normal.x": 0,
+      "Normal.y": 0,
+      "Normal.z": 0,
+      "Roughness": 0.5
+    },
+    "shaderContractID": "Native29MulchLinearSamplingDiagnosticContractV1",
+    "shaderProvenance": "SYNTHETIC TEST ONLY; no source/context authority",
+    "shaderRecipeID": "mulchLinearSamplingDiagnosticV1",
+    "slotBindings": {
+      "SyntheticSourceSlot": "synthetic-old-material"
+    },
+    "textureCoordinates": {}
+  },
+  "model": {
+    "attributeContract": "synthetic-only",
+    "dependencies": [],
+    "estimatedDecodedBytes": 252,
+    "id": "synthetic-mulch-model-pb",
+    "kind": "model",
+    "path": "synthetic/model.usdz",
+    "residencyGroup": "synthetic-only",
+    "sha256": "b0686fd665cc6dbcfebffda73df0374eb35f2987d58bc9bb6df4cdda1591eeac",
+    "submissionCount": 1,
+    "triangleCount": 1,
+    "uvNames": [
+      "SyntheticNamedUV"
+    ]
+  },
+  "resources": [
+    {
+      "channels": 4,
+      "colorSpace": "Linear Display P3 D65",
+      "dependencies": [],
+      "estimatedDecodedBytes": 40,
+      "format": "application/x-native29-rgba16f-mips",
+      "height": 2,
+      "id": "synthetic-mulch-0",
+      "kind": "texture",
+      "mipLevels": 2,
+      "path": "synthetic/synthetic-mulch-0.rgba16f",
+      "residencyGroup": "synthetic-only",
+      "semantic": "baseColor",
+      "sha256": "c68473b60df2d2ac170edca762ae95f35eaa439700f76f05c8a1e3faf51b6310",
+      "suppliedTextureMips": {
+        "alphaMode": "one",
+        "interpretation": "linearDisplayP3D65",
+        "levels": [
+          {
+            "byteCount": 32,
+            "bytesPerRow": 16,
+            "height": 2,
+            "level": 0,
+            "offsetBytes": 0,
+            "sha256": "aeffdce611ee966ae67ec3f73d866eb25cb51d471c1003208a46533883cc7cb9",
+            "width": 2
+          },
+          {
+            "byteCount": 8,
+            "bytesPerRow": 8,
+            "height": 1,
+            "level": 1,
+            "offsetBytes": 32,
+            "sha256": "0ffe0e51cead8da4d174bc9907a6818831224c40faac8076c2644aab8db9daf8",
+            "width": 1
+          }
+        ],
+        "mipRule": "boxFloat32HalfV1",
+        "preparation": {
+          "matrixBits": [
+            1062374622,
+            1043713162,
+            846934414,
+            1023932063,
+            1064796310,
+            3004016349,
+            1015804119,
+            1033127196,
+            1063851989
+          ],
+          "quantization": "float32ToHalfRNTEV1",
+          "rowConversion": "bottomUpToTopDownV1",
+          "sourceArraySHA256": "d5c17def77a039b5889adc711c59e9878126bdae7a464c99dc2004898f97ce01",
+          "sourceConfigSHA256": "1b9190d7c1c872f1c9231d4f280e2f8faed58abfde78b4165ad5359db0fa43e9",
+          "transform": "linearRec709ToDisplayP3SourceConfigV1"
+        },
+        "rowOrder": "topDown",
+        "schemaVersion": 1,
+        "storage": "rgba16FloatLE"
+      },
+      "width": 2
+    },
+    {
+      "channels": 4,
+      "colorSpace": "Non-Color",
+      "dependencies": [],
+      "estimatedDecodedBytes": 40,
+      "format": "application/x-native29-rgba16f-mips",
+      "height": 2,
+      "id": "synthetic-mulch-1",
+      "kind": "texture",
+      "mipLevels": 2,
+      "path": "synthetic/synthetic-mulch-1.rgba16f",
+      "residencyGroup": "synthetic-only",
+      "semantic": "raw",
+      "sha256": "3e558a6e6d413706e10fb0223d12836f633ae2e4c59aa79002ed5db3b1ea2e03",
+      "suppliedTextureMips": {
+        "alphaMode": "one",
+        "interpretation": "sourceNonColorRGB",
+        "levels": [
+          {
+            "byteCount": 32,
+            "bytesPerRow": 16,
+            "height": 2,
+            "level": 0,
+            "offsetBytes": 0,
+            "sha256": "d0bc044b099addb49e00743d7baa4f035780cc93892ca15c7332291a0da2543f",
+            "width": 2
+          },
+          {
+            "byteCount": 8,
+            "bytesPerRow": 8,
+            "height": 1,
+            "level": 1,
+            "offsetBytes": 32,
+            "sha256": "d4c8355804291b08d36340f92e0d2f748cf16f69d617c40c3231fe79c496d7c8",
+            "width": 1
+          }
+        ],
+        "mipRule": "boxFloat32HalfV1",
+        "preparation": {
+          "matrixBits": [],
+          "quantization": "float32ToHalfRNTEV1",
+          "rowConversion": "bottomUpToTopDownV1",
+          "sourceArraySHA256": "362ca64f4d7abed0c3d9bc9317998d0d846738bb34e6f3f7badd2777d12317e4",
+          "sourceConfigSHA256": "1b9190d7c1c872f1c9231d4f280e2f8faed58abfde78b4165ad5359db0fa43e9",
+          "transform": "identityRGBV1"
+        },
+        "rowOrder": "topDown",
+        "schemaVersion": 1,
+        "storage": "rgba16FloatLE"
+      },
+      "width": 2
+    },
+    {
+      "channels": 4,
+      "colorSpace": "Non-Color",
+      "dependencies": [],
+      "estimatedDecodedBytes": 40,
+      "format": "application/x-native29-rgba16f-mips",
+      "height": 2,
+      "id": "synthetic-mulch-2",
+      "kind": "texture",
+      "mipLevels": 2,
+      "path": "synthetic/synthetic-mulch-2.rgba16f",
+      "residencyGroup": "synthetic-only",
+      "semantic": "raw",
+      "sha256": "b00bbafc1581110f4e00826f4aa322dcb97c890051840fde0d4ff8b1516243b3",
+      "suppliedTextureMips": {
+        "alphaMode": "one",
+        "interpretation": "sourceNonColorRGB",
+        "levels": [
+          {
+            "byteCount": 32,
+            "bytesPerRow": 16,
+            "height": 2,
+            "level": 0,
+            "offsetBytes": 0,
+            "sha256": "acf0408a0088064b79c6284243b6cce24b147866dce28c2b681f21dfd4fe64dd",
+            "width": 2
+          },
+          {
+            "byteCount": 8,
+            "bytesPerRow": 8,
+            "height": 1,
+            "level": 1,
+            "offsetBytes": 32,
+            "sha256": "5c0314548da78d2fde79dfaa5992c15e0f267e66bc66eee42a55078ff4d3d10e",
+            "width": 1
+          }
+        ],
+        "mipRule": "boxFloat32HalfV1",
+        "preparation": {
+          "matrixBits": [],
+          "quantization": "float32ToHalfRNTEV1",
+          "rowConversion": "bottomUpToTopDownV1",
+          "sourceArraySHA256": "438f6355c5d76217e508c2fddfcd18878522f9e7938e45b9e3782f75fcf49650",
+          "sourceConfigSHA256": "1b9190d7c1c872f1c9231d4f280e2f8faed58abfde78b4165ad5359db0fa43e9",
+          "transform": "identityRGBV1"
+        },
+        "rowOrder": "topDown",
+        "schemaVersion": 1,
+        "storage": "rgba16FloatLE"
+      },
+      "width": 2
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "SYNTHETIC ONLY; no real source/model/context authority",
+  "sourceArrays": [
+    {
+      "bytes": 48,
+      "format": "RGB Float32 LE bottom-up 2x2",
+      "path": "synthetic-0-source.rgbf32",
+      "sha256": "d5c17def77a039b5889adc711c59e9878126bdae7a464c99dc2004898f97ce01"
+    },
+    {
+      "bytes": 48,
+      "format": "RGB Float32 LE bottom-up 2x2",
+      "path": "synthetic-1-source.rgbf32",
+      "sha256": "362ca64f4d7abed0c3d9bc9317998d0d846738bb34e6f3f7badd2777d12317e4"
+    },
+    {
+      "bytes": 48,
+      "format": "RGB Float32 LE bottom-up 2x2",
+      "path": "synthetic-2-source.rgbf32",
+      "sha256": "438f6355c5d76217e508c2fddfcd18878522f9e7938e45b9e3782f75fcf49650"
+    }
+  ]
+}

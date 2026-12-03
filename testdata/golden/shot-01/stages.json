@@ -1,0 +1,941 @@
+{
+  "adapter": {
+    "adapter_sha256": "58822128dab8c685b408160726f64335a586dcac02406985bf38026a2d14ece4",
+    "derivation": "direct public OpenFlight RollingBufferProcessor instrumentation",
+    "license": "AGPL-3.0-or-later",
+    "name": "openflight_rolling_buffer_adapter.py",
+    "source_file_sha256": {
+      "src/openflight/rolling_buffer/processor.py": "69ccf713634c67f9207c34f737b00238a492465d01851d52d2dc7445a78065f0",
+      "src/openflight/rolling_buffer/types.py": "fff7fd728a400c83d788adbebf37fed5b1024319a963c5c640718fe66971b0fa"
+    },
+    "source_paths": [
+      "src/openflight/rolling_buffer/processor.py",
+      "src/openflight/rolling_buffer/types.py"
+    ],
+    "source_sha256": "4ac07da4542c9826573d5181f1fcb46a725dc5f5e5440ae1e8156ab095b9e829",
+    "version": "openflight-rolling-buffer-adapter-v1"
+  },
+  "algorithm": {
+    "boundary": "external canonical script subprocess",
+    "runner": "reference/openflight/scripts/analysis/reprocess_sigmf_session.py",
+    "stages": [
+      "archive_input",
+      "normalized_iq",
+      "normalized_sz",
+      "canonical_reprocess_output"
+    ]
+  },
+  "archive_sha256": "9aad963526607bebf4e10c85e0810d22aeabbaea98938860e30de5115f0fb09e",
+  "generator_version": "1.1.0",
+  "input": {
+    "iq_quality": {
+      "centered_complex_rms": 430.474735427133,
+      "i_max": 2845,
+      "i_min": 1013,
+      "i_std": 297.82036030494453,
+      "max_consecutive_rail_samples": 0,
+      "near_lower_rail_pct": 0.0,
+      "near_rail_pct": 0.0,
+      "near_upper_rail_pct": 0.0,
+      "peak_complex_amplitude": 1228.1607324082802,
+      "q_max": 2894,
+      "q_min": 1154,
+      "q_std": 310.82395472178973,
+      "sample_count": 4096,
+      "status": "clean"
+    },
+    "sample_count": 4096,
+    "validity": {
+      "clipped": false,
+      "clipping": "clean",
+      "invalid_fields": [],
+      "missing_fields": [],
+      "preserved_without_repair": true,
+      "sample_count": 4096,
+      "status": "valid"
+    }
+  },
+  "intermediate": {
+    "capture": {
+      "sample_count": 4096,
+      "sample_time": 180.048,
+      "trigger_time": 180.074
+    },
+    "overlapping_fft": {
+      "directions": [
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound"
+      ],
+      "magnitudes": [
+        9.086344619871426,
+        6.92027694243232,
+        10.637499761581307,
+        6.624952222692843,
+        14.42154369602972,
+        6.73721888400082,
+        19.197522625439696,
+        6.943075402308736,
+        17.809739871395326,
+        7.301400907877329,
+        11.681752695608504,
+        7.54004581903993,
+        7.558484009697213,
+        6.481529124552942,
+        7.832041578303151,
+        4.658332175335294,
+        8.189446884025992,
+        4.736598666470994,
+        8.327426397268768,
+        5.10805269198286,
+        8.419681926174867,
+        4.655609141120587,
+        8.498008751283807,
+        3.4578481089699995,
+        8.657142998931405,
+        8.690812068464487,
+        8.33007705327909,
+        7.878398990788944,
+        7.69852722558249,
+        7.613085330180815,
+        7.65824452942802,
+        7.294055233564782,
+        6.667728880395569,
+        6.354994259498868,
+        6.3258843904252915,
+        6.693598533381529,
+        7.0904617634501035,
+        7.175459609447471,
+        6.578521432091631,
+        6.06330679712458,
+        5.452042637295334,
+        4.8628836251903165,
+        5.194813042010642,
+        5.521517186163283,
+        6.213796619108707,
+        6.262473734284361,
+        6.231042637540579,
+        6.470873504057407,
+        7.077248313724195,
+        6.650047795365474,
+        5.005093173730011,
+        5.303058162711911,
+        6.1975655819182744
+      ],
+      "reading_count": 53,
+      "readings": [
+        {
+          "direction": "outbound",
+          "magnitude": 9.086344619871426,
+          "speed_mph": 40.32291878613282,
+          "timestamp_ms": 0.0
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 6.92027694243232,
+          "speed_mph": 78.40567541748048,
+          "timestamp_ms": 0.0
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 10.637499761581307,
+          "speed_mph": 38.999186603759775,
+          "timestamp_ms": 1.0666666666666667
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 6.624952222692843,
+          "speed_mph": 78.50750096997072,
+          "timestamp_ms": 1.0666666666666667
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 14.42154369602972,
+          "speed_mph": 39.91561657617187,
+          "timestamp_ms": 2.1333333333333333
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 6.73721888400082,
+          "speed_mph": 78.60932652246093,
+          "timestamp_ms": 2.1333333333333333
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 19.197522625439696,
+          "speed_mph": 40.11926768115235,
+          "timestamp_ms": 3.2
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 6.943075402308736,
+          "speed_mph": 78.60932652246093,
+          "timestamp_ms": 3.2
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 17.809739871395326,
+          "speed_mph": 39.71196547119141,
+          "timestamp_ms": 4.266666666666667
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 7.301400907877329,
+          "speed_mph": 78.50750096997072,
+          "timestamp_ms": 4.266666666666667
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 11.681752695608504,
+          "speed_mph": 39.61013991870118,
+          "timestamp_ms": 5.333333333333333
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 7.54004581903993,
+          "speed_mph": 78.60932652246093,
+          "timestamp_ms": 5.333333333333333
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 7.558484009697213,
+          "speed_mph": 78.71115207495119,
+          "timestamp_ms": 6.4
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 6.481529124552942,
+          "speed_mph": 39.61013991870118,
+          "timestamp_ms": 6.4
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 7.832041578303151,
+          "speed_mph": 78.60932652246093,
+          "timestamp_ms": 7.466666666666667
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 4.658332175335294,
+          "speed_mph": 39.10101215625001,
+          "timestamp_ms": 7.466666666666667
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 8.189446884025992,
+          "speed_mph": 78.71115207495119,
+          "timestamp_ms": 8.533333333333333
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 4.736598666470994,
+          "speed_mph": 38.591884393798836,
+          "timestamp_ms": 8.533333333333333
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 8.327426397268768,
+          "speed_mph": 78.71115207495119,
+          "timestamp_ms": 9.6
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 5.10805269198286,
+          "speed_mph": 38.28640773632812,
+          "timestamp_ms": 9.6
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 8.419681926174867,
+          "speed_mph": 78.8129776274414,
+          "timestamp_ms": 10.666666666666666
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 4.655609141120587,
+          "speed_mph": 37.98093107885743,
+          "timestamp_ms": 10.666666666666666
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 8.498008751283807,
+          "speed_mph": 78.8129776274414,
+          "timestamp_ms": 11.733333333333334
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 3.4578481089699995,
+          "speed_mph": 37.879105526367184,
+          "timestamp_ms": 11.733333333333334
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 8.657142998931405,
+          "speed_mph": 78.71115207495119,
+          "timestamp_ms": 12.8
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 8.690812068464487,
+          "speed_mph": 78.71115207495119,
+          "timestamp_ms": 13.866666666666665
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 8.33007705327909,
+          "speed_mph": 78.91480317993165,
+          "timestamp_ms": 14.933333333333334
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 7.878398990788944,
+          "speed_mph": 78.91480317993165,
+          "timestamp_ms": 16.0
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 7.69852722558249,
+          "speed_mph": 78.50750096997072,
+          "timestamp_ms": 17.066666666666666
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 7.613085330180815,
+          "speed_mph": 76.57281547265625,
+          "timestamp_ms": 18.133333333333333
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 7.65824452942802,
+          "speed_mph": 73.416223345459,
+          "timestamp_ms": 19.2
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 7.294055233564782,
+          "speed_mph": 70.15780566577149,
+          "timestamp_ms": 20.266666666666666
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 6.667728880395569,
+          "speed_mph": 66.59391132861329,
+          "timestamp_ms": 21.333333333333332
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 6.354994259498868,
+          "speed_mph": 62.52088922900391,
+          "timestamp_ms": 22.4
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 6.3258843904252915,
+          "speed_mph": 58.14239047192383,
+          "timestamp_ms": 23.46666666666667
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 6.693598533381529,
+          "speed_mph": 53.967542819824224,
+          "timestamp_ms": 24.533333333333335
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 7.0904617634501035,
+          "speed_mph": 49.89452072021485,
+          "timestamp_ms": 25.6
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 7.175459609447471,
+          "speed_mph": 46.33062638305665,
+          "timestamp_ms": 26.666666666666668
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 6.578521432091631,
+          "speed_mph": 42.76673204589844,
+          "timestamp_ms": 27.73333333333333
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 6.06330679712458,
+          "speed_mph": 39.10101215625001,
+          "timestamp_ms": 28.8
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 5.452042637295334,
+          "speed_mph": 35.63894337158203,
+          "timestamp_ms": 29.866666666666667
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 4.8628836251903165,
+          "speed_mph": 33.195130111816404,
+          "timestamp_ms": 30.933333333333334
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 5.194813042010642,
+          "speed_mph": 30.649491299560548,
+          "timestamp_ms": 32.0
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 5.521517186163283,
+          "speed_mph": 28.205678039794925,
+          "timestamp_ms": 33.06666666666667
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 6.213796619108707,
+          "speed_mph": 26.27099254248047,
+          "timestamp_ms": 34.13333333333333
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 6.262473734284361,
+          "speed_mph": 24.438132597656253,
+          "timestamp_ms": 35.2
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 6.231042637540579,
+          "speed_mph": 22.808923757812504,
+          "timestamp_ms": 36.266666666666666
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 6.470873504057407,
+          "speed_mph": 21.28154047045899,
+          "timestamp_ms": 37.333333333333336
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 7.077248313724195,
+          "speed_mph": 20.16145939306641,
+          "timestamp_ms": 38.4
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 6.650047795365474,
+          "speed_mph": 19.550506078125004,
+          "timestamp_ms": 39.46666666666666
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 5.005093173730011,
+          "speed_mph": 17.513995028320313,
+          "timestamp_ms": 40.53333333333333
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 5.303058162711911,
+          "speed_mph": 16.69939060839844,
+          "timestamp_ms": 41.6
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 6.1975655819182744,
+          "speed_mph": 16.597565055908202,
+          "timestamp_ms": 42.666666666666664
+        }
+      ],
+      "sample_rate_hz": 937.5,
+      "speeds_mph": [
+        40.32291878613282,
+        78.40567541748048,
+        38.999186603759775,
+        78.50750096997072,
+        39.91561657617187,
+        78.60932652246093,
+        40.11926768115235,
+        78.60932652246093,
+        39.71196547119141,
+        78.50750096997072,
+        39.61013991870118,
+        78.60932652246093,
+        78.71115207495119,
+        39.61013991870118,
+        78.60932652246093,
+        39.10101215625001,
+        78.71115207495119,
+        38.591884393798836,
+        78.71115207495119,
+        38.28640773632812,
+        78.8129776274414,
+        37.98093107885743,
+        78.8129776274414,
+        37.879105526367184,
+        78.71115207495119,
+        78.71115207495119,
+        78.91480317993165,
+        78.91480317993165,
+        78.50750096997072,
+        76.57281547265625,
+        73.416223345459,
+        70.15780566577149,
+        66.59391132861329,
+        62.52088922900391,
+        58.14239047192383,
+        53.967542819824224,
+        49.89452072021485,
+        46.33062638305665,
+        42.76673204589844,
+        39.10101215625001,
+        35.63894337158203,
+        33.195130111816404,
+        30.649491299560548,
+        28.205678039794925,
+        26.27099254248047,
+        24.438132597656253,
+        22.808923757812504,
+        21.28154047045899,
+        20.16145939306641,
+        19.550506078125004,
+        17.513995028320313,
+        16.69939060839844,
+        16.597565055908202
+      ],
+      "timestamps_ms": [
+        0.0,
+        0.0,
+        1.0666666666666667,
+        1.0666666666666667,
+        2.1333333333333333,
+        2.1333333333333333,
+        3.2,
+        3.2,
+        4.266666666666667,
+        4.266666666666667,
+        5.333333333333333,
+        5.333333333333333,
+        6.4,
+        6.4,
+        7.466666666666667,
+        7.466666666666667,
+        8.533333333333333,
+        8.533333333333333,
+        9.6,
+        9.6,
+        10.666666666666666,
+        10.666666666666666,
+        11.733333333333334,
+        11.733333333333334,
+        12.8,
+        13.866666666666665,
+        14.933333333333334,
+        16.0,
+        17.066666666666666,
+        18.133333333333333,
+        19.2,
+        20.266666666666666,
+        21.333333333333332,
+        22.4,
+        23.46666666666667,
+        24.533333333333335,
+        25.6,
+        26.666666666666668,
+        27.73333333333333,
+        28.8,
+        29.866666666666667,
+        30.933333333333334,
+        32.0,
+        33.06666666666667,
+        34.13333333333333,
+        35.2,
+        36.266666666666666,
+        37.333333333333336,
+        38.4,
+        39.46666666666666,
+        40.53333333333333,
+        41.6,
+        42.666666666666664
+      ]
+    },
+    "processed_capture": {
+      "ball_speed_mph": 78.71115207495119,
+      "ball_timestamp_ms": 13.866666666666665,
+      "club_speed_mph": null,
+      "club_timestamp_ms": null,
+      "impact": {
+        "first_ball_center_ms": 2.1333333333333333,
+        "first_ball_speed_mph": 78.40567541748048,
+        "first_ball_timestamp_ms": 0.0,
+        "last_club_center_ms": null,
+        "last_club_speed_mph": null,
+        "last_club_timestamp_ms": null,
+        "reason": "no_club_transition_candidate",
+        "source": "sound_trigger",
+        "speed_delta_mph": null,
+        "timestamp_ms": 26.00000000001046,
+        "transition_gap_ms": null
+      },
+      "overlapping_reading_count": 53,
+      "smash_factor": null,
+      "spin": {
+        "at_lower_rail": 0.0,
+        "at_upper_rail": 1.0,
+        "candidates": [
+          {
+            "at_lower_rail": false,
+            "at_upper_rail": true,
+            "expected_spin_error_pct": null,
+            "freq_hz": 183.105,
+            "rank": 1,
+            "relative_magnitude": 1.0,
+            "rpm": 10986,
+            "selected": true,
+            "snr": 0.61
+          }
+        ],
+        "confidence": 0.1094385597766126,
+        "method": "multitaper_ungated",
+        "modulation_depth": 0.36243236841105003,
+        "multipath_fade_hz": 89.890625,
+        "peak_freq_hz": 183.10546875,
+        "phase_agreement_pct": null,
+        "phase_confirmed": 0.0,
+        "phase_method": null,
+        "phase_rpm": null,
+        "phase_snr": null,
+        "quality": "experimental",
+        "rejection_reason": null,
+        "seam_cycles": 1.9775390625,
+        "snr": 0.6144357639668363,
+        "spin_rpm": 10986.328125
+      },
+      "standard_reading_count": 14,
+      "status": "processed"
+    },
+    "standard_fft": {
+      "directions": [
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound",
+        "outbound"
+      ],
+      "magnitudes": [
+        9.086344619871426,
+        6.92027694243232,
+        17.809739871395326,
+        7.301400907877329,
+        8.189446884025992,
+        4.736598666470994,
+        8.657142998931405,
+        7.69852722558249,
+        6.667728880395569,
+        7.0904617634501035,
+        5.452042637295334,
+        6.213796619108707,
+        7.077248313724195,
+        6.1975655819182744
+      ],
+      "reading_count": 14,
+      "readings": [
+        {
+          "direction": "outbound",
+          "magnitude": 9.086344619871426,
+          "speed_mph": 40.32291878613282,
+          "timestamp_ms": 0.0
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 6.92027694243232,
+          "speed_mph": 78.40567541748048,
+          "timestamp_ms": 0.0
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 17.809739871395326,
+          "speed_mph": 39.71196547119141,
+          "timestamp_ms": 4.266666666666667
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 7.301400907877329,
+          "speed_mph": 78.50750096997072,
+          "timestamp_ms": 4.266666666666667
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 8.189446884025992,
+          "speed_mph": 78.71115207495119,
+          "timestamp_ms": 8.533333333333333
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 4.736598666470994,
+          "speed_mph": 38.591884393798836,
+          "timestamp_ms": 8.533333333333333
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 8.657142998931405,
+          "speed_mph": 78.71115207495119,
+          "timestamp_ms": 12.8
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 7.69852722558249,
+          "speed_mph": 78.50750096997072,
+          "timestamp_ms": 17.066666666666666
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 6.667728880395569,
+          "speed_mph": 66.59391132861329,
+          "timestamp_ms": 21.333333333333332
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 7.0904617634501035,
+          "speed_mph": 49.89452072021485,
+          "timestamp_ms": 25.6
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 5.452042637295334,
+          "speed_mph": 35.63894337158203,
+          "timestamp_ms": 29.866666666666667
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 6.213796619108707,
+          "speed_mph": 26.27099254248047,
+          "timestamp_ms": 34.13333333333333
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 7.077248313724195,
+          "speed_mph": 20.16145939306641,
+          "timestamp_ms": 38.4
+        },
+        {
+          "direction": "outbound",
+          "magnitude": 6.1975655819182744,
+          "speed_mph": 16.597565055908202,
+          "timestamp_ms": 42.666666666666664
+        }
+      ],
+      "sample_rate_hz": 234.375,
+      "speeds_mph": [
+        40.32291878613282,
+        78.40567541748048,
+        39.71196547119141,
+        78.50750096997072,
+        78.71115207495119,
+        38.591884393798836,
+        78.71115207495119,
+        78.50750096997072,
+        66.59391132861329,
+        49.89452072021485,
+        35.63894337158203,
+        26.27099254248047,
+        20.16145939306641,
+        16.597565055908202
+      ],
+      "timestamps_ms": [
+        0.0,
+        0.0,
+        4.266666666666667,
+        4.266666666666667,
+        8.533333333333333,
+        8.533333333333333,
+        12.8,
+        17.066666666666666,
+        21.333333333333332,
+        25.6,
+        29.866666666666667,
+        34.13333333333333,
+        38.4,
+        42.666666666666664
+      ]
+    }
+  },
+  "openflight_archive_sha256": "ba2b386242f5c7787ab09301969729c3e04c764bbc5a885e54ea1802b12f9360",
+  "provenance": {
+    "adapter": {
+      "adapter_sha256": "58822128dab8c685b408160726f64335a586dcac02406985bf38026a2d14ece4",
+      "derivation": "direct public OpenFlight RollingBufferProcessor instrumentation",
+      "license": "AGPL-3.0-or-later",
+      "name": "openflight_rolling_buffer_adapter.py",
+      "source_file_sha256": {
+        "src/openflight/rolling_buffer/processor.py": "69ccf713634c67f9207c34f737b00238a492465d01851d52d2dc7445a78065f0",
+        "src/openflight/rolling_buffer/types.py": "fff7fd728a400c83d788adbebf37fed5b1024319a963c5c640718fe66971b0fa"
+      },
+      "source_paths": [
+        "src/openflight/rolling_buffer/processor.py",
+        "src/openflight/rolling_buffer/types.py"
+      ],
+      "source_sha256": "4ac07da4542c9826573d5181f1fcb46a725dc5f5e5440ae1e8156ab095b9e829",
+      "version": "openflight-rolling-buffer-adapter-v1"
+    },
+    "archive": {
+      "authoritative": true,
+      "path": "docs/session-20260813T004127Z.zip",
+      "sha256": "9aad963526607bebf4e10c85e0810d22aeabbaea98938860e30de5115f0fb09e"
+    },
+    "generator": {
+      "mode": "development-only",
+      "name": "generate_golden.py",
+      "version": "1.1.0"
+    },
+    "openflight": {
+      "archive_sha256": "ba2b386242f5c7787ab09301969729c3e04c764bbc5a885e54ea1802b12f9360",
+      "bounded_source_file_sha256": {
+        "pyproject.toml": "a8978605a11b85c1e8383722bc408f071dd433f669e7492c1eceb2cc05dae8b6",
+        "scripts/analysis/reprocess_sigmf_session.py": "761e5cc06daeb5ab654308813e77cf4104492c688478ac2ee742e01fe58fabb9",
+        "src/openflight/ops243.py": "6a7fdfe5bbd53f938e1799433b933a61d944475ed0dd7ee876fe72d43070336b",
+        "src/openflight/rolling_buffer/processor.py": "69ccf713634c67f9207c34f737b00238a492465d01851d52d2dc7445a78065f0",
+        "src/openflight/rolling_buffer/types.py": "fff7fd728a400c83d788adbebf37fed5b1024319a963c5c640718fe66971b0fa",
+        "src/openflight/sigmf_capture.py": "d05de7b823fc76a6eb137b7bacaa1f3b02393109c3a7421800179cb2920e97ab",
+        "tests/test_ops243.py": "733bac0c3d22726b0ee41761f75c87cb32e4e86f23d5c6859637b60be5b7bfd5",
+        "tests/test_reprocess_sigmf_session.py": "9b2593d151114007e6918dc485c5335d7bdc2b8f9495202afdef5598a227ae16",
+        "uv.lock": "6f97f7800b743071d16514c77063f1bbf685a45f436965489295b38ad3c81b38"
+      },
+      "bounded_source_files": [
+        "src/openflight/rolling_buffer/processor.py",
+        "src/openflight/rolling_buffer/types.py",
+        "src/openflight/ops243.py",
+        "src/openflight/sigmf_capture.py",
+        "scripts/analysis/reprocess_sigmf_session.py",
+        "tests/test_reprocess_sigmf_session.py",
+        "tests/test_ops243.py",
+        "pyproject.toml",
+        "uv.lock"
+      ],
+      "canonical_script": "reference/openflight/scripts/analysis/reprocess_sigmf_session.py",
+      "content_manifest_sha256": "1bd9e07f3e66ad43a53bb74f4a3f38d56a5f783f3dc4ccf93bfe89c4c8b62519",
+      "embedded_commit": "a00b8e48cb977faf05be513f76454bce67bdf28f",
+      "environment": "uv run --project reference/openflight --locked --isolated --python 3.11 python",
+      "snapshot": "dirty-supplied-snapshot",
+      "source_root": "reference/openflight",
+      "status": "dirty",
+      "status_lines": [
+        " M README.md",
+        " M docs/kiosk-configuration-commands.md",
+        " M docs/ops243-uart-migration.md",
+        " M docs/rolling_buffer_spin_detection.md",
+        " M docs/sigmf/openflight.sigmf-ext.md",
+        " M src/openflight/ops243.py",
+        " M src/openflight/rolling_buffer/__init__.py",
+        " M src/openflight/rolling_buffer/monitor.py",
+        " M src/openflight/rolling_buffer/processor.py",
+        " M src/openflight/rolling_buffer/trigger.py",
+        " M src/openflight/rolling_buffer/types.py",
+        " M src/openflight/server.py",
+        " M src/openflight/session_logger.py",
+        " M src/openflight/shot_visualization.py",
+        " M src/openflight/sigmf_capture.py",
+        " M tests/test_ops243.py",
+        " M tests/test_ops243_uart.py",
+        " M tests/test_rolling_buffer.py",
+        " M tests/test_session_logger.py",
+        " M tests/test_sigmf_capture.py"
+      ]
+    }
+  },
+  "reference": {
+    "canonical_output": {
+      "ball_speed_mph": 78.71115207495119,
+      "ball_timestamp_ms": 13.866666666666665,
+      "club_speed_mph": null,
+      "club_timestamp_ms": null,
+      "impact_source": "sound_trigger",
+      "impact_timestamp_ms": 26.00000000001046,
+      "reprocessing_status": "processed",
+      "shot_number": 1,
+      "smash_factor": null,
+      "spin_confidence": 0.1094385597766126,
+      "spin_modulation_depth": 0.36243236841105003,
+      "spin_peak_freq_hz": 183.10546875,
+      "spin_quality": "experimental",
+      "spin_rejection_reason": "unreliable",
+      "spin_rpm": 10986.328125,
+      "spin_seam_cycles": 1.9775390625,
+      "spin_snr": 0.6144357639668363
+    },
+    "status": "processed"
+  },
+  "schema_version": "ops243-reference-stages-v1",
+  "shot_id": "shot-01",
+  "sz": {
+    "header_type": "ops243_board_speed_magnitude",
+    "point_count": 116,
+    "processing_enabled": true,
+    "record_count": 70,
+    "unit": "mph"
+  },
+  "validity": {
+    "clipped": false,
+    "clipping": "clean",
+    "invalid_fields": [],
+    "missing_fields": [],
+    "preserved_without_repair": true,
+    "sample_count": 4096,
+    "status": "valid"
+  }
+}

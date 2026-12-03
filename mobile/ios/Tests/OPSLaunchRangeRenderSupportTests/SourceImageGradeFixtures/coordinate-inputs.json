@@ -1,0 +1,95 @@
+{
+  "scope": "Explicit Float32 axis and scale/loc utility calculation; no ORCO or source GPU interpolation claim. Multiply and subtract separated for this reference vector.",
+  "vectors": [
+    {
+      "name": "prototype-1be18f19e35a502a",
+      "modelPositionBits": [
+        3155794330,
+        1035489792,
+        1021732455
+      ],
+      "centerBits": [
+        0,
+        0,
+        0
+      ],
+      "sizeBits": [
+        1025087898,
+        1025087898,
+        1043878400
+      ]
+    },
+    {
+      "name": "prototype-2c03616788bee3b5",
+      "modelPositionBits": [
+        3250262181,
+        1037335425,
+        1106238665
+      ],
+      "centerBits": [
+        3253658402,
+        1102759348,
+        1032604154
+      ],
+      "sizeBits": [
+        1042706240,
+        1041621440,
+        1032872718
+      ]
+    },
+    {
+      "name": "prototype-89f907e122ac3a8d",
+      "modelPositionBits": [
+        3250305540,
+        1061213458,
+        1106462877
+      ],
+      "centerBits": [
+        3253878428,
+        1102796462,
+        1056989782
+      ],
+      "sizeBits": [
+        1043420608,
+        1044818880,
+        1057023352
+      ]
+    },
+    {
+      "name": "prototype-eaf9ba0f2528ee20",
+      "modelPositionBits": [
+        3250273596,
+        1064918718,
+        1106410972
+      ],
+      "centerBits": [
+        3253883192,
+        1102776406,
+        1064776112
+      ],
+      "sizeBits": [
+        1022236160,
+        1037276800,
+        1015759776
+      ]
+    },
+    {
+      "name": "signed-zero-axis-codec",
+      "modelPositionBits": [
+        0,
+        2147483648,
+        0
+      ],
+      "centerBits": [
+        0,
+        0,
+        0
+      ],
+      "sizeBits": [
+        1065353216,
+        1065353216,
+        1065353216
+      ]
+    }
+  ]
+}

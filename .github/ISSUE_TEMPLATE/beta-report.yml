@@ -1,0 +1,37 @@
+name: Beta issue
+description: Report an issue with the iPhone app, Bluetooth pairing, or the integrated ESP32 firmware.
+title: "[Beta] "
+body:
+  - type: input
+    id: app
+    attributes:
+      label: OPSLaunch app version and build
+      placeholder: "0.1.115 (117)"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: iPhone model and iOS version
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Radar, integrated ESP32 board, and firmware version
+      description: If you used a monitor, copy its firmware version from Device.
+      placeholder: "OPS243, integrated ESP32 on the OPS243 Wi-Fi board, 0.1.13"
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include the screen, action, and whether Bluetooth showed the monitor as ready.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened?
+      description: Include the actual result and what you expected. You can attach a screenshot after removing personal details.
+    validations:
+      required: true
